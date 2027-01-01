@@ -22,6 +22,14 @@ export function ask(D,input,lang='auto'){
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!q)return unavailable();
+ if(/(?:20[0-9]{2})[-–/](?:[0-9]{2,4})/.test(q)&&!/(?:2025[-–/](?:20)?26|2026[-–/](?:20)?27|2024[-–/]25|2023[-–/]24)/.test(q))return unavailable();
+ if(/^(?:എന്റെ|my) (?:ward|വാർഡ്)/.test(q)&&!/[0-9]/.test(q))return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));
+ if(/(?:district|ജില്ലാ).*(?:notice|അറിയിപ്പ്|jobs|ഒഴിവ്)/.test(q)){
+ const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'}),items=D.status.documents.filter(x=>x.expires>=day)
+ return result(t('Dated district notices','ജില്ലാ അറിയിപ്പുകൾ'),t('Check the district portal for changes.','ജില്ലാ വെബ്സൈറ്റിൽ ഉറപ്പാക്കുക.'),'programmes',items.length?items.map(x=>['Malappuram',x.name,x.name,x.status,x.status,x.url]):D.programmes.slice(3,5))
+ }
+ if(/(?:what|which|tell|list).*benefit|ആനുകൂല്യ/.test(q)&&!/(?:pension|പെൻഷ|വിധവ|വിധവാ)/.test(q))return result(t('Benefit guides','ആനുകൂല്യങ്ങൾ'),t('Verify current intake with each office.','ഓഫീസിൽ അപേക്ഷാ തീയതി ഉറപ്പാക്കുക.'),'benefits',D.benefits)
+ 
  if(/state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>k!=='pension'&&q.includes(k)));
  if(/benefit|pension|eligib|deadline|documents|schemes|apply|അപേക്ഷ|രേഖകൾ|പെൻഷ|പെന്‍ഷ|സഹായം|ആനുകൂല്യ|അവസാന തീയതി|വേതനം|penshan|pension|unemployment|widow|വിധവ/.test(q)){
   let a=b.length?b:/pension|പെൻഷ|പെന്‍ഷ/.test(q)?D.benefits.slice(0,5):D.benefits;
@@ -38,6 +46,8 @@ export function ask(D,input,lang='auto'){
  if(no===10&&!w&&!old&&!/current|now|ഇപ്പോ|നിലവ/.test(q))return result(t('Which Ward 10?','ഏത് പത്താം വാർഡ്?'),t('Today it is East Kodur. In 2020 it was Valiyad, now Ward 13. Choose a name.','ഇപ്പോൾ ഈസ്റ്റ് കോഡൂർ. 2020ൽ വലിയാട് ആയിരുന്നു. വലിയാട് ഇപ്പോൾ വാർഡ് 13. പേര് തിരഞ്ഞെടുക്കുക.'),'choose',[D.wards[9],D.wards[12]],sec);
  if(no&&!w)w=old?(no===10?D.wards[12]:no===8?D.wards[9]:null):D.wards[no-1];
  if(wn&&!w)return unavailable();
+ if(w&&no&&no!==w.WardNumber&&!(no===10&&w.WardNumber===13)&&!(no===8&&w.WardNumber===10))return unavailable();
+ if(!w&&/ward|വാർഡ/.test(q)&&!wn&&!/all wards|എല്ലാ വാർഡ/.test(q))return unavailable();
  const loc=w?(ml?w.WardMal:w.Ward_Name):'';
  const hint=w?.WardNumber===13?t('Valiyad is Ward 13 today and was Ward 10 in 2020. ','വലിയാട് ഇപ്പോൾ വാർഡ് 13, 2020ൽ വാർഡ് 10. '):'';
  const topic=topics.find(x=>new RegExp(x[1]).test(q)), rx=topic?new RegExp(topic[2],'i'):null;
@@ -60,6 +70,7 @@ export function ask(D,input,lang='auto'){
  let match=x=>!w||new RegExp('\\b'+w.Ward_Name+'\\b','i').test(x);
  if(ev){let a=D.evidence.filter(x=>match(x.area)&&(!rx||rx.test(x.finding+' '+x.ml)));return result(a.length+t(' dated records',' രേഖകൾ'),t('Check dates and current status. These are selected reports.','തീയതിയും ഇപ്പോഴത്തെ സ്ഥിതിയും പരിശോധിക്കുക. തിരഞ്ഞെടുത്ത റിപ്പോർട്ടുകൾ മാത്രം.'),'evidence',a)}
  if(!topic&&!spending&&!zero&&!num&&!w)return unavailable();
+ if(!w&&!num&&!zero&&spending&&!topic&&!/kodur|കോഡൂ|panchayat|മൊത്ത|എത്ര|total|all projects|^projects?$|plan expenditure|2025|എല്ലാ/.test(q))return unavailable();
  if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|\bpending|stolen/.test(q))return unavailable();
  let a=D.projects.filter(p=>num?p.project===Number(num[1]||num[2]):match(p.short_label)&&(!rx||rx.test(p.short_label))&&(!zero||!p.spent_INR));
  if(!a.length)return unavailable();
