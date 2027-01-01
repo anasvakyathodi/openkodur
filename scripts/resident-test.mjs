@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {names,followupQuery,wardFor,ask} from '../docs/engine.mjs'
+import {opportunities,names,followupQuery,wardFor,ask} from '../docs/engine.mjs'
 import {answerAI,valid} from '../inference.mjs'
 const d=Object.fromEntries(names.map(k=>[k,JSON.parse(readFileSync('docs/data/'+k+'.json'))]))
 for(const w of d.wards){
@@ -10,6 +10,16 @@ for(const w of d.wards){
   assert.deepEqual(ask(d,resolved).rows,ask(d,w.Ward_Name+' road projects').rows)
  }
 }
+const midnight=Date.parse('2027-06-01T00:00:00+05:30')
+const feed={checked:new Date(midnight-60000).toISOString(),documents:[
+ {starts:'2027-05-31',expires:'2027-05-31'},
+ {starts:'2027-06-01',expires:'2027-06-01'},
+ {starts:'2027-06-02',expires:'2027-06-03'}]}
+const listing=(now,extra={})=>opportunities({checks:{'District jobs':{...feed,...extra},'Kodur tenders':feed}},now).listings
+assert.deepEqual(listing(midnight).map(x=>x.expires),['2027-06-01'])
+assert.equal(listing(midnight-1)[0].expires,'2027-05-31')
+assert.equal(listing(midnight,{error:'unavailable'}).length,0)
+assert.equal(listing(midnight+36*3600000).length,0)
 const original=globalThis.fetch
 const seen=[]
 let steps
@@ -26,6 +36,29 @@ try{
   if(typeof content!=='string')content=JSON.stringify(content)
   return Response.json({choices:[{message:{content}}]})
  }
+ const first=seen.length
+ const school=await run('GMUP Chemmankadavu classroom count?',['32 classrooms [1]'])
+ assert.equal(school.sources[0].tool,'services')
+ const follow=await run('how many are smart?',['10 [1]'],[{question:'classroom count?',lookups:[school.sources[0].lookup]}])
+ assert.equal(follow.sources[0].tool,'services')
+ assert.equal(seen.length-first,2)
+ const retained=[{question:'classroom count?',lookups:[school.sources[0].lookup]}]
+ const retried=await run('other facilities?', [{calls:[tool('services',{query:'nonexistent_000xxx'})]},'32 classrooms [1]'],retained)
+ assert.equal(retried.sources[0].tool,'services')
+ const budget=await run('athinu ethra budget ittu?', ['Planned amount [1]'],[{question:'project detail',lookups:[tool('project_context',{project:96,year:'2025-2026'})]}])
+ assert.equal(budget.sources[0].tool,'project_context')
+ assert.equal(seen.at(-1).evidence[0].records[0].ledger.planned_budget_INR,2217600)
+ const observation='veedinte munnil kuzhiyundu'
+ const propose={type:'complaint',place:'',issue:'unverified paraphrase',request:'unverified extras'}
+ steps=[{calls:[tool('prepare_document',propose)]}]
+ const draft=await answerAI({language:'ml',query:observation},{NVIDIA_API_KEY:'mock'},async()=>d)
+ assert.equal(draft.actions[0].issue,observation)
+ assert.equal(draft.actions[0].request,'')
+ const recovered=await run('what budget?', ['Planned amount [1]'],[{question:'2025-26 project 96'}])
+ assert.equal(recovered.sources[0].tool,'project_context')
+ steps=[{calls:[tool('prepare_document',{...propose,mode:'new'})]}]
+ const updated=await answerAI({language:'ml',query:'innale muthal',history:[{question:observation,draft:draft.actions[0]}]},{NVIDIA_API_KEY:'mock'},async()=>d)
+ assert.equal(updated.actions[0].issue,observation+'\ninnale muthal')
  const history=[{question:'Ottathara and Cheloor voters?',lookups:[ward(17),ward(12)]}]
  for(const [operation,expected] of [['sum',1715],['difference',171],['average',857.5],['percent',122.15]]){
   const answer=await run('calculate it',[{calls:[ward(17),ward(12)]},{calls:[tool('calculate',{operation,groups:[1,2],field:'roll_f'})]},expected+' [3]'],history)
@@ -46,7 +79,7 @@ try{
  }
  for(const type of ['application','complaint','records']){
   const doc={type,place:'Ward 3',issue:'Test issue',request:'Please review'}
-  const r=await run('draft',[{calls:[tool('prepare_document',doc)]}])
+  const r=await run('draft for Ward 3',[{calls:[tool('prepare_document',doc)]}])
   assert.deepEqual(r.actions,[doc])
   const more=await run('add this',[{calls:[tool('prepare_document',{type,mode:'append',issue:'Extra detail'})]}],[{question:'first',draft:doc}])
   assert.equal(more.actions[0].place,doc.place)

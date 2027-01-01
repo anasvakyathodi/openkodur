@@ -99,6 +99,17 @@ def record_documents(st,stamp):
   history.append(dict(doc,first=stamp,baseline=initial))
  history.sort(key=lambda x:x['first'],reverse=True)
 
+def district_documents(raw,u,today):
+ page=html(raw);check('Malappuram' in page.title.get_text());lst=[]
+ tables=[t for t in page.select('table') if [h.get_text(' ',strip=True).lower() for h in t.select('th')][:4]==['title','description','start date','end date']]
+ check(len(tables)==1 or (not tables and 'no notice matched this category' in page.get_text(' ',strip=True).lower()))
+ for r in (tables[0].select('tr')[1:] if tables else []):
+  cells=[x.get_text(' ',strip=True) for x in r.select('td')];check(len(cells)>=4)
+  end=datetime.strptime(cells[3],'%d/%m/%Y').date();start=datetime.strptime(cells[2],'%d/%m/%Y').date()
+  check(start<=end and cells[0])
+  if start<=today<=end:lst.append(dict(name=cells[0][:180],url=u,status='Listed until '+end.isoformat(),starts=start.isoformat(),expires=end.isoformat()))
+ return lst
+
 def main():
  now=datetime.now(timezone(timedelta(hours=5,minutes=30)))
  stamp=now.isoformat(timespec='minutes')
@@ -138,12 +149,7 @@ def main():
     docs=tender_docs(raw);data=json.dumps(docs,sort_keys=True).encode()
    elif k=='Plan ledger':update_projects(raw,st)
    elif k in ['District notices','District jobs']:
-    page=html(raw);check('Malappuram' in page.title.get_text());lst=[]
-    for r in page.select('tr')[1:]:
-     cells=[x.get_text(' ',strip=True) for x in r.select('td')];check(len(cells)>=4)
-     end=datetime.strptime(cells[3],'%d/%m/%Y').date();start=datetime.strptime(cells[2],'%d/%m/%Y').date()
-     if start<=now.date()<=end:lst.append(dict(name=cells[0][:180],url=u,status='Listed until '+end.isoformat(),expires=end.isoformat()))
-    docs=lst;data=str(lst).encode()
+    docs=district_documents(raw,u,now.date());data=str(docs).encode()
    elif k in ['Annual plans','Budgets','Audits','Annual financial statements']:
     links=set()
     for a in html(raw).select('a[href]'):

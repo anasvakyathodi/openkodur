@@ -304,6 +304,14 @@ export function mount(D){
   const actions=make(bubble,'div','','nextActions'),used=new Set()
   for(const g of r.sources){
    if(!r.ai.includes('['+g.index+']')||g.total>4)continue
+   if(g.tool==='status'){
+    for(const [name,feed] of Object.entries(D.status.checks)){
+     if(!g.urls.includes(feed.url)||used.has(feed.url))continue
+     used.add(feed.url)
+     const label=name==='District jobs'?t('Recruitment','നിയമനം'):name==='District notices'?t('Announcements','അറിയിപ്പുകൾ'):name
+     source(actions,feed.url,label)
+    }
+   }
    for(const c of g.contacts||[]){
     const digits=String(c.phone||'').replace(/\D/g,'')
     if(/^\d{10,12}$/.test(digits)&&!used.has(digits)){

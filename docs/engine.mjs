@@ -214,7 +214,7 @@ export function ask(D,input,lang='auto',evidenceId){
  if(/(?:20[0-9]{2})[-–/](?:[0-9]{2,4})/.test(q)&&!/(?:2025[-–/](?:20)?26|2026[-–/](?:20)?27|2024[-–/]25|2023[-–/]24)/.test(q))return unavailable();
  if(/^(?:എന്റെ|my) (?:ward|വാർഡ്)/.test(q)&&!/[0-9]/.test(q))return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));
  if(/(?:district|ജില്ലാ).*(?:notice|അറിയിപ്പ്|jobs|ഒഴിവ്)/.test(q)){
- const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'}),items=D.status.documents.filter(x=>x.expires>=day)
+ const {listings:items}=opportunities(D.status)
  return result(t('Dated district notices','ജില്ലാ അറിയിപ്പുകൾ'),t('Check the district portal for changes.','ജില്ലാ വെബ്സൈറ്റിൽ ഉറപ്പാക്കുക.'),'programmes',items.length?items.map(x=>['Malappuram',x.name,x.name,x.status,x.status,x.url]):D.programmes.slice(3,5))
  }
  if(/(?:what|which|tell|list).*benefit|ആനുകൂല്യ/.test(q)&&!/(?:pension|പെൻഷ|വിധവ|വിധവാ)/.test(q))return result(t('Benefit guides','ആനുകൂല്യങ്ങൾ'),t('Verify current intake with each office.','ഓഫീസിൽ അപേക്ഷാ തീയതി ഉറപ്പാക്കുക.'),'benefits',D.benefits)
@@ -427,4 +427,22 @@ export function followupQuery(d,input,turns){
   if(scheme&&!/pension|പെൻഷ|scheme/.test(q))return scheme.name+' '+q
  }
  return input
+}
+
+// A published guide, an undated link and a tender are not application windows.
+export function opportunities(status,now=Date.now()){
+ const today=new Date(now+19800000).toISOString().slice(0,10)
+ const feeds=[],listings=[]
+ for(const [name,record] of Object.entries(status.checks)){
+  if(!['District jobs','District notices'].includes(name))continue
+  const age=now-Date.parse(record.checked)
+  const fresh=!record.error&&age>=-60000&&age<=36*3600000
+  feeds.push({name,url:record.url,checked:record.checked,fresh})
+  if(!fresh)continue
+  for(const x of record.documents||[]){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(x.expires)||x.expires<today||x.starts&&x.starts>today)continue
+   listings.push({...x,feed:name})
+  }
+ }
+ return {today,feeds,listings:listings.sort((a,b)=>a.expires.localeCompare(b.expires)),scope:'District notices and recruitment only. A listing does not establish eligibility or confirm that intake is still open.'}
 }

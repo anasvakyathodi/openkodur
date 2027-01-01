@@ -1,3 +1,4 @@
+import {opportunities} from './engine.mjs'
 import {workPanel} from './works.mjs'
 import {ledger} from './ledger.mjs'
 import {complaints} from './complaint.mjs'
@@ -129,10 +130,12 @@ function renderPage(){
  out.innerHTML='<div class=panel>'+title('Public downloads','ഡൗൺലോഡുകൾ')+'<div class=chipsList>'+dl('project-mappings.json',t('Project mappings','പദ്ധതി ബന്ധങ്ങൾ')+' · JSON')+names.map(k=>dl(k+'.json',k+' · JSON')).join('')+'</div><p>'+['Buildings.geojson','Roads.geojson','Environment.geojson','Places.geojson','Landcover2021.tif','Surface_m.tif'].map(k=>dl(k,k)).join(' · ')+'</p><p>'+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')+' · '+link('https://esa-worldcover.org/en/data-access','ESA WorldCover 2021 v200 · CC BY 4.0')+' · '+link('https://registry.opendata.aws/copernicus-dem/','Copernicus GLO-30')+'</p><p>'+link('https://wardmap.ksmart.live/','K-SMART')+' · '+link(sec,'SEC')+' · '+link(gp,'Kodur GP')+' · <a href="sources.txt">Methods & licences</a></p>'+title('Connect an AI assistant','AI അസിസ്റ്റന്റുമായി ബന്ധിപ്പിക്കാൻ')+'<p>'+t('With Node.js 20+, download both files together. Set your MCP client command to node and pass the full path to openkodur.mjs as its argument. The server reads published data over HTTPS.','Node.js 20+ ഉപയോഗിക്കുക. രണ്ടു ഫയലുകളും ഒരേ ഫോൾഡറിൽ സൂക്ഷിച്ച് MCP ക്ലയന്റിൽ node കമാൻഡിനൊപ്പം openkodur.mjs ഫയലിന്റെ പൂർണ പാത നൽകുക.')+'</p><a href="openkodur.mjs" download>openkodur.mjs ↓</a> · <a href="engine.mjs" download>engine.mjs ↓</a><p><code>node /path/to/openkodur.mjs</code></p><p>Node.js 20+ · npx</p><code>npx -y github:anasvakyathodi/openkodur</code><p><a href="https://github.com/anasvakyathodi/openkodur">GitHub ↗</a></p>'+title('Source checks','പരിശോധനകൾ')+Object.entries(D.status.checks).map(([k,v])=>'<p>'+link(v.url,k)+' · '+esc(v.error||'OK')+' · '+t('Last verified ','അവസാനം പരിശോധിച്ചത് ')+esc(v.checked||'—')+' · '+t('Changed ','മാറിയത് ')+esc(v.changed||'—')+'</p>').join('')+D.status.documents.filter(x=>!x.expires||x.expires>=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})).map(x=>'<p>'+link(x.url,x.name)+' · '+esc(x.status)+'</p>').join('')+'</div>';return
  }
  const review=checkList.some(x=>x.review)
- const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})
- const current=D.status.documents.filter(x=>x.expires&&x.expires>=today)
+ const {listings:current,feeds}=opportunities(D.status)
  if(id==='programmes'||id==='benefits'){
- if(current.length)top.innerHTML+=title('Dated district notices','ജില്ലാ അറിയിപ്പുകൾ')+current.map(x=>'<p>'+link(x.url,x.name)+' · '+t('Listed end date ','അവസാന തീയതി ')+esc(x.expires)+'</p>').join('')
+ top.innerHTML+='<section class="panel">'+title('District notices and jobs','ജില്ലാ അറിയിപ്പുകളും ജോലികളും')+
+ (current.length?current.map(x=>'<p>'+link(x.url,x.name)+' · '+t('Listed end date ','അവസാന തീയതി ')+esc(x.expires)+'</p>').join(''):
+ '<p>'+t('No current dated listings verified here. Check the district pages for changes.','നിലവിലെ തീയതിയുള്ള അറിയിപ്പുകൾ സ്ഥിരീകരിക്കാനായില്ല. ജില്ലാ പേജുകൾ പരിശോധിക്കുക.')+'</p>')+
+ feeds.map(f=>'<p>'+link(f.url,f.name==='District jobs'?t('Recruitment','നിയമനം'):t('Announcements','അറിയിപ്പുകൾ'))+' · '+(f.fresh?t('Checked ','പരിശോധിച്ചത് '):t('Update overdue · ','പുതുക്കണം · '))+esc(f.checked?.slice(0,10)||'—')+'</p>').join('')+'</section>'
  if(review)top.innerHTML+='<p class=tag>'+t('Guide changed. Confirm details with the office before relying on checklists.','മാർഗരേഖയിൽ മാറ്റം. പുതിയ വിവരങ്ങൾ ഓഫീസിൽ ഉറപ്പാക്കുക.')+'</p>'
  }
  if(id==='benefits'){dispose=benefits({top,out,D,esc,t,link});return}

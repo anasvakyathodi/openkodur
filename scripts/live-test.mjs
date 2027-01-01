@@ -22,7 +22,7 @@ const cases={
  benefits:[{query:'Old age pension'},r=>r.rows[0].docs.length>0],
  evidence:[{query:'shared-roads'},r=>r.rows[0].id==='shared-roads'],
  programmes:[{query:'LIFE Mission'},r=>r.rows[0][1]==='LIFE Mission'],
- status:[{},r=>Object.keys(r.rows[0].checks).length>=20],
+ status:[{},r=>Object.keys(r.rows[0].checks).length>=20&&r.rows[0].opportunities.feeds.length===2&&Array.isArray(r.rows[0].opportunities.listings)],
  followup:[{project:145},r=>!!r.rows[0].reason],
  sulekha:[{year:'2026-2027'},r=>r.rows.every(x=>x.year==='2026-2027')],
  priorities:[{query:'safe walk'},r=>r.rows.some(x=>x.scope==='Valiyad')],
