@@ -339,7 +339,10 @@ export function mount(D){
    stop.hidden=false
    const timeout=setTimeout(()=>ctrl.abort(),32000)
    try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,query:q,language,evidence_id,history:memory}),signal:ctrl.signal})
+    const recent=memory.slice()
+    const body=()=>JSON.stringify({provider,query:q,language,evidence_id,history:recent})
+    while(recent.length>1&&new Blob([body()]).size>31000)recent.shift()
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:body(),signal:ctrl.signal})
     if(response.status===429)reason=t('Chat limit reached.','ചാറ്റ് പരിധിയിലെത്തി.')
     const result=response.ok?await response.json():null
     if(token!==turn)return
@@ -347,7 +350,8 @@ export function mount(D){
      state.remove()
      present(bubble,result,language)
      const doc=result.actions?.[0]
-     memory.push({question:q,answer:result.ai.slice(0,360),lookups:result.sources.map(g=>g.lookup).filter(Boolean).slice(0,5),draft:doc&&JSON.stringify(doc).slice(0,400)})
+     if(doc)for(const turn of memory)delete turn.draft
+     memory.push({question:q,answer:result.ai.slice(0,360),lookups:result.sources.map(g=>g.lookup).filter(Boolean).slice(0,5),draft:doc})
      if(memory.length>8)memory.shift()
      prev=null;selection=[]
      anchor(bubble)

@@ -37,6 +37,10 @@ try{
   const doc={type,place:'Ward 3',issue:'Test issue',request:'Please review'}
   const r=await run('draft',[{calls:[tool('prepare_document',doc)]}])
   assert.deepEqual(r.actions,[doc])
+  const more=await run('add this',[{calls:[tool('prepare_document',{type,mode:'append',issue:'Extra detail'})]}],[{question:'first',draft:doc}])
+  assert.equal(more.actions[0].place,doc.place)
+  assert.equal(more.actions[0].issue,'Test issue\nExtra detail')
+  assert.equal(more.actions[0].request,doc.request)
   assert.equal(await run('draft',[{calls:[tool('prepare_document',{...doc,request:'https://example.org'})]}]),null)
  }
  for(const query of ['ente ummak 64 vayassayi. pension kittan entha cheyyande?','streetlight broken','Valiyad projects','hi']){
