@@ -3,12 +3,23 @@ import {label,lines,portal,totals} from './trace.mjs'
 import {money,plan,gp} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
+ const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
+ const ai=document.createElement('input')
+ ai.type='checkbox'
+ ai.id='useAI'
  let connected=false,turn=0
  const root=document.createElement('div')
  root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
  document.body.append(root)
- const el=s=>root.querySelector(s),panel=el('dialog'),history=el('.history'),input=el('textarea'),suggest=el('.suggest')
- let ml=document.documentElement.lang==='ml',prev,selection
+ const launch=root.querySelector('#launch')
+ document.querySelector('header').append(launch)
+ const mode=document.createElement('label')
+ mode.className='mode'
+ const caption=document.createElement('span')
+ mode.append(ai,caption)
+ if(endpoint)root.querySelector('.history').before(mode)
+ const el=s=>s==='#launch'?launch:root.querySelector(s),panel=el('dialog'),history=el('.history'),input=el('textarea'),suggest=el('.suggest')
+ let ml=localStorage.getItem('ok-lang')==='ml',prev,selection
  const t=(a,b)=>ml?b:a
  function make(parent,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n}
  function action(parent,label,fn){let b=make(parent,'button',label);b.onclick=fn;return b}
@@ -20,7 +31,8 @@ export function mount(D){
   el('#alanguage').textContent=t('മലയാളം','English')
   input.placeholder=t('Ask a question…','ചോദ്യം എഴുതുക…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
-  el('#privacy').textContent=connected?t('Agent + MCP connected · On-device · No personal details','ഏജന്റ് + MCP ബന്ധിപ്പിച്ചു · വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
+  caption.textContent=t('Use NVIDIA AI · Sends your question to NVIDIA','NVIDIA AI ഉപയോഗിക്കുക · ചോദ്യം NVIDIA യിലേക്ക് അയയ്ക്കും')
+  el('#privacy').textContent=ai.checked?t('AI may make mistakes. Check sources. No personal details.','AI മറുപടി പരിശോധിക്കുക. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.'):connected?t('Agent + MCP connected · On-device · No personal details','ഏജന്റ് + MCP ബന്ധിപ്പിച്ചു · വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
  }
  function options(){
   suggest.replaceChildren()
@@ -93,10 +105,12 @@ export function mount(D){
  }
  function show(r){
   prev=r;selection=r.rows||[]
-  const bubble=add('');make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
+  const bubble=add('');if(r.ai){make(bubble,'small','NVIDIA · '+r.model);make(bubble,'p',r.ai);make(bubble,'strong',t('Sources','രേഖകൾ'))}
+  else if(r.attempted)make(bubble,'small',t('AI unavailable or unverified · Showing local results','AI മറുപടി സ്ഥിരീകരിച്ചില്ല · പ്രാദേശിക ഫലങ്ങൾ'))
+  make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
   const list=selection,kind=r.kind
   let index=0
-  function group(){list.slice(index,index+4).forEach(x=>item(bubble,x,kind));index+=4
+  function group(){list.slice(index,index+4).forEach((x,i)=>{if(r.ai)make(bubble,'small','['+(index+i+1)+']');item(bubble,x,kind)});index+=4
    if(index<list.length){const more=action(bubble,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
   group();finish(bubble)
  }
@@ -149,15 +163,28 @@ export function mount(D){
   }
   if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
   const token=++turn
-  try{const r=await agent.answer(q,ml?'ml':'en');if(token===turn)show(r)}
+  const language=ml?'ml':'en'
+  const attempted=Boolean(endpoint&&ai.checked)
+  if(attempted){
+   const loading=add(t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
+   history.scrollTop=history.scrollHeight
+   try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language}),signal:AbortSignal.timeout(58000)})
+    const result=response.ok?await response.json():null
+    if(token!==turn)return
+    if(result?.ai&&ai.checked){show(result);return}
+   }catch{}finally{loading.remove()}
+  }
+  try{const r=await agent.answer(q,language);if(token===turn)show({...r,attempted})}
   catch{if(token===turn){connected=false;labels();show(ask(D,q,ml?'ml':'en'))}}
  }
+ ai.onchange=labels
  el('#launch').onclick=()=>{if(!prev)options();panel.showModal();input.focus()}
  el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(!prev)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()
  el('#send').onclick=()=>send(input.value)
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
- document.querySelector('#language').addEventListener('click',()=>{ml=document.documentElement.lang==='ml';labels();if(!prev)welcome()})
+ document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(!prev)welcome()})
  panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
  labels();welcome();agent.ready.then(tools=>{connected=['ask','followup','sulekha'].every(k=>tools.includes(k));labels()}).catch(()=>{el('#privacy').textContent='MCP unavailable'})
 }

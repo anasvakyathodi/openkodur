@@ -20,3 +20,8 @@ GitHub Actions checks official sources at 01:17 UTC (06:47 India) daily and on m
 The chat panel uses a rules-based agent and an in-memory MCP client. It initializes the same read-only handler as the Node server, discovers tools, and paginates results. Public questions stay on the device. Reload the page to get published data. The stdio client caches data for five minutes. Existing downloads need both updated modules to gain new tools.
 
 scripts/sulekha.py checks the 2026–27 approved list daily. The 2025–26 comparison is fixed. The scraper validates the selected year, district, GP, page count, unique IDs, prior titles and aggregate outlay. It updates amounts and pages for reviewed pairings. Added rows are searchable in sulekha and trigger review of the comparison. Changes to old identities fail closed. New financial years and cross-year links require review.
+
+### Optional AI
+Run `node local.mjs` with NVIDIA_API_KEY supplied through the environment. Open http://127.0.0.1:8345 and enable NVIDIA in the chat panel. This local preview reads the checked-out files. Pull updates to refresh them. It also provides http://127.0.0.1:8345/mcp. Only the current AI question and selected public evidence are sent for inference. Local search remains the default. Keep personal data out of questions. Number and reference checks cannot guarantee accuracy.
+
+The public static build does not enable external inference. To activate it after deploying the Worker, store NVIDIA_API_KEY as a Worker secret, verify /ask and /mcp, then set a meta element named ai-endpoint in docs/index.html with the HTTPS /ask URL as its content. Never put a secret in docs. The Worker limits AI requests per IP and falls back to local results on failure. The Cloudflare deployment is optional.

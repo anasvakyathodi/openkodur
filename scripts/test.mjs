@@ -51,3 +51,13 @@ console.log('MCP, Manglish, pagination and project comparisons passed')
 test('Valiyad development priorities','വലിയാട് മുൻഗണനകൾ',4)
 assert.equal((await agent.call('priorities',{})).rows.length,8)
 assert.equal((await agent.answer('Kodur voters','en')).rows.length,23)
+import {valid} from '../inference.mjs'
+import worker from '../worker.mjs'
+const records=[{electors:1761}]
+assert(valid('1,761 electors [1]',records,'en'))
+for(const s of ['2000 [1]','1761','1761 [2]','1761 [1] https://example.org','1761 以上 [1]'])assert(!valid(s,records,'en'))
+const req=origin=>new Request('https://openkodur.example/ask',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:'{"query":"Valiyad"}'})
+assert.equal((await worker.fetch(req('https://other.example'))).status,403)
+assert.equal((await worker.fetch(req('https://openkodur.example'))).status,503)
+assert.equal((await worker.fetch(req('https://openkodur.example'),{NVIDIA_API_KEY:'test',AI_LIMIT:{limit:()=>({success:false})}})).status,429)
+console.log('AI evidence and endpoint checks passed')

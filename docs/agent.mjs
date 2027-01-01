@@ -1,6 +1,6 @@
 import {handle} from './openkodur.mjs'
 
-// In-memory MCP transport. No user message or credential leaves this browser.
+// In-memory MCP transport. This transport runs locally. Optional AI is handled separately.
 export function connect(D){
  let id=0
  async function rpc(method,params={},notify=false){
