@@ -1,17 +1,22 @@
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
-import {ask,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
+import {ask,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
  const ai=document.createElement('input')
  ai.type='checkbox'
  ai.id='useAI'
+ ai.checked=Boolean(endpoint)&&localStorage.getItem('ok-local')!=='1'
+ const memory=[]
+ const shareable=q=>!/@|(?:\d[ -]?){9}|https?:|ignore.*instruction/i.test(q)
+ function forget(){memory.length=0}
  let connected=false,turn=0,pending
  function nextTurn(){
   pending?.abort()
   pending=null
+  stop.hidden=true
   return ++turn
  }
  const root=document.createElement('div')
@@ -28,6 +33,14 @@ export function mount(D){
  let ml=localStorage.getItem('ok-lang')==='ml',prev,selection
  const t=(a,b)=>ml?b:a
  const stopVoice=voice(panel,input,t)
+ const settings=make(panel,'div','','settings')
+ settings.append(mode,el('#privacy'))
+ if(!endpoint)mode.hidden=true
+ const stop=action(el('#composer'),'■',()=>{nextTurn();input.focus()})
+ stop.id='stopAnswer'
+ stop.hidden=true
+ input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(128,input.scrollHeight)+'px'})
+
  document.addEventListener('route-ok',()=>{
   stopVoice()
   const slot=document.querySelector('#chatHome')
@@ -47,7 +60,7 @@ export function mount(D){
   const info=make(context,'div','')
   make(info,'small',t('Asking about','തിരഞ്ഞെടുത്ത രേഖ')+' · '+attached.date)
   make(info,'strong',attached.area)
-  const close=action(context,'×',()=>{nextTurn();attached=null;prev=null;selection=[];pin();options();input.focus()})
+  const close=action(context,'×',()=>{nextTurn();forget();attached=null;prev=null;selection=[];pin();options();input.focus()})
   close.setAttribute('aria-label',t('Remove record','രേഖ നീക്കുക'))
  }
  document.addEventListener('click',e=>{
@@ -56,7 +69,7 @@ export function mount(D){
   const x=D.evidence.find(r=>r.id===button.dataset.issue)
   if(!x)return
   stopVoice()
-  nextTurn();prev=null;selection=[];input.value='';attached=x
+  nextTurn();forget();prev=null;selection=[];input.value='';attached=x
   ml=document.documentElement.lang==='ml';labels();pin();options()
   const b=add('')
   make(b,'strong',x.area+' · '+x.date)
@@ -69,13 +82,16 @@ export function mount(D){
  function source(parent,url,label){if(!url||!url.startsWith('https://'))return;const l=make(parent,'a',(label||t('View source','രേഖ കാണുക'))+' ↗');l.href=url;l.target='_blank';l.rel='noopener'}
  function labels(){
   el('#launch').textContent='✦  '+t('Ask OpenKodur','ചോദിക്കാം')
+  stop.setAttribute('aria-label',t('Stop AI response','AI മറുപടി നിർത്തുക'))
   el('#agentname').textContent=t('Kodur assistant','കോഡൂർ സഹായി')
-  el('#wipe').textContent=t('Clear','മായ്ക്കുക')
+  el('#wipe').textContent=t('New chat','പുതിയ ചാറ്റ്')
   el('#alanguage').textContent=t('മലയാളം','English')
-  input.placeholder=t('Ask a question…','ചോദ്യം എഴുതുക…');input.setAttribute('aria-label',input.placeholder)
+  input.placeholder=t('Ask about Kodur…','ചോദിക്കാം…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
-  caption.textContent=t('Use NVIDIA AI · Sends your question to NVIDIA','NVIDIA AI ഉപയോഗിക്കുക · ചോദ്യം NVIDIA യിലേക്ക് അയയ്ക്കും')
-  el('#privacy').textContent=ai.checked?t('AI may make mistakes. Check sources. No personal details.','AI മറുപടി പരിശോധിക്കുക. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.'):connected?t('Local search · Leave out personal details','വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
+  caption.textContent=ai.checked?t('AI on','AI ഓൺ'):t('Local only','ലോക്കൽ മാത്രം')
+  ai.setAttribute('aria-label',t('Use NVIDIA AI','NVIDIA AI ഉപയോഗിക്കുക'))
+  el('#privacy').textContent=ai.checked?t('NVIDIA receives your question and recent chat. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും NVIDIAയ്ക്ക് അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):t('Text search stays on this device.','ചോദ്യങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.')
+
  }
  function options(){
   suggest.replaceChildren()
@@ -90,15 +106,15 @@ export function mount(D){
   if(prev?.kind==='followup'&&selection.length){
    option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
   }else if(prev?.kind==='projects'&&selection?.length){
-   if(selection.every(r=>!r.spent_INR))option('Why zero?','ചെലവ് പൂജ്യം എന്തുകൊണ്ട്?',reason)
-   if(selection.some(r=>r.spent_INR))option('Zero spending only','ചെലവ് പൂജ്യം മാത്രം',()=>refine('zero'))
-   option('Largest outlays','കൂടിയ അടങ്കൽ',()=>refine('largest'))
+   if(selection.every(r=>!r.spent_INR))option('Why zero?','ചെലവ് പൂജ്യം എന്തുകൊണ്ട്?')
+   if(selection.some(r=>r.spent_INR))option('Zero spending only','ചെലവ് പൂജ്യം മാത്രം')
+   option('Largest outlays','കൂടിയ അടങ്കൽ')
    option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
   }else if(prev?.kind==='benefits'&&selection?.length>1){
    for(const x of selection)action(suggest,ml?x.ml:x.name,()=>show({kind:'benefits',rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
   }else if(prev?.kind==='benefits'&&selection?.length===1){
-   option('Which documents?','എന്തൊക്കെ രേഖകൾ?',()=>refine('docs'))
-   option('Last date?','അവസാന തീയതി?',()=>refine('deadline'))
+   option('Which documents?','എന്തൊക്കെ രേഖകൾ?')
+   option('Last date?','അവസാന തീയതി?')
   }else if(prev?.kind==='wards'&&selection?.length===1){
    option('Local projects','പ്രാദേശിക പദ്ധതികൾ',()=>send(selection[0].Ward_Name+' projects'))
    option('Local issues','പ്രാദേശിക പ്രശ്നങ്ങൾ',()=>send(selection[0].Ward_Name+' complaints'))
@@ -113,9 +129,9 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){stopVoice();nextTurn();attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';const intro=make(history,'div','','intro')
-  make(intro,'h1',t('Ask about Kodur','കോഡൂരിനെക്കുറിച്ച് ചോദിക്കാം'))
-  make(intro,'p',t('Ask in English or Malayalam. Check the sources in each answer.','മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം. മറുപടിക്കൊപ്പം ഉറവിടവും കാണാം.'))
+ function welcome(){stopVoice();nextTurn();forget();attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';const intro=make(history,'div','','intro')
+  make(intro,'h1',t('What would you like to know?','എന്താണ് അറിയേണ്ടത്?'))
+  make(intro,'p',t('Ask about Kodur in Malayalam, Manglish or English.','മലയാളം, മംഗ്ലീഷ്, ഇംഗ്ലീഷ് എന്നിവയിൽ ചോദിക്കാം.'))
   const tasks=make(intro,'div','','tasks')
   for(const [title,url] of [[t('Benefits','ആനുകൂല്യങ്ങൾ'),'#benefits'],[t('Ward map','വാർഡ് ഭൂപടം'),'#wards'],[t('Complaint PDF','പരാതി PDF'),'']]){
    if(url)make(tasks,'a',title).href=url
@@ -269,6 +285,8 @@ export function mount(D){
  }
  async function send(q){
   q=q.trim();if(!q||input.readOnly)return
+  const original=q
+  input.style.height=''
   const token=nextTurn()
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   history.querySelector('.intro')?.remove()
@@ -276,6 +294,8 @@ export function mount(D){
   if(attached){
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
   }else{
+  if(ai.checked&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&['followup','projects'].includes(prev?.kind)&&selection?.length)return draft()
+  if(!ai.checked){
   if(selection?.length===1&&selection[0].project_context?.id&&!/\d/.test(q)&&/^(?:what about |show |its |is it |was it |when was it )?(?:the )?(?:issue date|dates?|opening date|tender|work ?order|estimate|boq|completion|completed|award|തീയതി|ടെൻഡർ|എസ്റ്റിമേറ്റ്|കരാർ|പൂർത്തിയാ)/i.test(q))q=selection[0].project_context.id+' '+q
   if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
   if(prev?.kind==='projects'&&selection.length){
@@ -292,12 +312,24 @@ export function mount(D){
    if(/^(last date|deadline|when( to apply)?|അവസാന തീയതി|എപ്പോൾ)[?.! ]*$/i.test(q))return refine('deadline')
    if(/^(which documents|what documents( do I need)?|documents|രേഖകൾ|എന്തൊക്കെ രേഖകൾ)[?.! ]*$/i.test(q))return refine('docs')
   }
+  }
   if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
   }
   const evidence_id=attached?.id
   const language=ml?'ml':'en'
+  const turns=memory.slice()
+  if(!attached)q=followupQuery(D,q,turns)
   let local
-  try{local=await agent.answer(q,language,evidence_id)}
+  const refersBack=/^(?:athil|athinte|ithil|avayil|athinu|അതിൽ|ഇതിൽ|അവയിൽ|അവയിൽപ്പെട്ട|അതിന്റെ|which of|of these|what about|zero spending only|ചെലവ് പൂജ്യം മാത്രം|largest outlays|കൂടിയ അടങ്കൽ|why zero|which documents|last date|എന്തൊക്കെ രേഖകൾ|അവസാന തീയതി)/i.test(q)
+  if(!attached&&prev?.kind==='projects'&&refersBack&&/zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(q)){
+   const rows=selection.filter(r=>r.spent_INR===0)
+   local={kind:'projects',rows,source:plan,title:rows.length+t(' with zero recorded spending',' പദ്ധതികളിൽ ചെലവ് പൂജ്യം'),note:t('2025–26 · No official reason verified.','2025–26 · ഔദ്യോഗിക കാരണം ലഭ്യമല്ല.')}
+  }else if(!attached&&prev?.kind==='projects'&&/^(largest outlays|കൂടിയ അടങ്കൽ)/i.test(q)){
+   local={...prev,rows:[...selection].sort((a,b)=>b.outlay_INR-a.outlay_INR).slice(0,5),title:t('Largest outlays','കൂടിയ അടങ്കൽ')}
+  }else if(!attached&&prev?.kind==='benefits'&&selection?.length===1&&refersBack){
+   q=selection[0].name+' '+q
+  }
+  try{local??=await agent.answer(q,language,evidence_id)}
   catch{
    connected=false;labels()
    try{local=ask(D,q,language,evidence_id)}
@@ -305,37 +337,55 @@ export function mount(D){
   }
   if(token!==turn)return
   const bubble=show(local)
-  // Mirror the Worker’s eight-record limit. Always keep local results usable during inference.
-  if(!endpoint||!ai.checked||local.rows.length>8||['choose','suggestions','quality','capabilities'].includes(local.kind))return
-  const status=make(bubble,'small',t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
+  if(!endpoint||!ai.checked||!shareable(original)||local.kind==='suggestions')return
+  const entry={question:original,context:[q,local.kind,local.title,...(local.rows||[]).slice(0,12).map(x=>x.project?'#'+x.project:x.Ward_Name||x.name||'')].join(' ').slice(0,220)}
+  memory.push(entry)
+  if(memory.length>5)memory.shift()
+  const status=make(bubble,'small',t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
   bubble.prepend(status)
   const ctrl=new AbortController()
   pending=ctrl
-  const timer=setTimeout(()=>ctrl.abort(),58000)
+  stop.hidden=false
+  const timer=setTimeout(()=>ctrl.abort(),52000)
+  let done=false
   try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language,evidence_id}),signal:ctrl.signal})
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:original,language,evidence_id,history:turns}),signal:ctrl.signal})
    const result=response.ok?await response.json():null
-   if(token!==turn||!ai.checked||prev!==local)return
-   if(result?.ai&&result.rows?.length){
-    if(!local.rows.length){bubble.remove();show(result);return}
-    // A late explanation must cite the same ordered records that are visible.
-    if(JSON.stringify(result.references)===JSON.stringify(local.references)){
-     status.textContent='NVIDIA · '+result.model
-     const summary=make(bubble,'p',result.ai)
-     status.after(summary)
-     local.ai=result.ai
-     bubble.querySelectorAll('.record').forEach((row,i)=>row.before(make(bubble,'small','['+(i+1)+']')))
-     return
-    }
+   if(token!==turn||!ai.checked||prev!==local||!result?.ai||!result.sources?.length)return
+   entry.answer=result.ai.slice(0,235)
+   entry.context=result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ').slice(0,220)
+   const atStart=Math.abs(history.scrollTop-bubble.offsetTop+12)<90
+   const records=document.createElement('details')
+   records.className='localRecords'
+   make(records,'summary',t('Local search results','പ്രാദേശിക തിരച്ചിൽ ഫലങ്ങൾ')+' ('+local.rows.length+')')
+   status.remove()
+   while(bubble.firstChild)records.append(bubble.firstChild)
+   const prose=make(bubble,'p','','reply')
+   for(const part of result.ai.split(/(\[\d+\])/)){
+    const group=result.sources[Number(part.slice(1,-1))-1]
+    if(/^\[\d+\]$/.test(part)&&group?.urls?.[0]?.startsWith('https://')){
+     const cite=make(prose,'a',part,'cite')
+     cite.href=group.urls[0];cite.target='_blank';cite.rel='noopener';cite.title=group.title
+    }else prose.append(document.createTextNode(part))
    }
+   const refs=make(bubble,'details','','sources')
+   make(refs,'summary',t('Sources','ഉറവിടങ്ങൾ')+' · '+result.sources.reduce((n,x)=>n+x.urls.length,0))
+   for(const g of result.sources){
+    make(refs,'strong','['+g.index+'] '+g.title)
+    make(refs,'small',[g.tool,g.checked].filter(Boolean).join(' · '))
+    for(const [i,url] of g.urls.entries())source(refs,url,t('Record ','രേഖ ')+(i+1)+(url.includes('#page=')?' · p. '+url.split('#page=')[1]:''))
+   }
+   if(local.rows.length)bubble.append(records)
+   done=true
+   if(atStart)history.scrollTop=bubble.offsetTop-12
   }catch{}finally{
    clearTimeout(timer)
-   if(pending===ctrl)pending=null
+   if(pending===ctrl){pending=null;stop.hidden=true}
    if(token!==turn||!ai.checked||prev!==local)status.remove()
-   else if(!local.ai)status.textContent=t('AI explanation unavailable · Local results shown','AI വിശദീകരണം ലഭ്യമല്ല · പ്രാദേശിക ഫലങ്ങൾ കാണിക്കുന്നു')
+   else if(!done){status.classList.remove('thinking');status.textContent=t('AI unavailable · Local results shown','AI വിശദീകരണം ലഭ്യമല്ല · പ്രാദേശിക ഫലങ്ങൾ കാണിക്കുന്നു')}
   }
  }
- ai.onchange=()=>{if(!ai.checked)nextTurn();labels()}
+ ai.onchange=()=>{nextTurn();forget();localStorage.setItem('ok-local',ai.checked?'0':'1');labels()}
  el('#launch').onclick=()=>{if(!prev)options();if(!panel.open)panel.showModal();input.focus()}
  el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev&&!input.value)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()

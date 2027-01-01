@@ -329,3 +329,33 @@ export function quality(d){
  }
  return rows
 }
+
+// Resolve short follow-ups against public place names and fiscal years.
+// Only the lookup is carried forward. Answers always come from a fresh read.
+export function followupQuery(d,input,turns){
+ if(!turns?.length)return input
+ const q=norm(input)
+ const wards=[...d.wards].sort((a,b)=>b.Ward_Name.length-a.Ward_Name.length)
+ const place=s=>wards.find(w=>s.includes(norm(w.Ward_Name))||s.includes(norm(w.WardMal).replace(/്$/,''))||new RegExp('(?:ward|വാർഡ്)\\s*'+w.WardNumber+'\\b').test(s))
+ if(place(q)||/panchayat|all wards|പഞ്ചായത്ത്|എല്ലാ വാർഡ/.test(q))return input
+ const prior=turns.slice(-5).reverse().map(t=>norm((t.question||'')+' '+(t.context||'')))
+ const recent=prior[0]
+ const subject=prior.find(s=>place(s))
+ const ward=subject&&place(subject)
+ const year=s=>/2026[-–/](?:20)?27/.test(s)?'2026-27':/2025[-–/](?:20)?26/.test(s)?'2025-26':''
+ const fy=year(q)||year(prior.find(s=>year(s))||'')
+ const project=/project|പദ്ധതി|road|പണി|ചെലവ്|spend|#\d+|zero|പ്രവൃത്തി|റോഡ/
+ if(project.test(recent)){
+  const number=q.match(/(?:^|\s|#)(\d{1,3})(?=\s|$|[?.,])/)
+  if(number&&!/ward|വാർഡ/.test(q))return (fy||'2025-26')+' project '+number[1]
+  if(ward&&/zero|chelavilla|poojy|പൂജ്യ|ചെലവില്ല|no (?:spending|expense)|unspent/.test(q))
+   return ward.Ward_Name+' zero spending'+(fy==='2026-27'?' '+fy:'')
+  if(ward&&/^(?:and |what about |പിന്നെ )?202[56][-–/]/.test(q))return ward.Ward_Name+' projects '+fy
+ }
+ if(ward&&/vot|elector|വോട്ട/.test(recent)&&/women|female|male|men\b|gender|സ്ത്രീ|പുരുഷ|പെൺ|penn|aanungal|വനിത/.test(q))return ward.Ward_Name+' voters'
+ if(/document|deadline|apply|last date|രേഖകൾ|അപേക്ഷ|avasana|rekha|എങ്ങനെ/.test(q)){
+  const scheme=d.benefits.find(b=>recent.includes(norm(b.name))||recent.includes(norm(b.ml)))
+  if(scheme&&!/pension|പെൻഷ|scheme/.test(q))return scheme.name+' '+q
+ }
+ return input
+}
