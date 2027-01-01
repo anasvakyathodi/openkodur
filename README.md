@@ -74,10 +74,16 @@ The daily job checks polling stations and current roll totals. Election summarie
 
 ### Chat and Browse
 
-Use [Chat](https://anasvakyathodi.github.io/openkodur/#ask) for sourced questions or [Browse](https://anasvakyathodi.github.io/openkodur/#browse) for a searchable topic directory. Keep personal details out of questions. The 21 MCP tools include these reviewed datasets.
+Use [Chat](https://anasvakyathodi.github.io/openkodur/#ask) for sourced questions or [Browse](https://anasvakyathodi.github.io/openkodur/#browse) for a searchable topic directory. Keep personal details out of questions. The 22 MCP tools include these reviewed datasets.
 
 * `budget` returns the 2026–27 summary and 233 comparative estimates. Search by head or account code. Opening balance is separate from annual receipts. The numbered expenditure heads total ₹122,842,500. The summary reports ₹128,987,500 non-plan and ₹156,984,800 plan. The ₹6,145,000 difference from the non-plan amount needs clarification from the GP. Avoid treating the detailed lines as a complete expenditure breakdown.
 * `accounts` covers 53 schedule entries from the 2024–25 income and expenditure statement and balance sheet. The period printed on the statement takes precedence over the filename. Cash and bank balances may be restricted.
 * `services` includes selected public offices, four KITE school profiles and the KWA JJM parent and three packages. Use each row's checked and reported dates. Aggregate progress and commissioning cannot be inferred from package percentages.
 
 Daily and manual refreshes check the financial statement index and validate the four schools and three package progress reports by identifier. Failed checks retain prior rows. New PDFs need review. To reproduce the finance extract, save the three source files named in scripts/finance.py under their short keys in a directory and run `python scripts/finance.py DIRECTORY` with PyMuPDF installed. The parser rejects changed PDFs. Pushes republish without scraping. The Worker loads published JSON on demand with a five-minute memory cache. Client installs need an updated server for new tool definitions.
+
+### How retrieval improves
+
+Each published snapshot automatically builds a fresh index from sourced names, Malayalam and English titles, account and school codes, UDISE codes and water package IDs. Ask “Find record 18458”, “Find record Property Tax (General)” or “രേഖ തിരയുക 18458”. Every indexed label becomes a regression case before publication. Collisions keep the competing records. Unmatched text within one edit of a label can produce a suggestion requiring user selection. IDs are never spell-corrected.
+
+Call the 22nd tool, `quality`, or ask “What data is missing?” to see coverage, conflicting labels, source failures, review flags and unverified project fields. Counts describe the published snapshot. No resident query history, user feedback or generated answers enter the index. This improves retrieval as records change. It does not retrain the hosted model or approve new facts.

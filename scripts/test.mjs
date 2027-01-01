@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,21)
+assert.equal((await agent.ready).length,22)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -130,7 +130,7 @@ assert.equal((await project(251,'2026-2027'))[0].work.notices[0].opening_time,nu
 
 const scope=await agent.call('capabilities',{})
 assert.deepEqual(scope.available_tools,await agent.ready)
-assert.equal(scope.rows.length,15)
+assert.equal(scope.rows.length,16)
 for(const entry of scope.rows){
  for(const q of [entry.info,entry.info_ml]){
   const r=await agent.answer(q,'auto')
@@ -167,3 +167,28 @@ assert.equal((await agent.answer('വസ്തുനികുതി ബജറ്
 assert.equal((await agent.answer('Valiyad school facilities','en')).rows[0].udise,'32051400516')
 assert.equal((await agent.answer('JJM progress','en')).rows.length,4)
 assert.equal((await agent.call('accounts',{query:'Cash and Bank'})).rows[0].amount_INR,63821188)
+
+// Every new title becomes a retrieval regression case on the next publication.
+const {publicIndex}=await import('../docs/engine.mjs')
+const learned=publicIndex(D)
+for(const [key,entries] of learned){
+ const match=ask(D,'Find record '+key)
+ assert.equal(match.rows.length,entries.length,key)
+ for(const [i,{kind,x}] of entries.entries()){
+  if(match.kind==='programmes')assert.equal(match.rows[i][5],x.source,key)
+  else{
+   assert.equal(match.kind,kind,key)
+   assert.equal(match.rows[i],x,key)
+  }
+ }
+}
+const updated={...D,services:[...D.services,{name:'Example Civic Desk',ml:'മാതൃകാ കേന്ദ്രം',source:'https://example.org/',id:'demo'}]}
+assert.equal(ask(updated,'Example Civic Desk').rows.at(0)?.id,'demo')
+assert.equal(ask(updated,'മാതൃകാ കേന്ദ്രം').rows.at(0)?.id,'demo')
+assert.equal(ask(D,'Find record Example Civic Desk').rows.length,0)
+assert.equal(ask(D,'Find record 1100102').rows.length,0)
+const typo=await agent.answer('Birth certifcate','en')
+assert.equal(typo.kind,'suggestions')
+assert.equal((await agent.answer(typo.rows[0].info,'en')).rows[0].name,'Birth certificate')
+assert.equal((await agent.call('quality',{})).rows[0].count,learned.size)
+console.log(learned.size+' public labels passed source and ambiguity checks')

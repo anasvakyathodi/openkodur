@@ -133,11 +133,11 @@ export function mount(D){
   const view=civicView(kind,x,t)
   if(view){
    make(c,'small',view[0]);make(c,'strong',view[1])
-   if(kind==='capabilities')action(c,view[2],()=>send(view[2]))
+   if(kind==='capabilities'||kind==='suggestions')action(c,view[2],()=>send(view[2]))
    else make(c,'div',view[2])
    if(x.phone)make(c,'a',x.phone).href='tel:'+x.phone
    if(x.service_url)source(c,x.service_url,t('Open service','സേവനം തുറക്കുക'))
-   for(const [i,url] of [...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).entries())source(c,url,t('Source ','രേഖ ')+(i+1))
+   for(const [i,url] of [...new Set([x.source,...(kind==='quality'?[]:x.sources||[]),x.gazette])].filter(Boolean).entries())source(c,url,t('Source ','രേഖ ')+(i+1))
   }else if(kind==='workrecords'){
    make(c,'strong',x.year+' #'+x.project+' · '+(ml&&x.title_ml||x.title))
    if(x.register==='Tender only')make(c,'div',t('Tender only','ടെൻഡർ മാത്രം'))
@@ -292,7 +292,7 @@ export function mount(D){
   const token=++turn
   const evidence_id=attached?.id
   const language=ml?'ml':'en'
-  const attempted=Boolean(endpoint&&ai.checked&&ask(D,q,language,evidence_id).kind!=='capabilities')
+  const attempted=Boolean(endpoint&&ai.checked&&!['suggestions','quality','capabilities'].includes(ask(D,q,language,evidence_id).kind))
   if(attempted){
    const loading=add(t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
    history.scrollTop=history.scrollHeight

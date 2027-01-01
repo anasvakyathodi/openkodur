@@ -18,6 +18,8 @@ const topics=[
 ['flood','flood|വെള്ളപ്പൊക്ക|പ്രളയ','flood'],
 ['scholarship','scholarship|സ്കോളർ','scholarship']];
 export function civicView(kind,x,t){
+ if(kind==='quality')return [t('Data coverage','വിവരങ്ങളുടെ ലഭ്യത'),t(x.name,x.ml)+' · '+x.count,t(x.info,x.info_ml)]
+ if(kind==='suggestions')return [t('Possible match','സാധ്യമായ പൊരുത്തം'),x.name,t(x.info,x.info_ml)]
  if(kind==='services'){
   const f=x.reported_facilities
   const fields=f?['Library','Play Ground','First Aid Room','Computer Lab'].map((k,i)=>t(k,['ലൈബ്രറി','കളിസ്ഥലം','പ്രഥമ ശുശ്രൂഷാ മുറി','കമ്പ്യൂട്ടർ ലാബ്'][i])+' '+(f[k]==='Yes'?t('yes','ഉണ്ട്'):t('no','ഇല്ല'))):[]
@@ -47,6 +49,7 @@ export function capabilities(d){
   ['Budget estimates','ബജറ്റ് കണക്കുകൾ',['budget'],'Property tax budget','വസ്തുനികുതി ബജറ്റ്',d.budget[0].source],
   ['Annual accounts','വാർഷിക കണക്കുകൾ',['accounts'],'Balance sheet','ബാലൻസ് ഷീറ്റ്',d.accounts.at(-1).source],
   ['Water works, schools and offices','ജലവിതരണം, സ്കൂളുകൾ, ഓഫീസുകൾ',['services'],'Valiyad school facilities','വലിയാട് സ്കൂൾ സൗകര്യങ്ങൾ',d.services.find(x=>x.id==='school-18458').source],
+  ['Data quality and missing records','വിവരങ്ങളുടെ ലഭ്യത',['quality','ask'],'What data is missing?','ഏതൊക്കെ വിവരങ്ങൾ ലഭ്യമല്ല?',url+'data/status.json'],
   ['How to use OpenKodur','ഓപ്പൺകോഡൂർ ഉപയോഗിക്കാൻ',['capabilities','ask'],'What information can you give me?','എന്തൊക്കെ വിവരങ്ങൾ ലഭിക്കും?',url+'#data']
  ].map(([name,ml,tools,info,info_ml,source])=>({name,ml,tools,info,info_ml,source}))
 }
@@ -54,7 +57,17 @@ export const limits=['Ask in English or Malayalam. Try a question below. I use p
 export function ask(D,input,lang='auto',evidenceId){
  let q=norm(input).replace(/\bu\b/g,'you'),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
- const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
+ const unavailable=()=>(!evidenceId&&lookup(D,q,t,result))||result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
+ if(!evidenceId){
+  if(/data quality|coverage gaps|what data is missing|missing records|ഏതൊക്കെ വിവരങ്ങൾ ലഭ്യമല്ല|ഡാറ്റ നിലവാരം/.test(q))
+   return result(t('Data coverage','വിവരങ്ങളുടെ ലഭ്യത'),t('Gaps reflect our records only.','ഇവിടെയുള്ള രേഖകളിലെ കുറവുകൾ മാത്രം.'),'quality',quality(D),'https://anasvakyathodi.github.io/openkodur/data/status.json')
+  const target=norm(input).match(/^(?:find record|രേഖ തിരയുക) (.+)$/)?.[1]
+  if(target)return lookup(D,target,t,result)||result(t('No record with this title','ഈ പേരിൽ രേഖയില്ല'))
+  if(/^(?:\d{5}|\d{11}|mlpjjm\d+(?:p\d+)?)$/.test(q)||publicIndex(D).get(lookupKey(input))?.every(e=>['services','civic','accounts'].includes(e.kind))){
+   const found=lookup(D,input,t,result)
+   if(found)return found
+  }
+ }
  if(/^(?:help|menu|hi|hello|options|capabilities|സഹായം|ഹലോ|നമസ്കാരം)[?.! ]*$|what (?:all )?(?:can|do|could) (?:you|openkodur|this (?:site|mcp|server|assistant)) (?:do|know|tell|offer|provide|help|answer|give|show)|what (?:all )?(?:info(?:rmation)?|data|topics|tools|questions|things|details|services|resources|records)(?: .*?)(?:you|available|ask|support|access|here|provide|mcp|can it give|can i get|can i find|do you have)|what can i ask|what (?:all )?(?:info|information|data|details) (?:is there|can be given|can it give)|what are your (?:tools|features)|how (?:can you help|to use openkodur)|your (?:capabilities|features)|എന്തൊക്കെ.*(?:വിവര|ചോദി|ചെയ്യ|സഹായ|അറിയ)|എങ്ങനെ സഹായിക്ക|എന്തെല്ലാം.*(?:വിവര|ചോദി|ചെയ്യ)|enthokke.*(?:ariyam|vivara|chodik|data|info)/.test(q)&&!evidenceId)
   return result(t('What you can ask OpenKodur','ഓപ്പൺകോഡൂറിനോട് ചോദിക്കാം'),t(...limits),'capabilities',capabilities(D),'https://anasvakyathodi.github.io/openkodur/#data')
  if(!evidenceId){
@@ -246,3 +259,73 @@ export function ask(D,input,lang='auto',evidenceId){
  return result(title,note,'projects',a,num?a[0].source:plan+'#page=24')
 }
 const fmt=n=>n.toLocaleString('en-IN');
+
+// Rebuild from public labels only. No query logs, model output or resident details.
+const indexesBySnapshot=new WeakMap()
+const lookupKey=s=>norm(s).replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()
+export function publicIndex(d){
+ if(indexesBySnapshot.has(d))return indexesBySnapshot.get(d)
+ const index=new Map()
+ for(const kind of ['services','civic','benefits','budget','accounts','workrecords','sulekha']){
+  for(const x of d[kind]||[]){
+   if(!x.source?.startsWith('https://'))continue
+   const labels=[x.name,x.ml,x.title,x.title_ml,x.school_code,x.udise,x.account_code]
+   if(kind==='services'&&x.id.startsWith('MLP'))labels.push(x.id)
+   for(const raw of new Set(labels.filter(Boolean))){
+    const key=lookupKey(raw)
+    if(key.length<4||key.length>220)continue
+    const bucket=index.get(key)||[]
+    if(!bucket.some(entry=>entry.x===x))bucket.push({kind,x,raw})
+    index.set(key,bucket)
+   }
+  }
+ }
+ indexesBySnapshot.set(d,index)
+ return index
+}
+function oneEdit(a,b){
+ if(Math.abs(a.length-b.length)>1)return false
+ if(a.length>b.length)return oneEdit(b,a)
+ let i=0
+ while(i<a.length&&a[i]===b[i])i++
+ return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1)
+}
+function lookup(d,q,t,result){
+ const key=lookupKey(q)
+ if(key.length<4||key.length>220)return
+ const index=publicIndex(d),entries=index.get(key)
+ if(entries){
+  const {kind,x}=entries[0]
+  if(entries.every(e=>e.kind===kind)){
+   return result(t('Matching records','പൊരുത്തമുള്ള രേഖകൾ'),t('Check the year and source. A title alone does not confirm work status.','വർഷവും ഉറവിടവും പരിശോധിക്കുക. പേര് മാത്രം പ്രവൃത്തിയുടെ നില ഉറപ്പാക്കുന്നില്ല.'),kind,entries.map(e=>e.x),x.source)
+  }
+  return result(t('This name occurs in multiple registers','പല പട്ടികകളിലും ഒരേ പേര്'),t('Choose the register and year before comparing amounts.','തുക താരതമ്യം ചെയ്യുന്നതിനു മുൻപ് പട്ടികയും വർഷവും നോക്കുക.'),'programmes',entries.map(({kind,x,raw})=>[kind,raw,raw,kind+' · '+(x.year||x.section||x.statement||''),kind+' · '+(x.year||x.section||x.statement||''),x.source]))
+ }
+ if(key.length<6||/\d|[൦-൯]/.test(key))return
+ const candidates=[]
+ for(const [label,bucket] of index){
+  if(!/\d|[൦-൯]/.test(label)&&oneEdit(key,label)){
+   const {x,raw}=bucket[0]
+   candidates.push({name:raw,ml:raw,info:'Find record '+raw,info_ml:'രേഖ തിരയുക '+raw,source:x.source})
+   if(candidates.length===3)break
+  }
+ }
+ if(candidates.length)return result(t('Did you mean…','ഇതാണോ ഉദ്ദേശിച്ചത്?'),t('Choose a title to look it up.','ഒരു പേര് തിരഞ്ഞെടുക്കുക.'),'suggestions',candidates,candidates[0].source)
+}
+export function quality(d){
+ const url='https://anasvakyathodi.github.io/openkodur/data/'
+ const index=publicIndex(d),rows=[]
+ const inputs=['services','civic','benefits','budget','accounts','workrecords','sulekha'].map(k=>url+k+'.json')
+ function row(name,ml,count,source,info,info_ml){rows.push({name,ml,count,source,info,info_ml,checked:d.status.checked})}
+ row('Search labels','തിരയാവുന്ന പേരുകൾ',index.size,url+'status.json','Rebuilt from sourced titles and codes at each data load.','രേഖകളിലെ പേരുകളും കോഡുകളും ഉപയോഗിച്ച് പുതുക്കുന്നു.')
+ row('Ambiguous labels','ഒന്നിലധികം രേഖകളുള്ള പേരുകൾ',[...index.values()].filter(a=>a.length>1).length,url+'status.json','Check register, account code and year.','പട്ടികയും കോഡും വർഷവും ഉറപ്പാക്കുക.')
+ for(const x of rows)x.sources=inputs
+ for(const [key,en,ml] of [['signed_work_order','Signed work order','പ്രവൃത്തി ഉത്തരവ്'],['sanctioned_detailed_estimate','Detailed estimate','വിശദമായ എസ്റ്റിമേറ്റ്'],['actual_completion_date','Completion date','പൂർത്തീകരണ തീയതി']]){
+  const gaps=d.workrecords.filter(x=>!x[key])
+  row(en+' · unverified',ml+' · സ്ഥിരീകരിച്ചിട്ടില്ല',gaps.length,url+'workrecords.json','Missing from '+gaps.length+' of '+d.workrecords.length+' indexed project-year rows. Some schemes may not require this document.',d.workrecords.length+' രേഖകളിൽ '+gaps.length+' എണ്ണത്തിൽ ലഭ്യമല്ല. എല്ലാ പദ്ധതികൾക്കും ഇത് ബാധകമാകണമെന്നില്ല.')
+ }
+ for(const [k,v] of Object.entries(d.status.checks)){
+  if(v.error||v.review)row(k,k,1,v.url,v.error?'Check failed. Verify the original before relying on older data.':'Source changed. Review needed.',v.error?'പരിശോധന പരാജയപ്പെട്ടു. പഴയ വിവരം ഉറപ്പാക്കുക.':'രേഖ മാറി. പരിശോധന ആവശ്യമാണ്.')
+ }
+ return rows
+}
