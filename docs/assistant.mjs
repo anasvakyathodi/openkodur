@@ -1,3 +1,4 @@
+import {residentQuery,residentReply,brokenLight} from './resident.mjs'
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
@@ -37,7 +38,9 @@ export function mount(D){
  let ml=localStorage.getItem('ok-lang')==='ml',prev,selection
  const t=(a,b)=>ml?b:a
  const stopVoice=voice(panel,input,t)
- const settings=make(panel,'div','','settings')
+ const disclosure=make(panel,'details','','preferences')
+ const toggle=make(disclosure,'summary','')
+ const settings=make(disclosure,'div','','settings')
  settings.append(mode,el('#privacy'))
  if(!endpoint)mode.hidden=true
  const stop=action(el('#composer'),'■',()=>{nextTurn();input.focus()})
@@ -92,6 +95,7 @@ export function mount(D){
   el('#alanguage').textContent=t('മലയാളം','English')
   input.placeholder=t('Ask about Kodur…','ചോദിക്കാം…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
+  toggle.textContent=(ai.checked?vendor:t('On device','ഉപകരണത്തിൽ'))+t(' · Privacy & settings',' · സ്വകാര്യതയും ക്രമീകരണങ്ങളും')
   caption.textContent=ai.checked?t('AI on','AI ഓൺ'):t('Local only','ലോക്കൽ മാത്രം')
   ai.setAttribute('aria-label',t('Use '+vendor+' AI',vendor+' AI ഉപയോഗിക്കുക'))
   el('#privacy').textContent=ai.checked&&provider==='auto'?
@@ -291,8 +295,9 @@ export function mount(D){
   finish(b)
  }
  function draft(a=selection){
+  const year=a[0]?.year||'2025–26'
   const ids=a.map(x=>x.project).join(', ')
-  const text=t('To the Secretary, Kodur Grama Panchayat\n\nPlease provide the available records for FY 2025–26 projects '+ids+'. I request the sanctions, locations, work orders, relevant measurement book pages, bills, completion records and any carry-forward or cancellation decisions. Please omit personal details. Electronic copies are preferred.\n\nName / date / signature','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്\n\n2025–26 വർഷത്തെ '+ids+' എന്നീ നമ്പറുകളിലുള്ള പദ്ധതികളുടെ ലഭ്യമായ അനുമതികൾ, സ്ഥലവിവരം, പ്രവൃത്തി ഉത്തരവുകൾ, അളവുപുസ്തകത്തിലെ ബന്ധപ്പെട്ട പേജുകൾ, ബില്ലുകൾ, പൂർത്തീകരണ രേഖകൾ, തുടർപദ്ധതി അല്ലെങ്കിൽ റദ്ദാക്കൽ തീരുമാനങ്ങൾ എന്നിവയുടെ പകർപ്പുകൾ വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കി ഇലക്ട്രോണിക് രൂപത്തിൽ നൽകണമെന്നപേക്ഷിക്കുന്നു.\n\nപേര് / തീയതി / ഒപ്പ്')
+  const text=t('To the Secretary, Kodur Grama Panchayat\n\nPlease provide the available records for FY '+year+' projects '+ids+'. I request the sanctions, locations, work orders, relevant measurement book pages, bills, completion records and any carry-forward or cancellation decisions. Please omit personal details. Electronic copies are preferred.\n\nName / date / signature','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്\n\n'+year+' വർഷത്തെ '+ids+' എന്നീ നമ്പറുകളിലുള്ള പദ്ധതികളുടെ ലഭ്യമായ അനുമതികൾ, സ്ഥലവിവരം, പ്രവൃത്തി ഉത്തരവുകൾ, അളവുപുസ്തകത്തിലെ ബന്ധപ്പെട്ട പേജുകൾ, ബില്ലുകൾ, പൂർത്തീകരണ രേഖകൾ, തുടർപദ്ധതി അല്ലെങ്കിൽ റദ്ദാക്കൽ തീരുമാനങ്ങൾ എന്നിവയുടെ പകർപ്പുകൾ വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കി ഇലക്ട്രോണിക് രൂപത്തിൽ നൽകണമെന്നപേക്ഷിക്കുന്നു.\n\nപേര് / തീയതി / ഒപ്പ്')
   const b=add('');make(b,'strong',t('Draft only · nothing sent','കരട് മാത്രം · അയച്ചിട്ടില്ല'));make(b,'p',text)
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
@@ -318,8 +323,16 @@ export function mount(D){
   else source(box,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
   return box
  }
+ function callOffice(host){
+  const office=D.civic.find(x=>x.id==='office')
+  if(!office?.phone)return
+  const tel=make(host,'a',t('Call Kodur office','പഞ്ചായത്തിൽ വിളിക്കുക')+' · '+office.phone.replace(/^(....)/,'$1 '))
+  tel.href='tel:+91'+office.phone.slice(1)
+  source(host,office.source,t('Office contacts','ഓഫീസ് വിവരങ്ങൾ'))
+ }
  async function send(q){
   q=q.trim();if(!q||input.readOnly)return
+  disclosure.open=false
   const original=q
   input.style.height=''
   const token=nextTurn()
@@ -358,7 +371,7 @@ export function mount(D){
   const language=ml?'ml':'en'
   const turns=memory.slice()
   if(!ai.checked&&localTurn)turns.push(localTurn)
-  if(!attached)q=followupQuery(D,q,turns)
+  if(!attached)q=residentQuery(followupQuery(D,q,turns))
   let local
   const refersBack=/^(?:athil|athinte|ithil|avayil|athinu|അതിൽ|ഇതിൽ|അവയിൽ|അവയിൽപ്പെട്ട|അതിന്റെ|which of|of these|what about|zero spending only|ചെലവ് പൂജ്യം മാത്രം|largest outlays|കൂടിയ അടങ്കൽ|why zero|which documents|last date|എന്തൊക്കെ രേഖകൾ|അവസാന തീയതി)/i.test(q)
   if(!attached&&q===original&&!wardFor(D,original)&&prev?.kind==='projects'&&refersBack&&/zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(q)){
@@ -377,10 +390,12 @@ export function mount(D){
   }
   if(token!==turn)return
   localTurn={question:original,context:q+' · '+local.kind}
+  const fast=!attached&&residentReply(D,original,q,local,language)
   const bubble=show(local)
-  if(!endpoint||!ai.checked||!shareable(original)||local.kind==='suggestions')return
+  const online=endpoint&&ai.checked&&shareable(original)&&local.kind!=='suggestions'
+  if(!online&&!fast)return
   const entry={question:original,context:[q,local.kind,local.title,...(local.rows||[]).slice(0,12).map(x=>x.project?'#'+x.project:x.Ward_Name||x.name||'')].join(' ').slice(0,220)}
-  memory.push(entry)
+  if(online)memory.push(entry)
   if(memory.length>5)memory.shift()
   if(local.unmatched||local.kind==='choose')return
   const records=document.createElement('details')
@@ -388,6 +403,37 @@ export function mount(D){
   make(records,'summary',t('View local records','പ്രാദേശിക രേഖകൾ കാണുക')+' ('+local.rows.length+')')
   while(bubble.firstChild)records.append(bubble.firstChild)
   if(local.rows.length)bubble.append(records)
+  if(fast){
+   entry.answer=fast.ai.slice(0,235)
+   entry.lookup={name:'ask',arguments:{query:q}}
+   localTurn.lookup=entry.lookup
+   const prose=make(bubble,'p',fast.ai.replace(/ \[1\]$/,''),'reply')
+   bubble.prepend(prose)
+   const actions=make(bubble,'div','','nextActions')
+   if(fast.action==='complaint'){
+    const pdf=make(actions,'button',t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക'))
+    pdf.dataset.complaint=''
+    pdf.dataset.lang=language
+    if(brokenLight(original))pdf.dataset.issue=t('The streetlight is not working.','സ്ട്രീറ്റ് ലൈറ്റ് കത്തുന്നില്ല.')
+    const place=wardFor(D,original)
+    if(place)pdf.dataset.place=ml?place.WardMal:place.Ward_Name
+    source(actions,fast.urls[0],'K-SMART')
+   }else if(fast.action==='member')source(actions,fast.urls[0],t('Member profile','അംഗത്തിന്റെ പേജ്'))
+   else if(fast.action==='works'){
+    action(actions,t('Request records','രേഖകൾ ചോദിക്കാം'),()=>draft(local.rows))
+    source(actions,fast.urls[0],t('View report','റിപ്പോർട്ട് കാണുക'))
+   }else if(fast.action==='ward'){
+    action(actions,t('Ward member','വാർഡ് അംഗം'),()=>send(local.rows[0].Ward_Name+' member phone number'))
+    action(actions,t('Projects','പദ്ധതികൾ'),()=>send(local.rows[0].Ward_Name+' projects'))
+    source(actions,fast.urls[0],t('Ward directory','വാർഡ് പട്ടിക'))
+   }
+   else source(actions,fast.urls[0],t('Official guide','മാർഗരേഖ'))
+   if(!['works','ward'].includes(fast.action)&&!(fast.action==='benefit'&&!local.rows[0].office?.startsWith('Kodur')))callOffice(actions)
+   if(local.rows.length)bubble.append(records)
+   suggest.replaceChildren()
+   anchor(bubble)
+   return
+  }
   const preview=!/compare|versus|vs\b|താരതമ്യ/i.test(original)&&projectPreview(bubble,local)
   if(preview){
    bubble.prepend(preview)
@@ -404,7 +450,8 @@ export function mount(D){
   const ctrl=new AbortController()
   pending=ctrl
   stop.hidden=false
-  const timer=setTimeout(()=>ctrl.abort(),52000)
+  const timer=setTimeout(()=>ctrl.abort(),18000)
+  const help=setTimeout(()=>{if(token===turn&&local.rows.length&&!preview&&!records.open){records.open=true;status.textContent=t('Here are the matches while I check.','പരിശോധിക്കുന്നതിനിടെ ഈ രേഖകൾ നോക്കാം.')}},3500)
   let done=false,unverified=false,retryAfter=0
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,query:original,language,evidence_id,history:turns}),signal:ctrl.signal})
@@ -426,6 +473,8 @@ export function mount(D){
      cite.href=group.urls[0];cite.target='_blank';cite.rel='noopener';cite.title=group.title
     }else prose.append(document.createTextNode(part))
    }
+   const office=D.civic.find(x=>x.id==='office')
+   if(office?.phone&&result.ai.replace(/[\s-]/g,'').includes(office.phone))callOffice(make(bubble,'div','','nextActions'))
    if(result.fallback&&result.provider==='nvidia')make(bubble,'small',t('Answered by NVIDIA while Groq is rate-limited.','Groq പരിധിയിലെത്തിയതിനാൽ NVIDIA മറുപടി നൽകി.'))
    const refs=make(bubble,'details','','sources')
    make(refs,'summary',t('Sources','ഉറവിടങ്ങൾ')+' · '+result.sources.reduce((n,x)=>n+x.urls.length,0))
@@ -443,7 +492,7 @@ export function mount(D){
     records.firstChild.remove()
     bubble.append(...records.childNodes)
    }
-   clearTimeout(timer)
+   clearTimeout(help);clearTimeout(timer)
    if(pending===ctrl){pending=null;stop.hidden=true}
    if(token!==turn||!ai.checked||prev!==local)status.remove()
    else if(!done&&retryAfter){

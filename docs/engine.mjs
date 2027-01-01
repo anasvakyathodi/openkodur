@@ -367,9 +367,11 @@ export function quality(d){
 
 // Resolve short follow-ups against public place names and fiscal years.
 // Only the lookup is carried forward. Answers always come from a fresh read.
+export const completion=/complet(?:ed|ion|e\b)|finished|kazhinj(?!a (?:year|varsham))|theernn|poorthi|പൂർത്തി|കഴിഞ്ഞ(?! വർഷ)|തീർന്ന/i
 export function followupQuery(d,input,turns){
- if(!turns?.length)return input
- const q=norm(input),latest=turns.at(-1)
+ turns=turns||[]
+ if(!turns.length&&!completion.test(input))return input
+ const q=norm(input),latest=turns.at(-1)||{}
  const current=wardFor(d,input)
  const last=norm([latest.question,latest.lookup?.arguments?.query,latest.context].filter(Boolean).join(' '))
  // Read the question and lookup, never a generated answer or a list of
@@ -399,11 +401,14 @@ export function followupQuery(d,input,turns){
   if(!current&&!/2020|register|voter id|enrol|election/.test(q)){
    if(/voters?|electors?|വോട്ടർമാർ|വോട്ടർ എണ്ണം/.test(q))return place+' voters'
    if(/polling|booths?|പോളി|ബൂത്ത്/.test(q))return place+' polling stations'
-   if(/ward member|member aara|മെമ്പർ|പ്രതിനിധി/.test(q))return place+' member'
+   if(/ward member|member(?:ude)? (?:phone|number|contact)|member aara|മെമ്പർ|പ്രതിനിധി/.test(q))return place+' member'
   }
-  const topic=topics.find(t=>new RegExp(t[1]).test(q))||topics.find(t=>new RegExp(t[1]).test(norm(latest.question)))
+  const topic=topics.find(t=>new RegExp(t[1]).test(q))||(!current||!projectWords.test(q))&&topics.find(t=>new RegExp(t[1]).test(norm(latest.question+' '+(latest.lookup?.arguments?.query||''))))
   const zero=/zero|chelavilla|poojy|പൂജ്യ|ചെലവില്ല|no (?:spending|expense)|unspent/
   const list=[place,topic?.[0],zero.test(q)||(!year(q)&&zero.test(last))?'zero':'','projects',fy].filter(Boolean).join(' ')
+  const nearby=/^(?:avide|അവിടെ|there|what .*there|which .*there|in that ward|ആ വാർഡ)/.test(q)
+  if(!current&&nearby&&projectWords.test(q)&&!/(?:#|project |പദ്ധതി )\s*\d/.test(q)&&!/complaint|പരാതി|tender|ടെൻഡ/.test(q))return list
+  if(completion.test(q)&&!/(?:#|project |പദ്ധതി )\s*\d|benefit|pension|school certificate|course|compare|versus|താരതമ്യ/.test(q)&&(projectWords.test(q)||projects&&pointer))return list
   const changing=current&&(/^(?:what about|how about|and |pinne |പിന്നെ|അപ്പൊ)/.test(q)||q===norm(place)||q===norm(ward.WardMal)||/^(?:ward|വാർഡ്)\s*\d+[?.! ]*$/.test(q))
   if(changing&&!projectWords.test(q)&&!/voters?|member|polling|school|election|benefit|pension/.test(q)){
    if(voters)return place+' voters'

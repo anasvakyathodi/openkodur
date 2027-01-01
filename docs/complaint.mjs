@@ -71,11 +71,12 @@ export function complaints(D){
   const b=e.target.closest('[data-complaint]')
   if(!b)return
   selected=D.evidence.find(x=>x.id===b.dataset.complaint)
-  const ml=document.documentElement.lang==='ml',t=(a,b)=>ml?b:a
+  const ml=(b.dataset.lang||document.documentElement.lang)==='ml',t=(a,b)=>ml?b:a
   dialog.innerHTML='<form autocomplete="off"><div class="flex"><h2 id="complaintTitle">'+t('Prepare a complaint','പരാതി തയ്യാറാക്കാം')+'</h2><button type="button" class="close" aria-label="'+t('Close','അടയ്ക്കുക')+'">×</button></div><p>'+t('For the Secretary, Kodur Grama Panchayat. Keep names, phone numbers and ID numbers out of this form. Fill them in by hand.','കോഡൂർ ഗ്രാമപഞ്ചായത്ത് സെക്രട്ടറിക്ക്. പേര്, ഫോൺ, തിരിച്ചറിയൽ നമ്പർ എന്നിവ ഇവിടെ എഴുതരുത്. ആവശ്യമെങ്കിൽ പ്രിന്റിൽ പൂരിപ്പിക്കുക.')+'</p><label>'+t('Where is the issue?','എവിടെയാണ് പ്രശ്നം?')+'<input name="place" required maxlength="140" placeholder="'+t('Ward, road or landmark','വാർഡ്, റോഡ് അല്ലെങ്കിൽ സമീപസ്ഥലം')+'"></label><label>'+t('What happened?','എന്താണ് സംഭവിച്ചത്?')+'<textarea name="issue" rows="4" required maxlength="1000" placeholder="'+t('What you observed, when and how it affects people','നേരിട്ട് കണ്ട പ്രശ്നം, തീയതി, ആളുകൾക്ക് ഉണ്ടാകുന്ന ബുദ്ധിമുട്ട്')+'"></textarea></label><label>'+t('What action do you want?','എന്ത് നടപടി വേണം?')+'<textarea name="action" rows="3" required maxlength="500"></textarea></label><div class="ref"></div><p>'+t('Review before downloading. Take the PDF to an Akshaya centre and ask for help filing. Confirm the service and fee first. Keep your receipt.','വായിച്ചുറപ്പിച്ച് PDF അക്ഷയ കേന്ദ്രത്തിൽ കൊണ്ടുപോകുക. സേവനവും നിരക്കും ആദ്യം ചോദിക്കുക. സമർപ്പിച്ച ശേഷം രസീത് വാങ്ങുക.')+'</p><button class="phone" type="submit">'+t('Download draft PDF','കരട് PDF ഡൗൺലോഡ് ചെയ്യുക')+'</button><div role="status"></div><div class="actions"><a href="https://akshaya.kerala.gov.in/districts/10/malappuram" target="_blank" rel="noopener">'+t('Find an Akshaya centre','അക്ഷയ കേന്ദ്രം കണ്ടെത്തുക')+' ↗</a><a href="https://ksmart.lsgkerala.gov.in/" target="_blank" rel="noopener">K-SMART ↗</a></div></form>'
   const f=dialog.querySelector('form'),field=k=>f.elements.namedItem(k),message=f.querySelector('[role=status]')
   f.querySelector('.close').onclick=()=>dialog.close()
-  field('place').value=selected?.area||''
+  field('place').value=selected?.area||b.dataset.place||''
+  field('issue').value=b.dataset.issue||''
   field('action').value=t('Please inspect the location, take appropriate action and provide a written update.','സ്ഥലം പരിശോധിച്ച് ഉചിതമായ നടപടി സ്വീകരിക്കാനും വിവരം രേഖാമൂലം അറിയിക്കാനും അപേക്ഷിക്കുന്നു.')
   const reference=selected?[selected.area,selected.date,selected.evidence,t(selected.finding,selected.ml),selected.source].join(' · '):''
   if(reference)f.querySelector('.ref').textContent=t('Attached reference · ','അനുബന്ധ രേഖ · ')+reference

@@ -505,3 +505,12 @@ body[data-page=ask] header{border-color:#edf0ee}
 @media(max-height:520px){
  #chatHome #agent:not(:has(.intro)) .settings{padding-bottom:0}
 }
+#agent .preferences{order:5;margin:0 auto;width:100%;max-height:32dvh;overflow:auto}
+#agent .preferences>summary{font-size:13px;text-align:center;cursor:pointer;color:#37594e;line-height:1.5;padding:9px 0;min-height:40px}
+#agent .preferences[open]{background:#f4f8f6;border-radius:14px}
+#agent .nextActions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+#agent .nextActions :is(a,button){display:inline-flex;align-items:center;border-radius:14px;background:#edf6f1;color:#105641;border:0;min-height:44px;font-size:14px;font-weight:550;text-decoration:none;padding:9px 13px;margin:0}
+#agent .nextActions :is(a,button):first-child{background:#105341;color:white}
+#agent .suggest:empty,#chatHome #agent .suggest:empty{display:none}
+#agent .nextActions :is(a,button):hover{text-decoration:underline}
+#chatHome #agent:not(:has(.intro)) .head{min-height:44px;padding:0}
