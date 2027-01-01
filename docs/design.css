@@ -181,3 +181,182 @@ header #more{white-space:nowrap}
 .attached button{font-size:22px;line-height:1;padding:5px;min-width:44px}
 .filing{border:1px solid #cddfd6;background:white;padding:5px 18px;border-radius:12px}
 .filing summary{font-weight:620}
+#complaint{padding:0;border:0;border-radius:18px;width:min(94vw,610px);max-height:93dvh;color:var(--ink)}
+#complaint::backdrop{background:#0e302a80}
+#complaint form{margin:0;padding:24px;display:block}
+#complaint h2{margin:0}
+#complaint label{display:block;font-weight:600;margin:12px 0}
+#complaint input,#complaint textarea{display:block;width:100%;padding:10px;border:1px solid #bfcfc7;font:400 16px/1.5 Inter,Malayalam,sans-serif;border-radius:9px}
+#complaint .close{font-size:22px;line-height:1}
+#complaint .ref{overflow-wrap:anywhere;font-size:14px;background:var(--light);padding:10px}
+#complaint .ref:empty{display:none}
+#complaint .phone{width:100%}
+#complaint p{font-size:15px}
+.start{border-radius:20px;padding:30px 38px;background:#eaf3e9 url(kodur.svg) right bottom/auto 100% no-repeat}
+.start p,.start h1{margin:0}
+.shortcuts,.quicklinks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.shortcuts>*{color:#105744;background:white;flex:1;min-height:54px;text-decoration:none;text-align:center;border:1px solid #d0dfd8;padding:13px 8px;font-size:16px;font-weight:650;border-radius:12px}
+.shortcuts>*:hover{background:#ecf6ed;border-color:#8cad9d}
+.quicklinks{gap:12px 20px;font-size:15px}
+body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
+#chatHome #agent{position:static;width:100%;height:clamp(400px,53dvh,630px);margin:0;box-shadow:0 6px 18px #0f392008;border-radius:20px;background:#f0f5f2;border:1px solid #d4e2db;overflow:hidden}
+#chatHome #dismiss,body[data-page=ask] #launch{display:none}
+#chatHome #agent .head{padding:10px 18px}
+#chatHome .history{padding:8px 18px}
+#chatHome .answer{max-width:690px}
+#mic{padding:9px;background:#e1f1e8;color:#105744;min-width:48px;display:grid;place-items:center}
+#mic[aria-pressed=true]{background:#a43726;color:white}
+#dictation{font-size:13px;color:#315248;margin:2px 16px}
+#composer{align-items:center}
+#composer textarea{font:16px/1.45 Inter,Malayalam,sans-serif}
+#agent .suggest button{font-size:14px}
+#agent .head button{font-size:14px}
+.update{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;align-items:center;margin:8px 0;padding:16px 20px}
+.update div{font-size:14px}
+@media(max-width:760px){
+ .start{padding:18px;background-size:auto 85px;padding-bottom:85px}
+ .start h1,html[lang=ml] .start h1{font-size:25px}
+ .start p{font-size:14px}
+ .shortcuts{gap:6px;margin:10px 0;align-items:stretch}
+ .shortcuts>*{padding:9px 3px;display:grid;place-items:center;font-size:14px}
+ #chatHome #agent{height:clamp(465px,64dvh,650px)}
+ #chatHome .history{padding:4px 10px}
+ #chatHome #agent .head{padding:8px 12px}
+ #chatHome .head #alanguage{display:none}
+ #chatHome #privacy{display:none}
+ #composer{margin:6px;gap:4px}
+ #mic,#send{min-width:42px;width:42px}
+ #agent .head button{font-size:12px}
+ #agent .head{gap:4px}
+ .update{display:block}
+ .update a{display:block}
+}
+.atlas {
+  --brand: #105744; --tint: #e9f1ed; --ink: #1b302a; --muted: #52655d;
+  --line: #d5ded8; --edge: #7f938a; --land: #eaede5;
+  display: grid; grid-template: clamp(540px, 76vh, 720px) / clamp(280px, 30vw, 336px) minmax(0, 1fr); gap: 20px;
+  width: 100%; max-width: 1140px; margin: 24px auto 0;
+  color: var(--ink); font: 400 1rem/1.6 Inter, Malayalam, system-ui, sans-serif;
+}
+.atlas, .atlas * { box-sizing: border-box; }
+.atlas :where(button, input, select) { margin: 0; font: inherit; letter-spacing: 0; color: inherit; }
+.atlas :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.rail, .mapBox {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+}
+.wardTools { flex: none; display: grid; gap: 8px; padding: 16px; border-bottom: 1px solid var(--line); }
+.wardTools input {
+  width: 100%; min-height: 48px; padding: 8px 14px 8px 44px; -webkit-appearance: none; appearance: none;
+  border: 1px solid var(--edge); border-radius: 10px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2352655d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5'/%3E%3Cpath d='m12 12 4 4'/%3E%3C/svg%3E") no-repeat 14px center / 18px;
+}
+.wardTools input::placeholder { color: var(--muted); opacity: 1; }
+.wardList {
+  flex: 1 1 0; min-height: 0; display: grid; align-content: start; gap: 2px;
+  margin: 0; padding: 8px; list-style: none;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--edge) transparent;
+}
+.wardRow {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; min-height: 56px; padding: 8px 12px 8px 8px; text-align: start; font-weight: 500;
+  overflow-wrap: break-word; background: none; border: 0; border-radius: 10px; cursor: pointer;
+}
+.wardRow[hidden] { display: none; } /* keeps search filtering working over display: grid */
+.wardRow:hover { background: var(--tint); }
+.wardRow:is([aria-pressed="true"], [aria-current="true"], .active) { --muted: #dcebe4; color: #fff; background: var(--brand); }
+.wardRow:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+.wardNo {
+  display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #fff; border-radius: 50%;
+  color: #fff; background: var(--brand); font-size: .875rem; font-weight: 700; line-height: 1;
+}
+.wardNo, .count { font-variant-numeric: tabular-nums; }
+.count { color: var(--muted); font-size: .875rem; text-align: end; white-space: nowrap; }
+.mapBar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+#ward {
+  flex: 0 1 300px; min-width: 0; min-height: 48px; padding: 8px 48px 8px 16px; text-overflow: ellipsis;
+  -webkit-appearance: none; appearance: none; border: 1px solid var(--edge); border-radius: 10px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23105744' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 16px;
+}
+.mapBar a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-inline-start: auto; color: var(--brand); font-weight: 600; text-underline-offset: 5px; }
+.mapBar a::after { flex: none; }
+#map { flex: 1 1 0; height: auto; min-height: 0; margin: 0; border: 0; border-radius: 0; isolation: isolate; background: var(--land); font-family: inherit; }
+#map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; color: var(--brand); }
+.mapKey { flex: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.mapKey span { display: inline-flex; align-items: center; gap: 8px; }
+.mapKey i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--brand); } /* swatches: <i>, <i class="dot">, <i class="road"> */
+.mapKey i.dot { width: 9px; height: 9px; background: #3f7a66; }
+.mapKey i.road { width: 22px; height: 3px; border-radius: 2px; background: #8a9d93; }
+@media (max-width: 860px) {
+  .atlas { grid-template: auto auto / minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .wardList { flex: none; max-height: 17rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); overscroll-behavior: auto; }
+  #map { flex: none; height: clamp(320px, 62svh, 480px); }
+}
+@media (max-width: 520px) {
+  .wardTools, .mapBar, .mapKey { padding-inline: 12px; }
+  #ward { flex-basis: 100%; }
+  .mapBar a { margin-inline-start: 0; }
+}
+.atlas .wardList{grid-auto-rows:max-content}
+.wardRow{font-size:15px}
+.mapBox .mapBar a{font-size:14px}
+.mapBar #ward{max-width:100%}
+.wardRow[aria-pressed=true] .wardNo{background:#fff;color:#105744}
+#map .wardpin{display:grid;place-items:center;box-shadow:0 2px 5px #0b39243b;line-height:1;font:650 13px Inter,sans-serif;border:2px solid white}
+#map .wardpin:hover{background:#a34520}
+[data-page=wards] #top>details{background:white;border:1px solid var(--edge);border-radius:12px;padding:8px 16px}
+@media(max-width:860px){.mapBox{grid-row:1}.atlas .wardList{max-height:200px}.atlas .mapBar{gap:5px}.mapBox .mapBar a{min-height:36px}}
+.ledgerBar{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;align-items:end}
+.ledgerBar label{font-size:14px;color:#3f554c;font-weight:600;min-width:0}
+.ledgerBar :is(input,select){display:block;width:100%!important;color:var(--ink);font-size:16px;font-weight:450;margin-top:5px;min-height:48px}
+.ledgerFilters{margin:16px 0;background:#fff;border:1px solid var(--edge);padding:5px 16px;border-radius:13px}
+.ledgerFilters[open]{padding-bottom:16px}
+.ledgerFilters summary{font-weight:600}
+.ledgerFilters .ledgerBar{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+#projectList{margin:16px 0}
+.projectRow{background:white;border:1px solid var(--edge);border-radius:14px}
+.projectRow summary{display:grid;align-items:center;gap:14px;grid-template-columns:60px 1fr 154px 154px 24px;padding:15px 20px;color:var(--ink);list-style:none}
+.projectRow summary::-webkit-details-marker{display:none}
+.projectRow summary:after{content:'+';font-size:22px;text-align:center;color:var(--pine)}
+.projectRow[open] summary:after{content:'−'}
+.projectRow summary span:not(.pid){font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.projectRow small{display:block;font-weight:450}
+.pid{color:var(--pine);font-weight:600}
+.projectInfo{padding:12px 20px;background:#f2f7f4;border-radius:0 0 14px 14px;overflow-wrap:anywhere}
+.fundRow{padding:10px 0;border-bottom:1px solid #dae4df}
+@media(max-width:760px){
+ .ledgerBar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ledgerBar>label:has(#filter){grid-row:1;grid-column:1/-1}
+ .projectRow summary{grid-template-columns:1fr 1fr 24px;gap:6px;padding:14px}
+ .projectRow summary strong{grid-column:1/-1;grid-row:2}
+ .projectRow summary:after{grid-column:3;grid-row:1}
+ .projectRow summary span:not(.pid){text-align:left;grid-row:3}
+ .start{background-size:155px auto;padding:12px 14px}
+ .start p{display:none}
+ .start h1,html[lang=ml] .start h1{font-size:20px;max-width:65%}
+ #chatHome #agent{height:clamp(380px,calc(100dvh - 308px),580px)}
+ #chatHome #agent .head{padding:3px 12px}
+ #chatHome .answer{font-size:15px;padding:10px 12px}
+ #chatHome .mode{font-size:12px;padding:5px 12px}
+ #chatHome #dictation{font-size:12px}
+ #chatHome .suggest{padding:4px 10px}
+ #chatHome #message{height:46px}
+ .shortcuts>*{font-size:13px;padding:7px 4px;min-height:48px}
+ .atlas #map{height:355px}
+ .mapBox .mapBar a{min-height:32px}
+}
+@media(max-width:360px){
+ .start{background-size:115px auto}
+ .shortcuts>*{font-size:12px;min-width:0;overflow-wrap:anywhere}
+ .projectRow summary span:not(.pid){font-size:14px}
+}
+@media(max-width:760px){
+ #chatHome #agent{height:clamp(355px,calc(100svh - 348px),540px)}
+ .start h1,html[lang=ml] .start h1{font-size:18px}
+ #chatHome #agent .head{min-height:46px}
+ #chatHome #agent .answer{font-size:15px}
+ #chatHome .mode{line-height:1.4}
+ #chatHome #dictation{line-height:1.35}
+ html[lang=ml] .shortcuts>*{font-size:13px}
+}
+@media(min-width:761px){header nav:has(.extra .mobileWard a[aria-current]) #more,header nav:has(.extra .mobileProjects a[aria-current]) #more{background:transparent;color:inherit}}

@@ -24,7 +24,7 @@ createServer(async(req,res)=>{
   const file=path==='/'?'index.html':path.substring(1)
   if(!/^[a-zA-Z0-9_.\/-]+$/.test(file)||file.includes('..'))throw Error()
   let body=await read(file)
-  if(file==='index.html'&&env.NVIDIA_API_KEY)body=body.toString().replace('<head>','<head><meta name="ai-endpoint" content="/ask">')
+  if(file==='index.html'&&env.NVIDIA_API_KEY)body=body.toString().replace('https://openkodur-mcp.openkodur.workers.dev/ask','/ask')
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'})
   res.end(body)
  }catch{res.writeHead(404);res.end()}

@@ -1,3 +1,5 @@
+import {ledger} from './ledger.mjs'
+import {complaints} from './complaint.mjs'
 import {benefits,icon} from './benefits.mjs'
 let dispose
 import {label,lines,portal,totals} from './trace.mjs'
@@ -33,7 +35,7 @@ function render(kind,a){
  if(kind==='wards')return card(x.SEC,x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name),'<p>'+esc(x.member_role)+'</p><dl>'+field(t('Electors','വോട്ടർമാർ'),x.electors)+field(t('Mapped area (ha)','ഭൂപടത്തിലെ വിസ്തീർണം (ഹെക്ടർ)'),x.area_ha)+field(t('Mapped roads & paths (km)','റോഡും വഴികളും (കി.മീ.)'),x.osm_highway_km)+field(t('Polling sites','പോളിങ് കേന്ദ്രങ്ങൾ'),x.stations)+'</dl>'+link(x.profile,t('Member','അംഗം')))
  if(kind==='places')return card(x.kind,x.name||x.kind,'<p>'+x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward+'</p>'+link('https://www.openstreetmap.org/'+x.osm,'OpenStreetMap'))
  if(kind==='programmes')return card(x[0],x[ml?2:1],'<p>'+esc(x[ml?4:3])+'</p>'+link(x[5]))
- return card(x.date+' · '+x.evidence,x.area,'<p>'+esc(ml?x.ml:x.finding)+'</p>'+(ml?'<details><summary>English</summary>'+esc(x.finding+' '+x.follow_up)+'</details>':'<p>'+esc(x.follow_up)+'</p>')+'<div class="recordLinks">'+link(x.source,t('Read record','രേഖ കാണുക'))+'<button data-issue="'+esc(x.id)+'">'+icon('M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z M7 10h10M7 14h6')+t('Ask about this','ചോദിക്കാം')+'</button></div>')
+ return card(x.date+' · '+x.evidence,x.area,'<p>'+esc(ml?x.ml:x.finding)+'</p>'+(ml?'<details><summary>English</summary>'+esc(x.finding+' '+x.follow_up)+'</details>':'<p>'+esc(x.follow_up)+'</p>')+'<div class="recordLinks">'+link(x.source,t('Read record','രേഖ കാണുക'))+'<button data-issue="'+esc(x.id)+'">'+icon('M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z M7 10h10M7 14h6')+t('Ask about this','ചോദിക്കാം')+'</button><button data-complaint="'+esc(x.id)+'">'+t('Complaint PDF','പരാതി PDF')+'</button></div>')
  }).join(''))
 }
 function answer(q){
@@ -43,9 +45,13 @@ function answer(q){
  ml=prev
 }
 function page(){
+ renderPage()
+ document.dispatchEvent(new Event('route-ok'))
+}
+function renderPage(){
  dispose?.(); dispose=null
  if(map){map.remove();map=null}
- const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),updates:t('New documents','പുതിയ രേഖകൾ'),data:t('Open data','തുറന്ന ഡാറ്റ')}
  let id=location.hash.slice(1).split('?')[0];if(!Object.hasOwn(tabs,id))id='ask'
  document.body.dataset.page=id
  document.body.classList.toggle('tracking',id==='followup'||id==='priorities')
@@ -53,7 +59,7 @@ function page(){
  $('#language').innerHTML=icon('M2 5h12M8 2v3M4 9q2 4 7 6M12 5q-1 8-10 12M12 21l5-13 5 13M14 17h6')+t('മലയാളം','English')
  $('#launch').setAttribute('aria-label',t('Ask OpenKodur','ചോദിക്കാം'))
  $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
- const nav=['ask','benefits','projects','wards','priorities','followup','evidence','programmes','data'].map(k=>[k,tabs[k]]).map(([k,v])=>'<a href="#'+k+'" '+(k===id?'aria-current=page':'')+'>'+v+'</a>')
+ const nav=['ask','benefits','projects','wards','priorities','followup','evidence','programmes','updates','data'].map(k=>[k,tabs[k]]).map(([k,v])=>'<a href="#'+k+'" '+(k===id?'aria-current=page':'')+'>'+v+'</a>')
  $('nav').innerHTML=nav.slice(0,4).join('')+'<button id=more aria-expanded=false>'+t('More','കൂടുതൽ')+' ▾</button><div class=extra>'+'<span class=mobileProjects>'+nav[2]+'</span><span class=mobileWard>'+nav[3]+'</span>'+nav.slice(4).join('')+'</div>'
  $('#more').onclick=e=>{let on=$('nav').classList.toggle('expanded');e.currentTarget.setAttribute('aria-expanded',on)}
  $('nav').classList.remove('expanded')
@@ -61,7 +67,7 @@ function page(){
  const failures=Object.values(D.status.checks).filter(x=>x.error).length
  $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. Search runs locally. Optional AI sends questions to NVIDIA.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. AI തിരഞ്ഞെടുത്താൽ ചോദ്യം NVIDIA യിലേക്ക് അയയ്ക്കും.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
  out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
- if(id==='projects')top.innerHTML+='<p><a href="#followup">'+t('Track all 80 zero-spending projects into 2026–27','ചെലവ് പൂജ്യമായ 80 പദ്ധതികളുടെ തുടർച്ച പരിശോധിക്കുക')+' →</a></p>'
+ if(id==='projects'){ledger({D,top,out,esc,t,link,exportRows:a=>rows=a});return}
  if(id==='priorities'){
   top.innerHTML+='<p>'+t('Independent proposals for the Grama Sabha, ranked by everyday access, urgency and existing commitments. Verify site conditions and overlap with approved works before requesting funds.','ദൈനംദിന ആവശ്യവും അടിയന്തരതയും നിലവിലെ പദ്ധതികളും പരിഗണിച്ചുള്ള ഗ്രാമസഭാ നിർദേശങ്ങൾ. ഫണ്ട് ചോദിക്കുന്നതിന് മുമ്പ് സ്ഥലവും പദ്ധതികളും പരിശോധിക്കുക.')+'</p><p>'+dl('priorities.json','JSON')+' · <a href="#wards">'+t('Ward data','വാർഡ് വിവരങ്ങൾ')+'</a> · <a href="#followup">'+t('Zero spending','പൂജ്യം ചെലവ്')+'</a></p>'
   out.innerHTML=['Valiyad','Kodur'].map(k=>title(k==='Valiyad'?'Valiyad · Ward 13':'Across Kodur',k==='Valiyad'?'വലിയാട് · വാർഡ് 13':'കോഡൂർ പഞ്ചായത്ത്')+render(id,D.priorities.filter(x=>x.scope===k))).join('')
@@ -80,14 +86,21 @@ function page(){
   $('#filter').oninput=$('#match').onchange=update;update();return
  }
  if(id==='ask'){
- top.innerHTML='<div class=hero><small>'+t('KODUR, MALAPPURAM　 ·　 INDEPENDENT CIVIC SITE','കോഡൂർ, മലപ്പുറം · സർക്കാർ സൈറ്റല്ല')+'</small><h1>'+t('What’s happening in Kodur?','കോഡൂരിൽ എന്താണ് നടക്കുന്നത്?')+'</h1>'+input()+'<div class=chips>'+example()+'</div></div><p>'+t('Search public records by topic, ward or project number. Leave out personal details.','വിഷയം, വാർഡ്, പദ്ധതി നമ്പർ എന്നിവ ഉപയോഗിച്ച് തിരയാം. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')+'</p>'
- top.insertAdjacentHTML('beforeend','<a href="#priorities">'+t('Development priorities','വികസന മുൻഗണനകൾ')+'</a> · <a href="#followup">'+t('Track the 80 projects with ₹0 spent','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ പരിശോധിക്കുക')+' →</a>')
- $('#top form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
- if(question){answer(question);return}
+ top.innerHTML='<div class="start"><div><h1>'+t('How can we help?','എങ്ങനെ സഹായിക്കാം?')+'</h1><p>'+t('Ask about Kodur in English or Malayalam.','കോഡൂരിനെക്കുറിച്ച് മലയാളത്തിൽ ചോദിക്കാം.')+'</p></div></div><div class="shortcuts"><a href="#benefits">'+t('Find benefits','ആനുകൂല്യങ്ങൾ')+'</a><button data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF')+'</button><a href="#wards">'+t('Find my ward','എന്റെ വാർഡ്')+'</a></div><div id="chatHome"></div>'
+ top.insertAdjacentHTML('beforeend','<div class="quicklinks"><a href="#evidence">'+t('Local issues','പ്രാദേശിക പ്രശ്നങ്ങൾ')+'</a><a href="#priorities">'+t('Development priorities','വികസന മുൻഗണനകൾ')+'</a><a href="#followup">'+t('80 zero-spending projects','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ')+'</a><a href="#updates">'+t('New documents','പുതിയ രേഖകൾ')+'</a></div>')
  const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
  out.innerHTML=title('Kodur in 2025–26','കോഡൂർ 2025–26')+'<div class=stats>'+[[t('Plan outlay','പദ്ധതി അടങ്കൽ'),money(sum('outlay_INR'))],[t('Reported spending','രേഖപ്പെടുത്തിയ ചെലവ്'),money(sum('spent_INR'))],[t('Projects reporting zero spend','ചെലവ് പൂജ്യമായ പദ്ധതികൾ'),D.projects.filter(x=>!x.spent_INR).length+' / '+D.projects.length]].map(([a,b],i)=>'<a class=stat href="#'+(i===2?'followup':'projects')+'"><small>'+a+'</small><strong>'+b+'</strong>'+(i===2?'<small>'+t('Work status unknown','പ്രവൃത്തി നില വ്യക്തമല്ല')+'</small>':'')+'</a>').join('')+'</div><p>'+link(plan+'#page=24',t('Annual plan · 13 May 2026','വാർഷിക പദ്ധതി · 13 മേയ് 2026'))+' · '+t('Zero expenditure alone cannot establish whether work started.','ചെലവ് പൂജ്യമായാലും പണി തുടങ്ങിയിട്ടില്ലെന്ന് ഉറപ്പിക്കാനാവില്ല.')+'</p>'+title('Find help for your household','സഹായ പദ്ധതികൾ')+'<a href="#benefits">'+t('View all benefit guides','എല്ലാ ആനുകൂല്യങ്ങളും')+' →</a>'+grid(D.benefits.slice(0,3).map((x,i)=>'<a class="stat homeBenefit" href="#benefits?scheme='+i+'"><h3>'+esc(t(x.name,x.ml))+' →</h3><p>'+esc(t(x.who,x.who_ml))+'</p></a>').join(''));return
  }
+ if(id==='updates'){
+  const items=D.status.history||[]
+  const latest=items.filter(i=>!i.baseline&&i.first===D.status.checked).length
+  top.innerHTML+='<div class="panel"><strong>'+latest+t(' new listings on the last check',' പുതിയ രേഖകൾ കഴിഞ്ഞ പരിശോധനയിൽ')+'</strong><br>'+esc(D.status.checked)+' · '+items.length+t(' tracked links',' രേഖകൾ')+(failures?' · '+failures+t(' checks failed',' പരിശോധനകൾ പരാജയപ്പെട്ടു'):'')+'</div>'
+  top.innerHTML+='<p>'+t('Dates show when OpenKodur first found a link. The original publication date may differ. A listing alone does not update the assistant’s answers.','ലിങ്ക് ആദ്യം കണ്ടെത്തിയ തീയതിയാണ് കാണിക്കുന്നത്. പ്രസിദ്ധീകരിച്ച തീയതി വ്യത്യസ്തമാകാം. പട്ടികയിൽ ചേർത്താൽ മാത്രം മറുപടികൾ മാറില്ല.')+'</p><a href="#data">'+t('Check source status','പരിശോധനാ നില')+'</a>'
+  out.innerHTML=items.map(x=>'<article class="update"><small>'+esc(x.first.slice(0,10))+' · '+(x.baseline?t('Initial list','ആദ്യ പട്ടിക'):t('New listing','പുതിയ ലിങ്ക്'))+'</small>'+link(x.url,x.name)+'<div>'+esc(x.expires?t('Listed until ','അവസാന തീയതി ')+x.expires:x.url===plan?t('Project amounts extracted','പദ്ധതി തുകകൾ ചേർത്തു'):D.evidence.some(e=>e.source.split('#')[0]===x.url)?t('Selected findings reviewed','ചില വിവരങ്ങൾ പരിശോധിച്ചു'):t('Link only','ലിങ്ക് മാത്രം'))+'</div></article>').join('')
+  return
+ }
  if(id==='data'){
+ top.innerHTML+='<p>Remote MCP</p><code>https://openkodur-mcp.openkodur.workers.dev/mcp</code><br><a href="#updates">'+t('View document history','രേഖകളുടെ പട്ടിക')+' →</a>'
  out.innerHTML='<div class=panel>'+title('Public downloads','ഡൗൺലോഡുകൾ')+'<div class=chipsList>'+names.map(k=>dl(k+'.json',k+' · JSON')).join('')+'</div><p>'+['Buildings.geojson','Roads.geojson','Environment.geojson','Places.geojson','Landcover2021.tif','Surface_m.tif'].map(k=>dl(k,k)).join(' · ')+'</p><p>'+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')+' · '+link('https://esa-worldcover.org/en/data-access','ESA WorldCover 2021 v200 · CC BY 4.0')+' · '+link('https://registry.opendata.aws/copernicus-dem/','Copernicus GLO-30')+'</p><p>'+link('https://wardmap.ksmart.live/','K-SMART')+' · '+link(sec,'SEC')+' · '+link(gp,'Kodur GP')+' · <a href="sources.txt">Methods & licences</a></p>'+title('Connect an AI assistant','AI അസിസ്റ്റന്റുമായി ബന്ധിപ്പിക്കാൻ')+'<p>'+t('With Node.js 20+, download both files together. Set your MCP client command to node and pass the full path to openkodur.mjs as its argument. The server reads published data over HTTPS.','Node.js 20+ ഉപയോഗിക്കുക. രണ്ടു ഫയലുകളും ഒരേ ഫോൾഡറിൽ സൂക്ഷിച്ച് MCP ക്ലയന്റിൽ node കമാൻഡിനൊപ്പം openkodur.mjs ഫയലിന്റെ പൂർണ പാത നൽകുക.')+'</p><a href="openkodur.mjs" download>openkodur.mjs ↓</a> · <a href="engine.mjs" download>engine.mjs ↓</a><p><code>node /path/to/openkodur.mjs</code></p><p>Node.js 20+ · npx</p><code>npx -y github:anasvakyathodi/openkodur</code><p><a href="https://github.com/anasvakyathodi/openkodur">GitHub ↗</a></p>'+title('Source checks','പരിശോധനകൾ')+Object.entries(D.status.checks).map(([k,v])=>'<p>'+link(v.url,k)+' · '+esc(v.error||'OK')+' · '+t('Last verified ','അവസാനം പരിശോധിച്ചത് ')+esc(v.checked||'—')+' · '+t('Changed ','മാറിയത് ')+esc(v.changed||'—')+'</p>').join('')+D.status.documents.filter(x=>!x.expires||x.expires>=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})).map(x=>'<p>'+link(x.url,x.name)+' · '+esc(x.status)+'</p>').join('')+'</div>';return
  }
  const review=checkList.some(x=>x.review)
@@ -102,25 +115,55 @@ function page(){
  top.innerHTML+='<p>'+intro[id]+'</p>'
  if(id==='evidence'){
   const how=ask(D,'complaint portal',ml?'ml':'en')
-  top.innerHTML+='<details class="filing"><summary>'+esc(how.title)+'</summary><p>'+esc(how.note)+'</p><div class="actions">'+how.rows.map(r=>link(r[5],r[ml?2:1])).join('')+'</div></details>'
+  top.innerHTML+='<button class="phone" data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക')+'</button><details class="filing" ><summary>'+esc(how.title)+'</summary><p>'+esc(how.note)+'</p><div class="actions">'+how.rows.map(r=>link(r[5],r[ml?2:1])).join('')+'</div></details>'
  }
  if(id==='wards'){
  const roll=D.status.checks['Ward roll'],total=D.wards.reduce((s,x)=>s+x.electors,0)
  top.innerHTML+='<details><summary>'+total.toLocaleString('en-IN')+t(' registered voters · Compare all wards',' വോട്ടർമാർ · വാർഡുകൾ താരതമ്യം ചെയ്യുക')+'</summary><p>'+t('Elector counts exclude children and unregistered residents. Last verified ','ഇത് ജനസംഖ്യയല്ല. അവസാനം പരിശോധിച്ചത് ')+esc(roll.checked)+(roll.error?t(' · Latest check failed, saved counts shown',' · പുതിയ പരിശോധന പരാജയപ്പെട്ടു'):'')+'</p>'+link(sec,t('SEC totals','തിരഞ്ഞെടുപ്പ് കമ്മീഷൻ'))+' · '+link('https://sec.kerala.gov.in/public/voters/list',t('Official voter lookup','വോട്ടർ പട്ടിക'))+' · '+dl('wards.json','JSON')+'<div class=scroll><table><thead><tr>'+[t('Ward','വാർഡ്'),t('Men','പുരുഷൻ'),t('Women','സ്ത്രീ'),t('Other','മറ്റുള്ളവർ'),t('Total','ആകെ')].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+[...D.wards].sort((a,b)=>b.electors-a.electors).map(x=>'<tr><td>'+x.WardNumber+' · '+esc(t(x.Ward_Name,x.WardMal))+'</td><td>'+x.roll_m+'</td><td>'+x.roll_f+'</td><td>'+x.roll_other+'</td><td>'+x.electors+'</td></tr>').join('')+'</tbody></table></div></details>'
 
- top.innerHTML+='<select id=ward aria-label="Ward"><option value="">'+t('All wards','എല്ലാ വാർഡുകളും')+'</option>'+D.wards.map(x=>'<option value="'+x.WardNumber+'">'+x.WardNumber+' · '+esc(ml?x.WardMal:x.Ward_Name)+'</option>').join('')+'</select> '+link('https://wardmap.ksmart.live/',t('Official boundaries','വാർഡ് അതിരുകൾ'))+'<div id=map></div><small>'+t('Mapped points may be missing or duplicated. Electors are not population.','ഭൂപടം അപൂർണം. വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയല്ല.')+'</small>'
- const m=map=L.map('map',{preferCanvas:true,maxZoom:19}).setView([11.024,76.07],13)
- m.attributionControl.addAttribution(link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'))
- const choose=()=>{let n=+$('#ward').value,x=D.wards[n-1];if(x)m.setView(x.center,16);else m.fitBounds(D.wards.map(x=>x.center),{padding:[20,20]});out.innerHTML=render('wards',x?[x]:D.wards)+(x?render('places',D.places.filter(p=>p.ward===n)):'')}
+ const name=x=>ml?x.WardMal:x.Ward_Name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())
+ top.innerHTML+='<div class="atlas"><aside class="rail"><div class="wardTools"><strong>'+t('Wards · Voters','വാർഡുകൾ · വോട്ടർമാർ')+'</strong><input id="wardSearch" type="search" placeholder="'+t('Name or number','പേരോ നമ്പറോ')+'" aria-label="'+t('Find ward','വാർഡ് തിരയുക')+'"></div><div class="wardList">'+D.wards.map(x=>'<button class="wardRow" data-ward="'+x.WardNumber+'"><span class="wardNo">'+x.WardNumber+'</span>'+esc(name(x))+'<span class="count">'+x.electors.toLocaleString('en-IN')+'</span></button>').join('')+'<p hidden id="noWard">'+t('No matching ward','വാർഡ് കണ്ടെത്താനായില്ല')+'</p></div></aside><div class="mapBox"><div class="mapBar"><select id=ward aria-label="'+t('Select ward','വാർഡ് തിരഞ്ഞെടുക്കുക')+'"><option value="">'+t('All 23 wards','എല്ലാ വാർഡുകളും')+'</option>'+D.wards.map(x=>'<option value="'+x.WardNumber+'">'+x.WardNumber+' · '+esc(name(x))+'</option>').join('')+'</select>'+link('https://wardmap.ksmart.live/',t('Official boundaries','ഔദ്യോഗിക അതിരുകൾ'))+'</div><div id=map></div><div class="mapKey"><span><i></i>'+t('Ward number','വാർഡ് നമ്പർ')+'</span><span>'+t('Approximate boundaries · Select a ward for local places','ഏകദേശ അതിരുകൾ · സ്ഥലങ്ങൾ കാണാൻ വാർഡ് തിരഞ്ഞെടുക്കുക')+'</span></div></div></div>'
+ const m=map=L.map('map',{preferCanvas:false,maxZoom:19,zoomSnap:.1,scrollWheelZoom:false})
+ m.attributionControl.addAttribution(link('https://github.com/madpk/kerala-ward-map','Ward data')+' · '+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'))
+ const bounds=new Map(),pins=L.layerGroup().addTo(m),points=L.layerGroup().addTo(m)
+ const select=n=>{$('#ward').value=n;choose()}
+ const colors=['#8dcab1','#d5dca2','#94cbd2','#f0ca95','#b0bce2']
+ const style=i=>({color:'#518272',weight:1.4,fillColor:colors[i%5],fillOpacity:.78})
+ function choose(){
+  const n=+$('#ward').value,x=D.wards[n-1]
+  bounds.forEach((layer,i)=>layer.setStyle(n===i?{weight:3,fillOpacity:.35,color:'#115442'}:style(i)))
+  points.clearLayers();pins.clearLayers()
+  if(x){
+   if(bounds.has(n))m.fitBounds(bounds.get(n).getBounds(),{padding:[18,18],animate:false})
+   else m.setView(x.center,16)
+   D.places.filter(p=>p.ward===n).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:6,color:'#fff',weight:2,fillColor:'#115443',fillOpacity:1}).addTo(points).bindPopup(esc(p.name||p.kind)))
+  }else{
+   m.fitBounds(bounds.size?L.featureGroup([...bounds.values()]).getBounds():D.wards.map(x=>x.center),{padding:[18,18],animate:false})
+   D.wards.forEach(p=>L.marker(p.center,{title:name(p),icon:L.divIcon({className:'wardpin',html:String(p.WardNumber),iconSize:[27,27]})}).addTo(pins).bindTooltip(esc(name(p))).on('click',()=>select(p.WardNumber)))
+  }
+  document.querySelectorAll('.wardRow').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ward===n))
+  out.innerHTML=x?render('wards',[x])+render('places',D.places.filter(p=>p.ward===n)):''
+ }
+ $('.wardList').onclick=e=>{const b=e.target.closest('[data-ward]');if(b){select(b.dataset.ward);if(innerWidth<=860)$('.mapBox').scrollIntoView()}}
+ $('#wardSearch').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase()
+  document.querySelectorAll('.wardRow').forEach((b,i)=>{const x=D.wards[i];b.hidden=!(x.Ward_Name.toLowerCase().includes(q)||x.WardMal.includes(q)||String(i+1)===q)})
+  $('#noWard').hidden=!!$('.wardRow:not([hidden])')
+ }
  $('#ward').onchange=choose;choose()
- fetch('data/Roads.geojson').then(r=>r.json()).then(x=>{if(map===m)L.geoJSON(x,{style:{weight:2,color:'#849a90'},interactive:false}).addTo(m).bringToBack()})
- D.places.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1,fillColor:'#1b6d56',fillOpacity:.9}).addTo(m).bindPopup(esc(p.name||p.kind)))
- D.wards.forEach(p=>L.marker(p.center,{icon:L.divIcon({className:'wardpin',html:String(p.WardNumber),iconSize:[26,26]})}).addTo(m).bindTooltip(esc(p.Ward_Name)).on('click',()=>{$('#ward').value=p.WardNumber;choose()}));return
+ fetch('data/WardShapes.geojson').then(r=>r.json()).then(data=>{
+  if(map!==m)return
+  L.geoJSON(data,{style:f=>style(f.properties.ward),onEachFeature:(f,l)=>{const i=f.properties.ward;bounds.set(i,l);l.bindTooltip(esc(name(D.wards[i-1]))).on('click',()=>select(i))}}).addTo(m)
+  choose()
+ }).catch(()=>{if(map===m)$('.mapKey').textContent=t('Shapes unavailable · showing centres','അതിരുകൾ ലഭ്യമല്ല')})
+ fetch('data/Roads.geojson').then(r=>r.json()).then(x=>{if(map===m)L.geoJSON(x,{style:{weight:1.3,color:'#70887c',opacity:.7},interactive:false}).addTo(m).bringToBack()}).catch(()=>{})
+ return
+
  }
  top.innerHTML+='<div class=flex><input id=filter type=search aria-label="Filter" placeholder="'+t('Search these records','തിരയുക')+'">'+(id==='projects'?'<label><input type=checkbox id=zero> '+t('Zero expenditure only','ചെലവ് പൂജ്യം മാത്രം')+'</label>':'')+'</div>'
  function filter(){let q=$('#filter').value.trim().toLowerCase(),a=D[id].filter(x=>(id==='projects'?(!$('#zero').checked||!x.spent_INR)&&(x.short_label.toLowerCase().includes(q.replace('വലിയാട്','valiyad'))||String(x.project)===q):Object.values(x).join(' ').toLowerCase().includes(q)));out.innerHTML=a.length?render(id,a):'<p>'+t('No matches in this list.','ഈ പട്ടികയിൽ ഫലങ്ങൾ ലഭ്യമല്ല.')+'</p>'}
  $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('expanded')){$('#more').click();$('#more').focus()}})
-document.onclick=e=>{if(!e.target.closest('nav')&&$('nav').classList.contains('expanded'))$('#more').click();const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-2025-26.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
-try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.innerHTML='<p>Could not load records. രേഖകൾ ലഭിച്ചില്ല.</p><button id=retry>Retry · വീണ്ടും ശ്രമിക്കുക</button>';$('#retry').onclick=()=>location.reload()}
+document.onclick=e=>{if(!e.target.closest('nav')&&$('nav').classList.contains('expanded'))$('#more').click();const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-'+(rows[0]?.year||'2025-26')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
+try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);complaints(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.innerHTML='<p>Could not load records. രേഖകൾ ലഭിച്ചില്ല.</p><button id=retry>Retry · വീണ്ടും ശ്രമിക്കുക</button>';$('#retry').onclick=()=>location.reload()}

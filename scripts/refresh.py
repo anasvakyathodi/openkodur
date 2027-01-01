@@ -11,10 +11,13 @@ def save(n,a):
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 def check(valid):
  if not valid:raise ValueError('Requires review')
+OFFICERS={1:'Agriculture Officer',2:'Veterinary Surgeon',3:'Medical Officer · PHC/CHC',4:'Medical Officer · Homoeopathy',5:'Medical Officer · Ayurveda',6:'Fisheries Sub Inspector',7:'Village Extension Officer',8:'ICDS Supervisor',9:'Panchayat Secretary',12:'Assistant Engineer',21:'Headmaster',22:'Dairy Farm Instructor',23:'Assistant Secretary'}
+FUNDS=['Development · general','Special Component Plan','Tribal Sub-Plan','Finance Commission','World Bank','Special grant','Central share','State share','Own revenue','Other gram panchayats','Block panchayat','District panchayat','Road maintenance','Non-road maintenance','Other']
 def extract(raw):
  with pymupdf.open(stream=raw,filetype='pdf') as d:
   check(len(d)==24 and '2025-2026' in d[0].get_text())
   rows={}
+  report_date=datetime.strptime(d[0].get_text().strip().splitlines()[-1].strip(),'%d/%m/%Y').date().isoformat()
   for p in list(d)[:-1]:
    w=p.get_text('words')
    for x,y,_,_,s,*_ in w:
@@ -27,16 +30,25 @@ def extract(raw):
     check(name and n not in rows and (0<=spent<=out or (out==0 and n in (377,378,379))))
     mode=[t for X,Y,_,_,t,*_ in w if 216<=X<236 and abs(Y-y)<6]
     check(mode in (['New'],['SO']))
-    rows[n]=[digest(name.encode()),int(s),p.number+1,out,spent,mode[0]]
+    def amounts(h,total):
+     parts=sorted((X,int(t)) for X,Y,_,_,t,*_ in w if 322<X<1166 and abs(Y-h)<3 and t.isdigit())
+     check(len(parts)==16 and parts[-1][1]==total)
+     values=[v for _,v in parts[:-1]]
+     check(sum(values)<=total)
+     return values+[total-sum(values)]
+    a=amounts(y,out);b=amounts(y+13,spent)
+    funds=[dict(name=k,outlay_INR=i,spent_INR=j) for k,i,j in zip(FUNDS+['Unreconciled in report'],a,b) if i or j]
+    officer=OFFICERS[max(k for k in OFFICERS if k<=p.number+1)]
+    rows[n]=[digest(name.encode()),int(s),p.number+1,out,spent,mode[0],officer,funds,report_date]
   check(len(rows)==295 and sorted(v[1] for v in rows.values())==list(range(1,296)))
   check([sum(v[i] for v in rows.values()) for i in [3,4]]==[int(s) for x,y,_,_,s,*_ in d[-1].get_text('words') if x>1108 and s.isdigit()])
   return rows
 def update_projects(raw,st):
  records=read('projects');items=extract(raw);keys=read('titles')
  for r in records:
-  h,s,p,a,b,mode=items[r['project']]
+  h,s,p,a,b,mode,officer,funds,report_date=items[r['project']]
   check(h==keys[str(r['project'])] and r['serial']==s and r['page']==p)
-  r.update(outlay_INR=a,spent_INR=b,difference_INR=a-b,plan_type=mode)
+  r.update(outlay_INR=a,spent_INR=b,difference_INR=a-b,plan_type=mode,officer=officer,funds=funds,report_date=report_date)
  check(len(items)==len(records));save('projects',records);st['plan_hash']=digest(raw)
 def html(raw):return bs4.BeautifulSoup(raw.decode('utf-8'),'html.parser')
 def roll(raw):
@@ -49,6 +61,17 @@ def roll(raw):
 def fetch(u):
  with url.urlopen(url.Request(u,headers={'User-Agent':'OpenKodur/1.0 civic source monitor'}),timeout=30) as r:
   check(urlsplit(r.url).hostname==urlsplit(u).hostname);raw=r.read(15_000_001);check(100<len(raw)<15_000_001);return raw
+def record_documents(st,stamp):
+ initial='history' not in st
+ history=st.setdefault('history',[])
+ def key(x):return (x['url'],x['name'],x.get('expires'))
+ seen={key(x) for x in history}
+ for doc in st['documents']:
+  if key(doc) in seen:continue
+  seen.add(key(doc))
+  history.append(dict(doc,first=stamp,baseline=initial))
+ history.sort(key=lambda x:x['first'],reverse=True)
+
 def main():
  now=datetime.now(timezone(timedelta(hours=5,minutes=30)))
  stamp=now.isoformat(timespec='minutes')
@@ -99,5 +122,6 @@ def main():
  import sulekha
  sulekha.refresh(base,st,stamp,read)
  st['documents']=[x for v in st['checks'].values() for x in v.get('documents',[]) if x.get('expires','9999')>=now.date().isoformat()]
+ record_documents(st,stamp)
  save('status',st);print('Successful checks',sum('error' not in v for v in st['checks'].values()))
 if __name__=='__main__':main()

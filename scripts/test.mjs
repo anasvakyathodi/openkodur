@@ -71,3 +71,8 @@ const road=await agent.answer('What is the difference?','en','shared-roads')
 assert.deepEqual(road.rows.map(x=>x.project),[246,275,242])
 assert(road.note.includes('₹39,148'))
 assert.equal((await agent.answer('How to file a complaint?','en','shared-roads')).rows[0][5],'https://ksmart.lsgkerala.gov.in/')
+for(const p of D.projects){
+ assert(p.officer&&p.report_date)
+ for(const k of ['outlay_INR','spent_INR'])assert.equal(p.funds.reduce((s,f)=>s+f[k],0),p[k])
+}
+assert.equal(ask(D,'new documents').rows.length,D.status.history.length)

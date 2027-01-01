@@ -8,7 +8,21 @@
   "serial": 1,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 172500,
+    "spent_INR": 0
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 57500,
+    "spent_INR": 57500
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 75,
@@ -19,7 +33,16 @@
   "serial": 2,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 45000,
+    "spent_INR": 43738
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 354,
@@ -30,7 +53,21 @@
   "serial": 3,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 65000,
+    "spent_INR": 47790
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 9,
@@ -41,7 +78,16 @@
   "serial": 4,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 4320,
+    "spent_INR": 4320
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 319,
@@ -52,7 +98,21 @@
   "serial": 5,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 25000,
+    "spent_INR": 24775
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 25000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 10,
@@ -63,7 +123,21 @@
   "serial": 6,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 33000,
+    "spent_INR": 33000
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 33000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 21,
@@ -74,7 +148,16 @@
   "serial": 7,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 50000,
+    "spent_INR": 28350
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 40,
@@ -85,7 +168,21 @@
   "serial": 8,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 72000,
+    "spent_INR": 72000
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 24000,
+    "spent_INR": 24000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 8,
@@ -96,7 +193,21 @@
   "serial": 9,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 136000,
+    "spent_INR": 73600
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 70000,
+    "spent_INR": 70000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 11,
@@ -107,7 +218,21 @@
   "serial": 10,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 175865,
+    "spent_INR": 175865
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 175865,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 7,
@@ -118,7 +243,21 @@
   "serial": 11,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 300000,
+    "spent_INR": 300000
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 14640,
+    "spent_INR": 14638
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 27,
@@ -129,7 +268,16 @@
   "serial": 12,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 301500,
+    "spent_INR": 301200
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 5,
@@ -140,7 +288,21 @@
   "serial": 13,
   "page": 1,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Agriculture Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 1445315,
+    "spent_INR": 1445104
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 481772,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 95,
@@ -151,7 +313,21 @@
   "serial": 14,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 1200000,
+    "spent_INR": 1059600
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 100000,
+    "spent_INR": 88300
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 97,
@@ -162,7 +338,16 @@
   "serial": 15,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 180000,
+    "spent_INR": 160800
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 96,
@@ -173,7 +358,21 @@
   "serial": 16,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 1108800,
+    "spent_INR": 547080
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 1108800,
+    "spent_INR": 544170
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 99,
@@ -184,7 +383,16 @@
   "serial": 17,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 88340
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 74,
@@ -195,7 +403,16 @@
   "serial": 18,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 115000,
+    "spent_INR": 96405
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 94,
@@ -206,7 +423,16 @@
   "serial": 19,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 30000,
+    "spent_INR": 30000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 93,
@@ -217,7 +443,16 @@
   "serial": 20,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 400000,
+    "spent_INR": 400000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 98,
@@ -228,7 +463,16 @@
   "serial": 21,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 35000,
+    "spent_INR": 22690
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 236,
@@ -239,7 +483,26 @@
   "serial": 22,
   "page": 2,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Veterinary Surgeon",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 596299,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 3701,
+    "spent_INR": 0
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 700000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 3,
@@ -250,7 +513,16 @@
   "serial": 23,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 320,
@@ -261,7 +533,16 @@
   "serial": 24,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 486000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 38,
@@ -272,7 +553,16 @@
   "serial": 25,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 1350000,
+    "spent_INR": 1040349
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 334,
@@ -283,7 +573,16 @@
   "serial": 26,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 344000,
+    "spent_INR": 46641
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 318,
@@ -294,7 +593,16 @@
   "serial": 27,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 752000,
+    "spent_INR": 159479
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 315,
@@ -305,7 +613,16 @@
   "serial": 28,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 824617,
+    "spent_INR": 296394
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 46,
@@ -316,7 +633,16 @@
   "serial": 29,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 95200
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 55,
@@ -327,7 +653,21 @@
   "serial": 30,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 556032,
+    "spent_INR": 536230
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 370688,
+    "spent_INR": 289160
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 2,
@@ -338,7 +678,26 @@
   "serial": 31,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 518400,
+    "spent_INR": 405839
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 351600,
+    "spent_INR": 167160
+   },
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 650000,
+    "spent_INR": 650000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 4,
@@ -349,7 +708,16 @@
   "serial": 32,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 400000,
+    "spent_INR": 119965
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 78,
@@ -360,7 +728,16 @@
   "serial": 33,
   "page": 3,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · PHC/CHC",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 170000,
+    "spent_INR": 123750
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 83,
@@ -371,7 +748,16 @@
   "serial": 34,
   "page": 4,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=4",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · Homoeopathy",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 400000,
+    "spent_INR": 400000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 80,
@@ -382,7 +768,16 @@
   "serial": 35,
   "page": 5,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=5",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Medical Officer · Ayurveda",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 1000000,
+    "spent_INR": 1000000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 66,
@@ -393,7 +788,21 @@
   "serial": 36,
   "page": 6,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=6",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Fisheries Sub Inspector",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 60000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 60000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 328,
@@ -404,7 +813,16 @@
   "serial": 37,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 396017,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 370,
@@ -415,7 +833,16 @@
   "serial": 38,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 2185460,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 314,
@@ -426,7 +853,21 @@
   "serial": 39,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 27900,
+    "spent_INR": 27900
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 500000,
+    "spent_INR": 494175
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 327,
@@ -437,7 +878,16 @@
   "serial": 40,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 300000,
+    "spent_INR": 86860
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 28,
@@ -448,7 +898,26 @@
   "serial": 41,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 450000,
+    "spent_INR": 450000
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 225000,
+    "spent_INR": 0
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 225000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 13,
@@ -459,7 +928,36 @@
   "serial": 42,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 1600000,
+    "spent_INR": 1103427
+   },
+   {
+    "name": "State share",
+    "outlay_INR": 2000000,
+    "spent_INR": 1100000
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 1000000,
+    "spent_INR": 506573
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 400000,
+    "spent_INR": 160000
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 3000000,
+    "spent_INR": 220000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 81,
@@ -470,7 +968,16 @@
   "serial": 43,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Central share",
+    "outlay_INR": 480000,
+    "spent_INR": 12000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 228,
@@ -481,7 +988,21 @@
   "serial": 44,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 1605521,
+    "spent_INR": 1119249
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 178695,
+    "spent_INR": 124068
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 58,
@@ -492,7 +1013,16 @@
   "serial": 45,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 2500000,
+    "spent_INR": 2101098
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 229,
@@ -503,7 +1033,16 @@
   "serial": 46,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 175000,
+    "spent_INR": 123000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 15,
@@ -514,7 +1053,26 @@
   "serial": 47,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 600000,
+    "spent_INR": 600000
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 12,
@@ -525,7 +1083,16 @@
   "serial": 48,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 1995000,
+    "spent_INR": 1360000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 14,
@@ -536,7 +1103,41 @@
   "serial": 49,
   "page": 7,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Village Extension Officer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 4205400,
+    "spent_INR": 4205400
+   },
+   {
+    "name": "State share",
+    "outlay_INR": 4000000,
+    "spent_INR": 655000
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 200000
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Other",
+    "outlay_INR": 9894600,
+    "spent_INR": 2990000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 84,
@@ -547,7 +1148,21 @@
   "serial": 50,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 2000000,
+    "spent_INR": 1318384
+   },
+   {
+    "name": "Central share",
+    "outlay_INR": 4000000,
+    "spent_INR": 3722916
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 90,
@@ -558,7 +1173,16 @@
   "serial": 51,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 200000,
+    "spent_INR": 168605
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 87,
@@ -569,7 +1193,16 @@
   "serial": 52,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 75000,
+    "spent_INR": 75000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 88,
@@ -580,7 +1213,16 @@
   "serial": 53,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 761830,
+    "spent_INR": 31530
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 227,
@@ -591,7 +1233,16 @@
   "serial": 54,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Central share",
+    "outlay_INR": 200000,
+    "spent_INR": 160000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 85,
@@ -602,7 +1253,26 @@
   "serial": 55,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 2200000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 1050000,
+    "spent_INR": 1050000
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 350000,
+    "spent_INR": 350000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 73,
@@ -613,7 +1283,16 @@
   "serial": 56,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 72762
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 89,
@@ -624,7 +1303,16 @@
   "serial": 57,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 58500,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 91,
@@ -635,7 +1323,16 @@
   "serial": 58,
   "page": 8,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "ICDS Supervisor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 384908,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 179,
@@ -646,7 +1343,16 @@
   "serial": 59,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 67,
@@ -657,7 +1363,16 @@
   "serial": 60,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 340,
@@ -668,7 +1383,16 @@
   "serial": 61,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 150000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 341,
@@ -679,7 +1403,16 @@
   "serial": 62,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 61,
@@ -690,7 +1423,16 @@
   "serial": 63,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 62,
@@ -701,7 +1443,16 @@
   "serial": 64,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 22,
@@ -712,7 +1463,16 @@
   "serial": 65,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 23,
@@ -723,7 +1483,16 @@
   "serial": 66,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 34,
@@ -734,7 +1503,16 @@
   "serial": 67,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 235,
@@ -745,7 +1523,16 @@
   "serial": 68,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 610812,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 335,
@@ -756,7 +1543,21 @@
   "serial": 69,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Central share",
+    "outlay_INR": 1000000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 336,
@@ -767,7 +1568,26 @@
   "serial": 70,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 7000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Central share",
+    "outlay_INR": 1250000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 230,
@@ -778,7 +1598,16 @@
   "serial": 71,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 60000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 233,
@@ -789,7 +1618,21 @@
   "serial": 72,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 234,
@@ -800,7 +1643,16 @@
   "serial": 73,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 231,
@@ -811,7 +1663,21 @@
   "serial": 74,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 237,
@@ -822,7 +1688,21 @@
   "serial": 75,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 1500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 238,
@@ -833,7 +1713,21 @@
   "serial": 76,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 61501,
+    "spent_INR": 0
+   },
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 1675334,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 356,
@@ -844,7 +1738,16 @@
   "serial": 77,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 79920
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 35,
@@ -855,7 +1758,16 @@
   "serial": 78,
   "page": 9,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 82200
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 26,
@@ -866,7 +1778,21 @@
   "serial": 79,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 75000,
+    "spent_INR": 44800
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 342,
@@ -877,7 +1803,16 @@
   "serial": 80,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 18700
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 39,
@@ -888,7 +1823,16 @@
   "serial": 81,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 39483
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 36,
@@ -899,7 +1843,16 @@
   "serial": 82,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 106951
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 307,
@@ -910,7 +1863,16 @@
   "serial": 83,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 146320
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 333,
@@ -921,7 +1883,16 @@
   "serial": 84,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 30000,
+    "spent_INR": 9689
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 285,
@@ -932,7 +1903,16 @@
   "serial": 85,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 136671,
+    "spent_INR": 136631
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 361,
@@ -943,7 +1923,16 @@
   "serial": 86,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 2844289,
+    "spent_INR": 2844289
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 379,
@@ -954,7 +1943,16 @@
   "serial": 87,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 0,
+    "spent_INR": 237146
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 57,
@@ -965,7 +1963,21 @@
   "serial": 88,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 190000,
+    "spent_INR": 181146
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 192020,
+    "spent_INR": 46112
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 316,
@@ -976,7 +1988,21 @@
   "serial": 89,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 200000,
+    "spent_INR": 183913
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 40000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 1,
@@ -987,7 +2013,21 @@
   "serial": 90,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 50000,
+    "spent_INR": 42120
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 300000,
+    "spent_INR": 252283
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 339,
@@ -998,7 +2038,16 @@
   "serial": 91,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 560242,
+    "spent_INR": 272602
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 24,
@@ -1009,7 +2058,16 @@
   "serial": 92,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 390600,
+    "spent_INR": 323400
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 286,
@@ -1020,7 +2078,16 @@
   "serial": 93,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 480000,
+    "spent_INR": 420968
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 37,
@@ -1031,7 +2098,21 @@
   "serial": 94,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 280000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 770000,
+    "spent_INR": 560000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 313,
@@ -1042,7 +2123,16 @@
   "serial": 95,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 130000,
+    "spent_INR": 128000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 343,
@@ -1053,7 +2143,16 @@
   "serial": 96,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 149388
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 25,
@@ -1064,7 +2163,16 @@
   "serial": 97,
   "page": 10,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 280920,
+    "spent_INR": 234100
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 6,
@@ -1075,7 +2183,16 @@
   "serial": 98,
   "page": 11,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 120393,
+    "spent_INR": 120393
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 326,
@@ -1086,7 +2203,16 @@
   "serial": 99,
   "page": 11,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 150000,
+    "spent_INR": 150000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 378,
@@ -1097,7 +2223,16 @@
   "serial": 100,
   "page": 11,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 0,
+    "spent_INR": 320844
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 33,
@@ -1108,7 +2243,21 @@
   "serial": 101,
   "page": 11,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 200000,
+    "spent_INR": 64165
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 197910
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 377,
@@ -1119,7 +2268,16 @@
   "serial": 102,
   "page": 11,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Panchayat Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 0,
+    "spent_INR": 1314000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 251,
@@ -1130,7 +2288,16 @@
   "serial": 103,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 444410,
+    "spent_INR": 444406
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 283,
@@ -1141,7 +2308,16 @@
   "serial": 104,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 329300,
+    "spent_INR": 329220
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 262,
@@ -1152,7 +2328,31 @@
   "serial": 105,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 370537,
+    "spent_INR": 370537
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 113027,
+    "spent_INR": 113027
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 604942,
+    "spent_INR": 577495
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 120946,
+    "spent_INR": 120946
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 282,
@@ -1163,7 +2363,21 @@
   "serial": 106,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 229300,
+    "spent_INR": 229300
+   },
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 58605
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 139,
@@ -1174,7 +2388,16 @@
   "serial": 107,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 250000,
+    "spent_INR": 240083
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 126,
@@ -1185,7 +2408,16 @@
   "serial": 108,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 250000,
+    "spent_INR": 249876
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 147,
@@ -1196,7 +2428,16 @@
   "serial": 109,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 250000,
+    "spent_INR": 249918
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 271,
@@ -1207,7 +2448,16 @@
   "serial": 110,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 286582,
+    "spent_INR": 286582
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 256,
@@ -1218,7 +2468,16 @@
   "serial": 111,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 298598,
+    "spent_INR": 298598
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 222,
@@ -1229,7 +2488,21 @@
   "serial": 112,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 158204,
+    "spent_INR": 158204
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 118820
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 250,
@@ -1240,7 +2513,16 @@
   "serial": 113,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 122469,
+    "spent_INR": 122469
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 267,
@@ -1251,7 +2533,16 @@
   "serial": 114,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 200000,
+    "spent_INR": 190806
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 252,
@@ -1262,7 +2553,21 @@
   "serial": 115,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 200000,
+    "spent_INR": 200000
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 1200000,
+    "spent_INR": 1200000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 260,
@@ -1273,7 +2578,16 @@
   "serial": 116,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 220630,
+    "spent_INR": 211000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 248,
@@ -1284,7 +2598,16 @@
   "serial": 117,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 72095,
+    "spent_INR": 72095
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 253,
@@ -1295,7 +2618,16 @@
   "serial": 118,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 77300,
+    "spent_INR": 77300
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 270,
@@ -1306,7 +2638,21 @@
   "serial": 119,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 80000,
+    "spent_INR": 80000
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 48923
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 110,
@@ -1317,7 +2663,16 @@
   "serial": 120,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 82394
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 309,
@@ -1328,7 +2683,16 @@
   "serial": 121,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 87324
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 265,
@@ -1339,7 +2703,16 @@
   "serial": 122,
   "page": 12,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 173190,
+    "spent_INR": 139920
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 111,
@@ -1350,7 +2723,16 @@
   "serial": 123,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 150000,
+    "spent_INR": 147669
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 155,
@@ -1361,7 +2743,16 @@
   "serial": 124,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 150000,
+    "spent_INR": 149125
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 219,
@@ -1372,7 +2763,16 @@
   "serial": 125,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 99116
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 255,
@@ -1383,7 +2783,16 @@
   "serial": 126,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 99938,
+    "spent_INR": 99938
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 249,
@@ -1394,7 +2803,16 @@
   "serial": 127,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 100000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 263,
@@ -1405,7 +2823,16 @@
   "serial": 128,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 100000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 273,
@@ -1416,7 +2843,16 @@
   "serial": 129,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 100000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 239,
@@ -1427,7 +2863,16 @@
   "serial": 130,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100400,
+    "spent_INR": 100400
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 272,
@@ -1438,7 +2883,16 @@
   "serial": 131,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 102100,
+    "spent_INR": 102100
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 276,
@@ -1449,7 +2903,16 @@
   "serial": 132,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 239800,
+    "spent_INR": 239774
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 121,
@@ -1460,7 +2923,16 @@
   "serial": 133,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 250000,
+    "spent_INR": 247645
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 124,
@@ -1471,7 +2943,16 @@
   "serial": 134,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 250000,
+    "spent_INR": 248592
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 168,
@@ -1482,7 +2963,16 @@
   "serial": 135,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 250000,
+    "spent_INR": 249917
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 245,
@@ -1493,7 +2983,21 @@
   "serial": 136,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 305000,
+    "spent_INR": 254553
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 696162,
+    "spent_INR": 696162
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 162,
@@ -1504,7 +3008,16 @@
   "serial": 137,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 300000,
+    "spent_INR": 256354
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 259,
@@ -1515,7 +3028,26 @@
   "serial": 138,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 376879,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 262642,
+    "spent_INR": 262642
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 231604,
+    "spent_INR": 231604
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 206,
@@ -1526,7 +3058,16 @@
   "serial": 139,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 135465,
+    "spent_INR": 135465
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 194,
@@ -1537,7 +3078,16 @@
   "serial": 140,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 166821
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 200,
@@ -1548,7 +3098,16 @@
   "serial": 141,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 176810,
+    "spent_INR": 176810
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 186,
@@ -1559,7 +3118,16 @@
   "serial": 142,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 184818
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 109,
@@ -1570,7 +3138,21 @@
   "serial": 143,
   "page": 13,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 216000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 250000,
+    "spent_INR": 215875
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 268,
@@ -1581,7 +3163,16 @@
   "serial": 144,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 1538080,
+    "spent_INR": 599327
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 295,
@@ -1592,7 +3183,16 @@
   "serial": 145,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 500000,
+    "spent_INR": 407204
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 284,
@@ -1603,7 +3203,16 @@
   "serial": 146,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 300000,
+    "spent_INR": 299602
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 324,
@@ -1614,7 +3223,16 @@
   "serial": 147,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 300000,
+    "spent_INR": 299988
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 269,
@@ -1625,7 +3243,21 @@
   "serial": 148,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 305289,
+    "spent_INR": 305289
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 1320000,
+    "spent_INR": 1320000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 277,
@@ -1636,7 +3268,36 @@
   "serial": 149,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 105370,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 313230,
+    "spent_INR": 313230
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 1,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 240000,
+    "spent_INR": 150501
+   },
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 1,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 192,
@@ -1647,7 +3308,16 @@
   "serial": 150,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 99125
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 241,
@@ -1658,7 +3328,21 @@
   "serial": 151,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 99989
+   },
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 397900,
+    "spent_INR": 397900
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 188,
@@ -1669,7 +3353,16 @@
   "serial": 152,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 111575,
+    "spent_INR": 111574
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 189,
@@ -1680,7 +3373,16 @@
   "serial": 153,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 150000,
+    "spent_INR": 134988
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 191,
@@ -1691,7 +3393,16 @@
   "serial": 154,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 29884,
+    "spent_INR": 29884
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 208,
@@ -1702,7 +3413,16 @@
   "serial": 155,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 31230,
+    "spent_INR": 31230
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 197,
@@ -1713,7 +3433,21 @@
   "serial": 156,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 68921,
+    "spent_INR": 49020
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 150000,
+    "spent_INR": 150000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 294,
@@ -1724,7 +3458,21 @@
   "serial": 157,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 64030
+   },
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 400000,
+    "spent_INR": 400000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 278,
@@ -1735,7 +3483,16 @@
   "serial": 158,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 80000,
+    "spent_INR": 70656
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 204,
@@ -1746,7 +3503,16 @@
   "serial": 159,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 43090,
+    "spent_INR": 43090
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 223,
@@ -1757,7 +3523,16 @@
   "serial": 160,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 48614,
+    "spent_INR": 48614
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 346,
@@ -1768,7 +3543,16 @@
   "serial": 161,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 55500,
+    "spent_INR": 55470
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 322,
@@ -1779,7 +3563,16 @@
   "serial": 162,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 35000,
+    "spent_INR": 34799
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 225,
@@ -1790,7 +3583,16 @@
   "serial": 163,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 35042,
+    "spent_INR": 35042
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 199,
@@ -1801,7 +3603,21 @@
   "serial": 164,
   "page": 14,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 144050,
+    "spent_INR": 35975
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 142075,
+    "spent_INR": 107925
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 128,
@@ -1812,7 +3628,26 @@
   "serial": 165,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 34126,
+    "spent_INR": 28085
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 265874,
+    "spent_INR": 265874
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 300000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 254,
@@ -1823,7 +3658,16 @@
   "serial": 166,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 9010,
+    "spent_INR": 9009
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 279,
@@ -1834,7 +3678,16 @@
   "serial": 167,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 196436,
+    "spent_INR": 196436
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 205,
@@ -1845,7 +3698,21 @@
   "serial": 168,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 200000,
+    "spent_INR": 200000
+   },
+   {
+    "name": "Central share",
+    "outlay_INR": 420000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 193,
@@ -1856,7 +3723,16 @@
   "serial": 169,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 300000,
+    "spent_INR": 300000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 355,
@@ -1867,7 +3743,16 @@
   "serial": 170,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 800000,
+    "spent_INR": 414768
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 281,
@@ -1878,7 +3763,16 @@
   "serial": 171,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 450000,
+    "spent_INR": 449932
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 211,
@@ -1889,7 +3783,16 @@
   "serial": 172,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 500000,
+    "spent_INR": 455333
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 220,
@@ -1900,7 +3803,16 @@
   "serial": 173,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 500000,
+    "spent_INR": 467268
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 246,
@@ -1911,7 +3823,16 @@
   "serial": 174,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 579641,
+    "spent_INR": 579641
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 16,
@@ -1922,7 +3843,16 @@
   "serial": 175,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 811600,
+    "spent_INR": 699235
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 275,
@@ -1933,7 +3863,16 @@
   "serial": 176,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 880000,
+    "spent_INR": 840853
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 190,
@@ -1944,7 +3883,16 @@
   "serial": 177,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 150000,
+    "spent_INR": 148658
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 280,
@@ -1955,7 +3903,16 @@
   "serial": 178,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 150600,
+    "spent_INR": 150509
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 76,
@@ -1966,7 +3923,16 @@
   "serial": 179,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 25000,
+    "spent_INR": 10004
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 212,
@@ -1977,7 +3943,21 @@
   "serial": 180,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 49657,
+    "spent_INR": 24072
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 125479,
+    "spent_INR": 125479
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 202,
@@ -1988,7 +3968,16 @@
   "serial": 181,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 33000,
+    "spent_INR": 32947
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 216,
@@ -1999,7 +3988,16 @@
   "serial": 182,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 36500,
+    "spent_INR": 34713
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 240,
@@ -2010,7 +4008,16 @@
   "serial": 183,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 508949,
+    "spent_INR": 430801
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 207,
@@ -2021,7 +4028,21 @@
   "serial": 184,
   "page": 15,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 259777,
+    "spent_INR": 144662
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 198,
@@ -2032,7 +4053,21 @@
   "serial": 185,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 343,
+    "spent_INR": 0
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 500000,
+    "spent_INR": 500000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 371,
@@ -2043,7 +4078,16 @@
   "serial": 186,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 372,
@@ -2054,7 +4098,16 @@
   "serial": 187,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 373,
@@ -2065,7 +4118,16 @@
   "serial": 188,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 80000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 375,
@@ -2076,7 +4138,16 @@
   "serial": 189,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 2775000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 352,
@@ -2087,7 +4158,21 @@
   "serial": 190,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 128916,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 371084,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 364,
@@ -2098,7 +4183,16 @@
   "serial": 191,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 365,
@@ -2109,7 +4203,16 @@
   "serial": 192,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 367,
@@ -2120,7 +4223,16 @@
   "serial": 193,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 368,
@@ -2131,7 +4243,16 @@
   "serial": 194,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Central share",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 369,
@@ -2142,7 +4263,16 @@
   "serial": 195,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 331,
@@ -2153,7 +4283,16 @@
   "serial": 196,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 250000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 338,
@@ -2164,7 +4303,16 @@
   "serial": 197,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 264,
@@ -2175,7 +4323,16 @@
   "serial": 198,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 404920,
+    "spent_INR": 372084
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 218,
@@ -2186,7 +4343,21 @@
   "serial": 199,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 108265,
+    "spent_INR": 0
+   },
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 1000000,
+    "spent_INR": 557615
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 152,
@@ -2197,7 +4368,16 @@
   "serial": 200,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 148061
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 131,
@@ -2208,7 +4388,16 @@
   "serial": 201,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 149210
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 185,
@@ -2219,7 +4408,16 @@
   "serial": 202,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 149357
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 164,
@@ -2230,7 +4428,16 @@
   "serial": 203,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 121944
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 221,
@@ -2241,7 +4448,16 @@
   "serial": 204,
   "page": 16,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 98840
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 184,
@@ -2252,7 +4468,16 @@
   "serial": 205,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99327
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 134,
@@ -2263,7 +4488,16 @@
   "serial": 206,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99382
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 151,
@@ -2274,7 +4508,16 @@
   "serial": 207,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99570
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 158,
@@ -2285,7 +4528,16 @@
   "serial": 208,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99761
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 156,
@@ -2296,7 +4548,16 @@
   "serial": 209,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99815
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 195,
@@ -2307,7 +4568,21 @@
   "serial": 210,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99879
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 115000,
+    "spent_INR": 115000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 132,
@@ -2318,7 +4593,16 @@
   "serial": 211,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99992
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 163,
@@ -2329,7 +4613,16 @@
   "serial": 212,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99992
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 165,
@@ -2340,7 +4633,16 @@
   "serial": 213,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 99992
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 161,
@@ -2351,7 +4653,16 @@
   "serial": 214,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 130000,
+    "spent_INR": 101212
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 242,
@@ -2362,7 +4673,21 @@
   "serial": 215,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 1,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 44700,
+    "spent_INR": 44700
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 266,
@@ -2373,7 +4698,16 @@
   "serial": 216,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 45720,
+    "spent_INR": 45720
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 274,
@@ -2384,7 +4718,16 @@
   "serial": 217,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 49315
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 312,
@@ -2395,7 +4738,16 @@
   "serial": 218,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 80000,
+    "spent_INR": 79369
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 201,
@@ -2406,7 +4758,16 @@
   "serial": 219,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 80970,
+    "spent_INR": 80967
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 257,
@@ -2417,7 +4778,21 @@
   "serial": 220,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 345320,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 854680,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 213,
@@ -2428,7 +4803,21 @@
   "serial": 221,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 10000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 247,
@@ -2439,7 +4828,16 @@
   "serial": 222,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 30000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 209,
@@ -2450,7 +4848,16 @@
   "serial": 223,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 217,
@@ -2461,7 +4868,16 @@
   "serial": 224,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 210,
@@ -2472,7 +4888,16 @@
   "serial": 225,
   "page": 17,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 348,
@@ -2483,7 +4908,16 @@
   "serial": 226,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 2775000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 214,
@@ -2494,7 +4928,16 @@
   "serial": 227,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 311,
@@ -2505,7 +4948,16 @@
   "serial": 228,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 125000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 215,
@@ -2516,7 +4968,16 @@
   "serial": 229,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 455000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 17,
@@ -2527,7 +4988,16 @@
   "serial": 230,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 19,
@@ -2538,7 +5008,16 @@
   "serial": 231,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 1000000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 117,
@@ -2549,7 +5028,16 @@
   "serial": 232,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 129,
@@ -2560,7 +5048,16 @@
   "serial": 233,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 145,
@@ -2571,7 +5068,16 @@
   "serial": 234,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 148,
@@ -2582,7 +5088,16 @@
   "serial": 235,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 149,
@@ -2593,7 +5108,16 @@
   "serial": 236,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 154,
@@ -2604,7 +5128,16 @@
   "serial": 237,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 400000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 157,
@@ -2615,7 +5148,16 @@
   "serial": 238,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 160,
@@ -2626,7 +5168,21 @@
   "serial": 239,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 50000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 400000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 172,
@@ -2637,7 +5193,16 @@
   "serial": 240,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 175,
@@ -2648,7 +5213,16 @@
   "serial": 241,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 344,
@@ -2659,7 +5233,26 @@
   "serial": 242,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 123921,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 76079,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 345,
@@ -2670,7 +5263,16 @@
   "serial": 243,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 349,
@@ -2681,7 +5283,21 @@
   "serial": 244,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 265583,
+    "spent_INR": 0
+   },
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 134417,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 350,
@@ -2692,7 +5308,16 @@
   "serial": 245,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 323,
@@ -2703,7 +5328,16 @@
   "serial": 246,
   "page": 18,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 181,
@@ -2714,7 +5348,16 @@
   "serial": 247,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 293,
@@ -2725,7 +5368,16 @@
   "serial": 248,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 297,
@@ -2736,7 +5388,16 @@
   "serial": 249,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 298,
@@ -2747,7 +5408,16 @@
   "serial": 250,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 1000000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 300,
@@ -2758,7 +5428,21 @@
   "serial": 251,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 20000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 308,
@@ -2769,7 +5453,16 @@
   "serial": 252,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 1500000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 196,
@@ -2780,7 +5473,16 @@
   "serial": 253,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 106700,
+    "spent_INR": 106225
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 203,
@@ -2791,7 +5493,16 @@
   "serial": 254,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 147000,
+    "spent_INR": 127277
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 244,
@@ -2802,7 +5513,16 @@
   "serial": 255,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 368548,
+    "spent_INR": 131477
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 224,
@@ -2813,7 +5533,16 @@
   "serial": 256,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "SO"
+  "plan_type": "SO",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 190000,
+    "spent_INR": 188442
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 243,
@@ -2824,7 +5553,16 @@
   "serial": 257,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 200000,
+    "spent_INR": 196095
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 305,
@@ -2835,7 +5573,16 @@
   "serial": 258,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 199525
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 130,
@@ -2846,7 +5593,21 @@
   "serial": 259,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 250000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 200000,
+    "spent_INR": 200000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 183,
@@ -2857,7 +5618,16 @@
   "serial": 260,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 276761
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 135,
@@ -2868,7 +5638,16 @@
   "serial": 261,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 276848
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 125,
@@ -2879,7 +5658,16 @@
   "serial": 262,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 284353
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 113,
@@ -2890,7 +5678,16 @@
   "serial": 263,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 300000,
+    "spent_INR": 298986
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 310,
@@ -2901,7 +5698,16 @@
   "serial": 264,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 420000,
+    "spent_INR": 420000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 177,
@@ -2912,7 +5718,16 @@
   "serial": 265,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 600000,
+    "spent_INR": 498968
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 127,
@@ -2923,7 +5738,16 @@
   "serial": 266,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 500000,
+    "spent_INR": 500000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 258,
@@ -2934,7 +5758,16 @@
   "serial": 267,
   "page": 19,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 549243,
+    "spent_INR": 549243
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 261,
@@ -2945,7 +5778,21 @@
   "serial": 268,
   "page": 20,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=20",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 1458236,
+    "spent_INR": 1402380
+   },
+   {
+    "name": "Unreconciled in report",
+    "outlay_INR": 300000,
+    "spent_INR": 300000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 112,
@@ -2956,7 +5803,21 @@
   "serial": 269,
   "page": 20,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=20",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Engineer",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Road maintenance",
+    "outlay_INR": 1700000,
+    "spent_INR": 1536091
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 102,
@@ -2967,7 +5828,16 @@
   "serial": 270,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 107,
@@ -2978,7 +5848,16 @@
   "serial": 271,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 77,
@@ -2989,7 +5868,16 @@
   "serial": 272,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 250000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 106,
@@ -3000,7 +5888,16 @@
   "serial": 273,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 350000,
+    "spent_INR": 73440
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 105,
@@ -3011,7 +5908,16 @@
   "serial": 274,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 107650,
+    "spent_INR": 97605
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 103,
@@ -3022,7 +5928,16 @@
   "serial": 275,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 24500,
+    "spent_INR": 24000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 104,
@@ -3033,7 +5948,16 @@
   "serial": 276,
   "page": 21,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Headmaster",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 400000,
+    "spent_INR": 400000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 86,
@@ -3044,7 +5968,26 @@
   "serial": 277,
   "page": 22,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=22",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Dairy Farm Instructor",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 99020
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 300000,
+    "spent_INR": 150485
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 44,
@@ -3055,7 +5998,21 @@
   "serial": 278,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 150000,
+    "spent_INR": 149523
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 125000,
+    "spent_INR": 124553
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 53,
@@ -3066,7 +6023,21 @@
   "serial": 279,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 353861,
+    "spent_INR": 214358
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 521908,
+    "spent_INR": 489145
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 42,
@@ -3077,7 +6048,26 @@
   "serial": 280,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 860560,
+    "spent_INR": 850273
+   },
+   {
+    "name": "State share",
+    "outlay_INR": 550000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 773800,
+    "spent_INR": 769615
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 59,
@@ -3088,7 +6078,16 @@
   "serial": 281,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 150000,
+    "spent_INR": 23307
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 50,
@@ -3099,7 +6098,16 @@
   "serial": 282,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 500000,
+    "spent_INR": 250000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 48,
@@ -3110,7 +6118,16 @@
   "serial": 283,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 15000,
+    "spent_INR": 15000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 47,
@@ -3121,7 +6138,16 @@
   "serial": 284,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 20000,
+    "spent_INR": 20000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 337,
@@ -3132,7 +6158,16 @@
   "serial": 285,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 60000,
+    "spent_INR": 59992
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 41,
@@ -3143,7 +6178,16 @@
   "serial": 286,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 150000,
+    "spent_INR": 150000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 330,
@@ -3154,7 +6198,16 @@
   "serial": 287,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 180000,
+    "spent_INR": 17093
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 49,
@@ -3165,7 +6218,31 @@
   "serial": 288,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 94000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 6000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Block panchayat",
+    "outlay_INR": 300000,
+    "spent_INR": 0
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 450000,
+    "spent_INR": 320000
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 360,
@@ -3176,7 +6253,16 @@
   "serial": 289,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Non-road maintenance",
+    "outlay_INR": 996231,
+    "spent_INR": 995068
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 376,
@@ -3187,7 +6273,16 @@
   "serial": 290,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Own revenue",
+    "outlay_INR": 75000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 351,
@@ -3198,7 +6293,21 @@
   "serial": 291,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Finance Commission",
+    "outlay_INR": 87200,
+    "spent_INR": 0
+   },
+   {
+    "name": "Central share",
+    "outlay_INR": 112800,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 45,
@@ -3209,7 +6318,16 @@
   "serial": 292,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 100000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 51,
@@ -3220,7 +6338,21 @@
   "serial": 293,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   },
+   {
+    "name": "District panchayat",
+    "outlay_INR": 200000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 52,
@@ -3231,7 +6363,16 @@
   "serial": 294,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Development · general",
+    "outlay_INR": 114620,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  },
  {
   "project": 54,
@@ -3242,6 +6383,20 @@
   "serial": 295,
   "page": 23,
   "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23",
-  "plan_type": "New"
+  "plan_type": "New",
+  "officer": "Assistant Secretary",
+  "funds": [
+   {
+    "name": "Special Component Plan",
+    "outlay_INR": 39000,
+    "spent_INR": 0
+   },
+   {
+    "name": "Own revenue",
+    "outlay_INR": 6000,
+    "spent_INR": 0
+   }
+  ],
+  "report_date": "2026-05-13"
  }
 ]

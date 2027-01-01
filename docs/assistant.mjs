@@ -1,3 +1,4 @@
+import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
 import {money,plan,gp} from './engine.mjs'
@@ -21,6 +22,14 @@ export function mount(D){
  const el=s=>s==='#launch'?launch:root.querySelector(s),panel=el('dialog'),history=el('.history'),input=el('textarea'),suggest=el('.suggest')
  let ml=localStorage.getItem('ok-lang')==='ml',prev,selection
  const t=(a,b)=>ml?b:a
+ const stopVoice=voice(panel,input,t)
+ document.addEventListener('route-ok',()=>{
+  stopVoice()
+  const slot=document.querySelector('#chatHome')
+  if(panel.open)panel.close()
+  if(slot){slot.append(root);panel.show();options()}
+  else document.body.append(root)
+ })
  let attached
  const context=document.createElement('div')
  context.className='attached'
@@ -41,6 +50,7 @@ export function mount(D){
   if(!button)return
   const x=D.evidence.find(r=>r.id===button.dataset.issue)
   if(!x)return
+  stopVoice()
   turn++;prev=null;selection=[];input.value='';attached=x
   ml=document.documentElement.lang==='ml';labels();pin();options()
   const b=add('')
@@ -97,7 +107,7 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
+ function welcome(){stopVoice();turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
  const add=(text,cls='answer')=>make(history,'div',text,cls)
  function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
  function guide(c,x){
@@ -123,6 +133,7 @@ export function mount(D){
    make(c,'strong','#'+x.project+' · '+x.short_label)
    make(c,'div',t('Outlay ','അടങ്കൽ ')+money(x.outlay_INR)+t(' · Spent ',' · ചെലവ് ')+money(x.spent_INR))
    if(x.trace)action(c,t('Trace into 2026–27','തുടർപദ്ധതി പരിശോധിക്കുക'),()=>send('Follow up #'+x.project))
+   if(x.officer)make(c,'div',x.officer+' · '+x.report_date)
    source(c,x.source,t('Plan p. ','പേജ് ')+x.page)
    action(c,t('Ask for records','രേഖകൾ ചോദിക്കുക'),()=>draft([x]))
   }else if(kind==='benefits'){
@@ -178,7 +189,7 @@ export function mount(D){
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
  async function send(q){
-  q=q.trim();if(!q)return
+  q=q.trim();if(!q||input.readOnly)return
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   add(q,'user');input.value=''
   if(attached){
@@ -219,12 +230,12 @@ export function mount(D){
   catch{if(token===turn){connected=false;labels();show(ask(D,q,language,evidence_id))}}
  }
  ai.onchange=labels
- el('#launch').onclick=()=>{if(!prev)options();panel.showModal();input.focus()}
- el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev)welcome()}
+ el('#launch').onclick=()=>{if(!prev)options();if(!panel.open)panel.showModal();input.focus()}
+ el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev&&!input.value)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()
- el('#send').onclick=()=>send(input.value)
- input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
- document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(attached)pin();else if(!prev)welcome()})
- panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
+ el('#send').onclick=()=>{if(!input.readOnly){stopVoice();send(input.value)}}
+ input.onkeydown=e=>{if(e.key==='Enter'&&!input.readOnly&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
+ document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(attached)pin();else if(!prev&&!input.value)welcome()})
+ panel.addEventListener('click',e=>{if(e.target===panel&&!panel.closest('#chatHome')){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
  labels();welcome();agent.ready.then(tools=>{connected=['ask','followup','sulekha'].every(k=>tools.includes(k));labels()}).catch(()=>{el('#privacy').textContent='MCP unavailable'})
 }

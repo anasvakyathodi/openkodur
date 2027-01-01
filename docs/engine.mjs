@@ -45,6 +45,10 @@ export function ask(D,input,lang='auto',evidenceId){
   const r=result(x.area+' · '+x.date,note,rows.length?'projects':'evidence',rows.length?rows:[x],x.source)
   return {...r,record:x}
  }
+ if(/new doc|latest doc|new report|പുതിയ രേഖ|പുതിയ റിപ്പോർട്ട്/.test(q)){
+  const a=D.status.history||[]
+  return result(t('Document history','രേഖകളുടെ പട്ടിക'),t('Initial links are listed separately from discoveries. Dates indicate first observation.','ആദ്യം കണ്ടെത്തിയ തീയതിയാണ് കാണിക്കുന്നത്.'),'programmes',a.map(x=>['',x.name,x.name,(x.baseline?'Initial list · ':'New link · ')+x.first,(x.baseline?'ആദ്യ പട്ടിക · ':'പുതിയ ലിങ്ക് · ')+x.first,x.url]))
+ }
  if(/data update|data fresh|last update|when.*updated|real data|scrap|source status|അവസാനം പരിശോധി|ഡാറ്റ പുതു/.test(q)){
   const checks=Object.entries(D.status.checks)
   return result(t('Official source checks','ഔദ്യോഗിക ഉറവിടങ്ങൾ'),t('Daily checks scheduled at 6:47 am IST. Figures and notices refresh after validation. Benefits, translations and project links require review.','ദിവസവും രാവിലെ 6:47 ന് പരിശോധന നിശ്ചയിച്ചിട്ടുണ്ട്. തുകയും അറിയിപ്പുകളും പരിശോധിച്ച് പുതുക്കും. ആനുകൂല്യങ്ങൾ, പരിഭാഷ, പദ്ധതി ബന്ധങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക പരിശോധന വേണം.'),'programmes',checks.map(([k,v])=>['',k,k,(v.error?'Check failed. Previous data retained. ':'')+'Last successful check '+(v.checked||'—'),(v.error?'പരിശോധന പരാജയപ്പെട്ടു. ':'')+'അവസാന വിജയകരമായ പരിശോധന '+(v.checked||'—'),v.url]))
