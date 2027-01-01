@@ -37,6 +37,10 @@ try{
  assert.equal(joined.calculations[0].result,1454)
  assert.deepEqual(joined.tools,['wards','wards','calculate'])
  assert.equal(joined.task,'Combined male voters')
+ for(const [field,wards] of [['electors',[5,18]],['roll_m',[5,12]]]){
+  const invalid=await run('add both',[{calls:[tool('calculate',{operation:'sum',field,wards})]}],[{question:'male voters in Ummathur and Palakkal'}])
+  assert.equal(invalid,null)
+ }
  for(const type of ['application','complaint','records']){
   const doc={type,place:'Ward 3',issue:'Test issue',request:'Please review'}
   const r=await run('draft',[{calls:[tool('prepare_document',doc)]}])
