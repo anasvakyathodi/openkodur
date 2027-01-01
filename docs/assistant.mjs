@@ -117,7 +117,19 @@ export function mount(D){
  }
  function item(box,x,kind){
   const c=make(box,'div','','record')
-  if(kind==='priorities'){
+  if(kind==='workrecords'){
+   make(c,'strong',x.year+' #'+x.project+' · '+(ml&&x.title_ml||x.title))
+   if(x.register==='Tender only')make(c,'div',t('Tender only','ടെൻഡർ മാത്രം'))
+   if(!x.notices.length)source(c,x.source,t('Plan record only','പദ്ധതി രേഖ മാത്രം'))
+   for(const n of x.notices){
+    source(c,n.source,n.window+' #'+n.serial)
+    make(c,'div',t('Tender estimate ','ടെൻഡർ എസ്റ്റിമേറ്റ് ')+money(n.estimate_PAC_INR)+' · '+n.allowed_days+t(' days allowed',' ദിവസം അനുവദിച്ചു'))
+    if(n.references)make(c,'div',n.references)
+   }
+   if(x.listing)source(c,x.listing,x.boq||x.tender_id)
+   if(x.sample)make(c,'div',t('Bid item · ','ടെൻഡർ ഇനം · ')+x.sample)
+   if(x.reported_award)source(c,x.award_listing||x.listing,t('Reported award ','കരാർ റിപ്പോർട്ട് ')+x.reported_award)
+  }else if(kind==='priorities'){
    make(c,'strong',x.scope+' · '+t(x.name,x.ml));make(c,'div',t(x.analysis,x.analysis_ml))
    if(x.projects_2026_27.length)source(c,portal,'2026–27 #'+x.projects_2026_27.join(', #'))
    x.sources.forEach((u,i)=>source(c,u,t('Source ','രേഖ ')+(i+1)))

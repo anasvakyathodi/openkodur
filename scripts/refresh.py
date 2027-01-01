@@ -61,6 +61,20 @@ def roll(raw):
 def fetch(u):
  with url.urlopen(url.Request(u,headers={'User-Agent':'OpenKodur/1.0 civic source monitor'}),timeout=30) as r:
   check(urlsplit(r.url).hostname==urlsplit(u).hostname);raw=r.read(15_000_001);check(100<len(raw)<15_000_001);return raw
+TENDERS='https://tender.lsgkerala.gov.in/pages/displayTender.php?a=0&nameDist=10.0&namelbtype=5.0&namelocalbody=949&Start=1&Index=0'
+def tender_docs(raw):
+ docs=[]
+ for tr in html(raw).select('tr'):
+  cells=[' '.join(c.stripped_strings) for c in tr.select(':scope > td')]
+  if len(cells)!=5 or ' '.join(cells[0].split())!='Kodur Grama Panchayat':continue
+  link=tr.select_one('a[href*=fileopen]')
+  if not link:continue
+  u=urljoin(TENDERS,link['href'])
+  if not re.fullmatch(r'https://tender\.lsgkerala\.gov\.in/pages/fileopen\.php\?id=(\d+)&lbid=949&filename=G\1_\d{4}\.pdf',u):continue
+  docs.append(dict(name='Kodur tender · '+cells[2]+' · '+cells[3][:110],url=u,status='Tender notice · verify award and completion separately'))
+ check(len(docs)>0)
+ return docs
+
 def record_documents(st,stamp):
  initial='history' not in st
  history=st.setdefault('history',[])
@@ -78,7 +92,7 @@ def main():
  st=read('status');st['checked']=stamp
  gp='https://kodurpanchayat.lsgkerala.gov.in/en/report/'
  dist='https://malappuram.nic.in/en/notice_category/'
- sources={'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
+ sources={'Kodur tenders':TENDERS,'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
  def task(pair):
   k,u=pair;v=st['checks'].get(k,{});v.update(url=u,attempt=stamp)
   try:
@@ -90,6 +104,8 @@ def main():
     v['url']=u
    data=raw;docs=[]
    if k=='Ward roll':data=str(roll(raw)).encode()
+   elif k=='Kodur tenders':
+    docs=tender_docs(raw);data=json.dumps(docs,sort_keys=True).encode()
    elif k=='Plan ledger':update_projects(raw,st)
    elif k in ['District notices','District jobs']:
     page=html(raw);check('Malappuram' in page.title.get_text());lst=[]

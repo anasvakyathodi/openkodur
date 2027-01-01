@@ -1,4 +1,4 @@
-export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities'];
+export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities','workrecords'];
 export const sec='https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
@@ -59,6 +59,13 @@ export function ask(D,input,lang='auto',evidenceId){
  }
  const portal='https://plan.lsgkerala.gov.in/formulation/Public.aspx'
  const number=q.replace(/80 (?:projects|പദ്ധതി)/g,'').replace(/20\d\d[-–/]\d{2,4}/g,'').match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
+ if(/work ?order|tender|boq|bill of quantities|estimate|complet(?:ion|ed)|award date|ടെൻഡർ|ടെണ്ടർ|കരാർ|പ്രവൃത്തി ഉത്തരവ്|എസ്റ്റിമേറ്റ്|പൂർത്തിയാ|പൂർത്തീകരണ/.test(q)&&D.workrecords){
+  const year=/2026[-–/](?:20)?27|\/26-27/.test(q)?'2026-2027':/2025[-–/](?:20)?26|\/25-26/.test(q)?'2025-2026':''
+  const id=q.match(/(?:g\d{6}|20\d\d_lsgd_\d+_\d+|boq_\d+)/)?.[0]
+  const a=D.workrecords.filter(x=>(!year||x.year===year)&&(id?JSON.stringify(x).toLowerCase().includes(id):number?x.project===+number[1]:x.notices.length)&&(!/valiyad/.test(q)||norm(x.title+' '+x.title_ml).includes('valiyad')))
+  if(!a.length)return unavailable()
+  return result(t('Work records','പ്രവൃത്തി രേഖകൾ')+' · '+a.length,t('Reviewed 1 Jan 2027. No signed order, sanctioned itemised estimate or actual completion date verified. Tender periods and reported awards do not prove completion. Filter by year, project number, tender ID or Valiyad.','പരിശോധന 1 ജനുവരി 2027. ഒപ്പിട്ട ഉത്തരവ്, വിശദമായ അംഗീകൃത എസ്റ്റിമേറ്റ്, പൂർത്തിയായ തീയതി എന്നിവ സ്ഥിരീകരിച്ചിട്ടില്ല. ടെൻഡർ കാലാവധിയും കരാർ വിവരവും പൂർത്തീകരണത്തിന് തെളിവല്ല. വർഷം, പദ്ധതി നമ്പർ, ടെൻഡർ നമ്പർ, വലിയാട് എന്നിവ ഉപയോഗിച്ച് തിരയാം.'),'workrecords',a,a[0].notices[0]?.source||a[0].source)
+ }
  const track=/carry|carried|follow.?up|spill.?over.*2026|തുടർപദ്ധതി|തുടർ പദ്ധതി|സ്പിൽ.*2026/.test(q)
  if(track||(/why|എന്തുകൊണ്ട്|കാരണം/.test(q)&&/zero|പൂജ്യ|ചെലവ|spen|expense|₹0/.test(q))){
   const a=D.followup.filter(x=>number?x.project===+number[1]:/valiyad|വലിയാ/.test(q)?/Valiyad/i.test(x.short_label):true)

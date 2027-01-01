@@ -1,3 +1,4 @@
+import {workPanel} from './works.mjs'
 import {ledger} from './ledger.mjs'
 import {complaints} from './complaint.mjs'
 import {benefits,icon} from './benefits.mjs'
@@ -21,6 +22,7 @@ function projects(a){
  return '<div class=flex><p>'+a.length+t(' entries · short English labels, original Malayalam in linked pages',' പദ്ധതികൾ · മലയാളം പേരിന് നമ്പറിൽ ക്ലിക്ക് ചെയ്യുക')+'</p><button id=export>'+t('Download results','ഡൗൺലോഡ്')+' ↓</button></div><div class=scroll><table><thead><tr><th>#</th><th>'+t('Project','പദ്ധതി')+'</th><th>'+t('Outlay','അടങ്കൽ')+'</th><th>'+t('Spent','ചെലവ്')+'</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+x.project+'</td><td>'+link(x.source,x.short_label)+'<br><small>'+(x.plan_type==='New'?t('New','പുതിയത്'):t('Spillover','സ്പിൽ ഓവർ'))+'</small></td><td>'+money(x.outlay_INR)+'</td><td>'+(x.spent_INR?money(x.spent_INR):'<span class=tag>₹0</span>')+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function render(kind,a){
+ if(kind==='workrecords')return a.map(w=>card(w.year+' #'+w.project,w.title,workPanel(w,t,esc,link))).join('')
  if(kind==='projects')return projects(a)
  if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
  return grid(a.map(x=>{

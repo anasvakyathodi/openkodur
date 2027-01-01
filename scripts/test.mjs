@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,11)
+assert.equal((await agent.ready).length,12)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -76,3 +76,13 @@ for(const p of D.projects){
  for(const k of ['outlay_INR','spent_INR'])assert.equal(p.funds.reduce((s,f)=>s+f[k],0),p[k])
 }
 assert.equal(ask(D,'new documents').rows.length,D.status.history.length)
+
+const works=await agent.call('workrecords',{year:'2025-2026',project:145})
+assert.equal(works.rows[0].notices[0].estimate_PAC_INR,423709)
+assert.equal((await agent.answer('2026-27 #251 ടെൻഡർ','ml')).rows[0].notices[0].estimate_PAC_INR,33252)
+assert.equal((await agent.answer('work order #323 2025-26','en')).rows[0].notices[0].allowed_days,330)
+assert.equal(new Set(D.workrecords.map(x=>x.year+'/'+x.project)).size,D.workrecords.length)
+for(const x of D.workrecords)for(const n of x.notices){
+ assert(n.source.startsWith('https://tender.lsgkerala.gov.in/pages/fileopen.php?'))
+ assert(n.allowed_days>0&&n.estimate_PAC_INR>0&&n.serial>0)
+}

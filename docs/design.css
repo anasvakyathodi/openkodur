@@ -315,11 +315,11 @@ body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
 .ledgerFilters .ledgerBar{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
 #projectList{margin:16px 0}
 .projectRow{background:white;border:1px solid var(--edge);border-radius:14px}
-.projectRow summary{display:grid;align-items:center;gap:14px;grid-template-columns:60px 1fr 154px 154px 24px;padding:15px 20px;color:var(--ink);list-style:none}
-.projectRow summary::-webkit-details-marker{display:none}
-.projectRow summary:after{content:'+';font-size:22px;text-align:center;color:var(--pine)}
-.projectRow[open] summary:after{content:'−'}
-.projectRow summary span:not(.pid){font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.projectRow>summary{display:grid;align-items:center;gap:14px;grid-template-columns:60px 1fr 154px 154px 24px;padding:15px 20px;color:var(--ink);list-style:none}
+.projectRow>summary::-webkit-details-marker{display:none}
+.projectRow>summary:after{content:'+';font-size:22px;text-align:center;color:var(--pine)}
+.projectRow[open]>summary:after{content:'−'}
+.projectRow>summary span:not(.pid){font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
 .projectRow small{display:block;font-weight:450}
 .pid{color:var(--pine);font-weight:600}
 .projectInfo{padding:12px 20px;background:#f2f7f4;border-radius:0 0 14px 14px;overflow-wrap:anywhere}
@@ -327,10 +327,10 @@ body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
 @media(max-width:760px){
  .ledgerBar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .ledgerBar>label:has(#filter){grid-row:1;grid-column:1/-1}
- .projectRow summary{grid-template-columns:1fr 1fr 24px;gap:6px;padding:14px}
- .projectRow summary strong{grid-column:1/-1;grid-row:2}
- .projectRow summary:after{grid-column:3;grid-row:1}
- .projectRow summary span:not(.pid){text-align:left;grid-row:3}
+ .projectRow>summary{grid-template-columns:1fr 1fr 24px;gap:6px;padding:14px}
+ .projectRow>summary strong{grid-column:1/-1;grid-row:2}
+ .projectRow>summary:after{grid-column:3;grid-row:1}
+ .projectRow>summary span:not(.pid){text-align:left;grid-row:3}
  .start{background-size:155px auto;padding:12px 14px}
  .start p{display:none}
  .start h1,html[lang=ml] .start h1{font-size:20px;max-width:65%}
@@ -348,7 +348,7 @@ body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
 @media(max-width:360px){
  .start{background-size:115px auto}
  .shortcuts>*{font-size:12px;min-width:0;overflow-wrap:anywhere}
- .projectRow summary span:not(.pid){font-size:14px}
+ .projectRow>summary span:not(.pid){font-size:14px}
 }
 @media(max-width:760px){
  #chatHome #agent{height:clamp(355px,calc(100svh - 348px),540px)}
@@ -360,3 +360,10 @@ body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
  html[lang=ml] .shortcuts>*{font-size:13px}
 }
 @media(min-width:761px){header nav:has(.extra .mobileWard a[aria-current]) #more,header nav:has(.extra .mobileProjects a[aria-current]) #more{background:transparent;color:inherit}}
+.workTools{display:flex;align-items:end;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.workTools label{display:grid;max-width:100%;gap:5px;font-weight:600}
+.workTools select{min-height:48px;min-width:0;width:100%;font-size:16px}
+.workTools a,.workPanel a{display:inline-block;padding-block:10px;overflow-wrap:anywhere}
+.workPanel{border-block:1px solid var(--edge);padding:16px 0;margin:12px 0}
+.workPanel summary{min-height:44px;cursor:pointer}
+#workNote{font-size:15px}
