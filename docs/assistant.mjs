@@ -287,6 +287,13 @@ export function mount(D){
     a.href=g.urls[0];a.target='_blank';a.rel='noopener';a.title=g.title
    }else prose.append(document.createTextNode(part))
   }
+  for(const c of r.calculations||[]){
+   const op={sum:' + ',difference:' − ',percent:' ÷ ',average:' + '}[c.operation]
+   const values=c.operation==='difference'?[...c.values].sort((a,b)=>b-a):c.values
+   const math=values.join(op)
+   const expr=c.operation==='average'?'('+math+') ÷ '+values.length:c.operation==='percent'?math+' × 100':math
+   make(bubble,'strong',expr+' = '+c.result+(c.operation==='percent'?'%':'')+' ['+c.index+']')
+  }
   for(const a of r.actions||[]){
    const box=make(bubble,'div','','draftBox')
    make(box,'strong',t('Draft · nothing submitted','കരട് · അയച്ചിട്ടില്ല'))
@@ -346,12 +353,12 @@ export function mount(D){
     if(response.status===429)reason=t('Chat limit reached.','ചാറ്റ് പരിധിയിലെത്തി.')
     const result=response.ok?await response.json():null
     if(token!==turn)return
-    if(result?.ai||result?.actions?.length){
+    if(result?.ai||result?.actions?.length||result?.calculations?.length){
      state.remove()
      present(bubble,result,language)
      const doc=result.actions?.[0]
      if(doc)for(const turn of memory)delete turn.draft
-     memory.push({question:q,answer:result.ai.slice(0,360),lookups:result.sources.map(g=>g.lookup).filter(Boolean).slice(0,5),draft:doc})
+     memory.push({question:q,task:result.task,answer:result.ai.slice(0,360),lookups:result.sources.map(g=>g.lookup).filter(Boolean).slice(0,5),draft:doc})
      if(memory.length>8)memory.shift()
      prev=null;selection=[]
      anchor(bubble)

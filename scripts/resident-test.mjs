@@ -33,6 +33,10 @@ try{
   assert.equal(answer.sources[2].tool,'calculate')
   assert.equal(seen.at(-1).history[0].lookups.length,2)
  }
+ const joined=await run('add both',[{task:'Combined male voters',calls:[tool('calculate',{operation:'sum',field:'roll_m',wards:[5,18]})]},'1454 [3]'])
+ assert.equal(joined.calculations[0].result,1454)
+ assert.deepEqual(joined.tools,['wards','wards','calculate'])
+ assert.equal(joined.task,'Combined male voters')
  for(const type of ['application','complaint','records']){
   const doc={type,place:'Ward 3',issue:'Test issue',request:'Please review'}
   const r=await run('draft',[{calls:[tool('prepare_document',doc)]}])
