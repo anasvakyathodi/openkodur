@@ -1,5 +1,9 @@
-import {ask,money,plan,gp} from './engine.mjs'
+import {connect} from './agent.mjs'
+import {label,lines,portal,totals} from './trace.mjs'
+import {money,plan,gp} from './engine.mjs'
 export function mount(D){
+ const agent=connect(D)
+ let connected=false,turn=0
  const root=document.createElement('div')
  root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
  document.body.append(root)
@@ -16,16 +20,20 @@ export function mount(D){
   el('#alanguage').textContent=t('മലയാളം','English')
   input.placeholder=t('Ask a question…','ചോദ്യം എഴുതുക…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
-  el('#privacy').textContent=t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
+  el('#privacy').textContent=connected?t('Agent + MCP connected · On-device · No personal details','ഏജന്റ് + MCP ബന്ധിപ്പിച്ചു · വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
  }
  function options(){
   suggest.replaceChildren()
   const option=(a,b,f)=>action(suggest,t(a,b),()=>f?f():send(t(a,b)))
-  if(prev?.kind==='projects'&&selection?.length){
+  if(prev?.kind==='followup'&&selection.length){
+   option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
+  }else if(prev?.kind==='projects'&&selection?.length){
    if(selection.every(r=>!r.spent_INR))option('Why zero?','ചെലവ് പൂജ്യം എന്തുകൊണ്ട്?',reason)
    if(selection.some(r=>r.spent_INR))option('Zero spending only','ചെലവ് പൂജ്യം മാത്രം',()=>refine('zero'))
    option('Largest outlays','കൂടിയ അടങ്കൽ',()=>refine('largest'))
    option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
+  }else if(prev?.kind==='benefits'&&selection?.length>1){
+   for(const x of selection)action(suggest,ml?x.ml:x.name,()=>show({kind:'benefits',rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
   }else if(prev?.kind==='benefits'&&selection?.length===1){
    option('Which documents?','എന്തൊക്കെ രേഖകൾ?',()=>refine('docs'))
    option('Last date?','അവസാന തീയതി?',()=>refine('deadline'))
@@ -42,24 +50,34 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
+ function welcome(){turn++;history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
  const add=(text,cls='answer')=>make(history,'div',text,cls)
  function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
  function guide(c,x){
    const local=x.office.startsWith('Kodur')
-   source(c,x.source,local?t('Kerala LSGD · Services guide','തദ്ദേശ വകുപ്പ് · സേവന മാർഗരേഖ'):t('Malappuram Social Justice · 2022','മലപ്പുറം സാമൂഹ്യനീതി · 2022'))
+   source(c,x.source,x.source===portal?'Sulekha · 2026–27':local?t('Kerala LSGD · Services guide','തദ്ദേശ വകുപ്പ് · സേവന മാർഗരേഖ'):t('Malappuram Social Justice · 2022','മലപ്പുറം സാമൂഹ്യനീതി · 2022'))
    if(local){const a=make(c,'a',t('Call Kodur GP · 0483 2868756','കോഡൂർ പഞ്ചായത്തിൽ വിളിക്കുക · 0483 2868756'));a.href='tel:+914832868756'}
  }
  function item(box,x,kind){
   const c=make(box,'div','','record')
-  if(kind==='projects'){
+  if(kind==='followup'){
+   make(c,'strong','#'+x.project+' · '+x.short_label+' · '+label(x,t))
+   for(const line of lines(x,t))make(c,'div',line)
+   source(c,x.source,'PDF · '+x.page);source(c,portal,'Sulekha')
+   x.links.forEach((url,i)=>source(c,url,t('Tender ','ടെൻഡർ ')+(i+1)))
+   action(c,t('Ask for records','രേഖകൾ ചോദിക്കുക'),()=>draft([x]))
+  }else if(kind==='sulekha'){
+   make(c,'strong','#'+x.project+' · '+x.title);make(c,'div',totals(x,t));source(c,x.source,'Sulekha · '+x.page)
+  }else if(kind==='projects'){
    make(c,'strong','#'+x.project+' · '+x.short_label)
    make(c,'div',t('Outlay ','അടങ്കൽ ')+money(x.outlay_INR)+t(' · Spent ',' · ചെലവ് ')+money(x.spent_INR))
+   if(x.trace)action(c,t('Trace into 2026–27','തുടർപദ്ധതി പരിശോധിക്കുക'),()=>send('Follow up #'+x.project))
    source(c,x.source,t('Plan p. ','പേജ് ')+x.page)
    action(c,t('Ask for records','രേഖകൾ ചോദിക്കുക'),()=>draft([x]))
   }else if(kind==='benefits'){
    make(c,'strong',ml?x.ml:x.name);make(c,'div',ml?x.who_ml:x.who)
    make(c,'div',ml?x.deadline_ml:x.deadline)
+   if(x.plan)make(c,'div',t('Project total · ','പദ്ധതി തുക · ')+totals(x.plan,t))
    const det=make(c,'details','');make(det,'summary',t('Documents','രേഖകൾ'));make(det,'div',ml?x.docs_ml:x.docs)
    guide(c,x);action(c,t('Details','വിശദാംശങ്ങൾ'),()=>show({kind,rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
   }else if(kind==='wards'||kind==='choose'){
@@ -71,7 +89,7 @@ export function mount(D){
  }
  function show(r){
   prev=r;selection=r.rows||[]
-  const bubble=add('');make(bubble,'strong',r.title);make(bubble,'div',r.note);source(bubble,r.source)
+  const bubble=add('');make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
   const list=selection,kind=r.kind
   let index=0
   function group(){list.slice(index,index+4).forEach(x=>item(bubble,x,kind));index+=4
@@ -86,12 +104,16 @@ export function mount(D){
   const rows=mode==='zero'?a.filter(x=>!x.spent_INR):[...a].sort((x,y)=>y.outlay_INR-x.outlay_INR).slice(0,5)
   show({rows,kind:'projects',title:rows.length+t(' results from the last list',' ഫലങ്ങൾ മുൻ പട്ടികയിൽ നിന്ന്'),note:t('2025–26 · Recorded expenditure alone cannot confirm work status.','2025–26 · ചെലവ് മാത്രം നോക്കി പ്രവൃത്തിയുടെ നില ഉറപ്പിക്കാനാവില്ല.'),source:plan})
  }
- function reason(){
+ async function reason(){
   const x=selection.filter(r=>!r.spent_INR)
+  const token=++turn
+  const trace=await agent.call('followup',{}).catch(()=>null)
+  if(token!==turn)return
   const n=x.filter(r=>r.plan_type==='New').length
   const b=add('')
   make(b,'strong',t('2025–26 · '+n+' new, '+(x.length-n)+' spillover','2025–26 · '+n+' പുതിയത്, '+(x.length-n)+' സ്പിൽ ഓവർ'))
   make(b,'p',t('The report records no payment for these entries. It does not say why. Check tender, site measurements, bill status and any replacement project number.','ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല. കാരണം റിപ്പോർട്ടിലില്ല. ടെൻഡർ, അളവുപുസ്തകം, ബിൽ നില, തുടർപദ്ധതി നമ്പർ എന്നിവ പരിശോധിക്കുക.'))
+  if(trace)action(b,t('See 2026–27 matches','2026–27 പദ്ധതികൾ കാണുക'),()=>show({kind:'followup',rows:trace.rows.filter(r=>x.some(p=>p.project===r.project)),title:t('Possible links','സാധ്യമായ ബന്ധങ്ങൾ'),note:t('Formal carryover unconfirmed.','തുടർച്ച സ്ഥിരീകരിച്ചിട്ടില്ല.')}))
   source(b,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
   action(b,t('Draft request for these records','അപേക്ഷ തയ്യാറാക്കുക'),()=>draft(x))
   finish(b)
@@ -102,10 +124,11 @@ export function mount(D){
   const b=add('');make(b,'strong',t('Draft only · nothing sent','കരട് മാത്രം · അയച്ചിട്ടില്ല'));make(b,'p',text)
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
- function send(q){
+ async function send(q){
   q=q.trim();if(!q)return
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   add(q,'user');input.value=''
+  if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
   if(prev?.kind==='projects'&&selection.length){
    if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
@@ -121,7 +144,9 @@ export function mount(D){
    if(/^(which documents|what documents( do I need)?|documents|രേഖകൾ|എന്തൊക്കെ രേഖകൾ)[?.! ]*$/i.test(q))return refine('docs')
   }
   if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
-  show(ask(D,q,ml?'ml':'en'))
+  const token=++turn
+  try{const r=await agent.answer(q,ml?'ml':'en');if(token===turn)show(r)}
+  catch{if(token===turn){connected=false;labels();show(ask(D,q,ml?'ml':'en'))}}
  }
  el('#launch').onclick=()=>{if(!prev)options();panel.showModal();input.focus()}
  el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(!prev)welcome()}
@@ -130,5 +155,5 @@ export function mount(D){
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
  document.querySelector('#language').addEventListener('click',()=>{ml=document.documentElement.lang==='ml';labels();if(!prev)welcome()})
  panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
- labels();welcome()
+ labels();welcome();agent.ready.then(tools=>{connected=['ask','followup','sulekha'].every(k=>tools.includes(k));labels()}).catch(()=>{el('#privacy').textContent='MCP unavailable'})
 }

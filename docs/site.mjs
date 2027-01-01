@@ -1,3 +1,4 @@
+import {label,lines,portal,totals} from './trace.mjs'
 import {mount} from './assistant.mjs'
 import {ask,names,money,plan,gp,sec} from './engine.mjs'
 const $=s=>document.querySelector(s),top=$('#top'),out=$('#results'),D={},esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -19,6 +20,8 @@ function render(kind,a){
  if(kind==='projects')return projects(a)
  if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
  return grid(a.map(x=>{
+ if(kind==='followup')return card('2025–26 #'+x.project+' · '+label(x,t),x.short_label,lines(x,t).map(line=>'<p>'+esc(line)+'</p>').join('')+link(x.source,'PDF · '+x.page)+' · '+link(portal,'Sulekha · 2025–26 p. '+x.old_page)+x.links.map((url,i)=>' · '+link(url,t('Tender ','ടെൻഡർ ')+(i+1))).join(''))
+ if(kind==='sulekha')return card(x.year+' #'+x.project,x.title,'<p>'+totals(x,t)+'</p>'+link(x.source,'Sulekha · '+x.page))
  if(kind==='benefits'){
  const local=x.office.startsWith('Kodur')
  const docs=(ml?x.docs_ml:x.docs).split(/, |, | and (?=village officer|income certificate|transfer certificate)/)
@@ -38,8 +41,9 @@ function answer(q){
 }
 function page(){
  if(map){map.remove();map=null}
- const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
  let id=location.hash.slice(1);if(!Object.hasOwn(tabs,id))id='ask'
+ document.body.classList.toggle('tracking',id==='followup')
  document.documentElement.lang=ml?'ml':'en'
  $('#language').textContent=ml?'English':'മലയാളം'
  $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
@@ -51,8 +55,22 @@ function page(){
  const failures=Object.values(D.status.checks).filter(x=>x.error).length
  $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. Questions are processed in this browser.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. ചോദ്യങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം കൈകാര്യം ചെയ്യുന്നു.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
  out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
+ if(id==='projects')top.innerHTML+='<p><a href="#followup">'+t('Track all 80 zero-spending projects into 2026–27','ചെലവ് പൂജ്യമായ 80 പദ്ധതികളുടെ തുടർച്ച പരിശോധിക്കുക')+' →</a></p>'
+ if(id==='followup'){
+  const a=D.followup,exact=a.filter(x=>x.comparison==='Exact title'),paid=x=>x.matches.some(y=>y.title===x.title&&y.spent_INR>0)
+  const status=D.status.checks['Sulekha 2026–27']
+  const options=[[t('All 80 entries','80 പദ്ധതികളും'),()=>true],[t('Same title · spending reported','അതേ പേര് · ചെലവുണ്ട്'),x=>paid(x)],[t('Same title · still ₹0','അതേ പേര് · ചെലവ് പൂജ്യം'),x=>exact.includes(x)&&!paid(x)],[t('Related only','സാമ്യം മാത്രം'),x=>x.comparison==='Related'],[t('No clear match','വ്യക്തമായ പൊരുത്തമില്ല'),x=>!x.matches.length],[t('Tender evidence','ടെൻഡർ രേഖകൾ'),x=>x.links.length]]
+  top.innerHTML+='<p>'+t('80 projects reported ₹0 in 2025–26. Of the 50 with identical Malayalam titles in 2026–27, ','2025–26 ൽ 80 പദ്ധതികളുടെ ചെലവ് പൂജ്യം. 2026–27 ൽ അതേ പേരുള്ള 50 ൽ ')+exact.filter(paid).length+t(' show later spending. Seven others have related entries and 23 have no clear match.',' എണ്ണത്തിൽ ചെലവുണ്ട്. മറ്റു 7 ന് സാമ്യമുണ്ട്. 23 ന് വ്യക്തമായ പൊരുത്തമില്ല.')+'</p><p><b>'+t('Reasons and formal carryovers remain unconfirmed.','കാരണവും തുടർച്ചയും സ്ഥിരീകരിച്ചിട്ടില്ല.')+'</b></p><details><summary>'+t('Sources, downloads and how to verify','രേഖകളും ഡൗൺലോഡുകളും പരിശോധനാ രീതിയും')+'</summary><div class=panel>'+t('A title can recur. ₹0 alone cannot establish whether work started. Ask for the revised project ID, signed order, measurements and bill register.','ഔദ്യോഗിക കാരണമോ തുടർച്ചയോ സ്ഥിരീകരിച്ചിട്ടില്ല. പേര് ആവർത്തിക്കാം. ചെലവ് പൂജ്യമാണെങ്കിലും പ്രവൃത്തി തുടങ്ങിയിട്ടുണ്ടാകാം. പുതിയ നമ്പർ, ഉത്തരവ്, അളവുപുസ്തകം, ബിൽ രജിസ്റ്റർ എന്നിവ ചോദിക്കുക.')+'<p>'+link(portal,'Sulekha')+' · '+t('Select year → Grama Panchayat → Malappuram → Kodur.','വർഷം → ഗ്രാമപഞ്ചായത്ത് → മലപ്പുറം → കോഡൂർ.')+'</p>'+dl('followup.csv','CSV')+' · '+dl('sulekha.json','Sulekha JSON')+' · <a href="sources.txt">'+t('Method','രീതി')+'</a></div><p>'+t('Matches reviewed 1 Jan 2027 · Figures checked ','പൊരുത്തം പരിശോധിച്ചത് 1 ജനുവരി 2027 · തുക പരിശോധിച്ചത് ')+esc(new Date(status.checked).toLocaleString(ml?'ml-IN':'en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}))+' IST'+(status.error?' · '+esc(status.error):'')+(status.review?t(' · New records awaiting review',' · പുതിയ രേഖകൾ പരിശോധനയിലാണ്'):'')+'</p></details><div class=flex><input id=filter type=search aria-label="Search" placeholder="'+t('Place or project ID','സ്ഥലം അല്ലെങ്കിൽ നമ്പർ')+'"><select id=match aria-label="Match">'+options.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></div>'
+  function update(){
+   const q=$('#filter').value.trim().toLowerCase().replace(/^#/,'')
+   const found=a.filter(x=>options[$('#match').value][1](x)&&(/^\d+$/.test(q)?[x,...x.matches].some(r=>r.project===+q):[x.short_label,x.title,...x.matches.map(r=>r.title)].join(' ').toLowerCase().includes(q)))
+   out.innerHTML='<p>'+found.length+t(' of 80 projects match',' / 80 പദ്ധതികൾ')+'</p>'+render('followup',found)
+  }
+  $('#filter').oninput=$('#match').onchange=update;update();return
+ }
  if(id==='ask'){
  top.innerHTML='<div class=hero><small>'+t('KODUR, MALAPPURAM　 ·　 INDEPENDENT CIVIC SITE','കോഡൂർ, മലപ്പുറം · സർക്കാർ സൈറ്റല്ല')+'</small><h1>'+t('What’s happening in Kodur?','കോഡൂരിൽ എന്താണ് നടക്കുന്നത്?')+'</h1>'+input()+'<div class=chips>'+example()+'</div></div><p>'+t('Search public records by topic, ward or project number. Leave out personal details.','വിഷയം, വാർഡ്, പദ്ധതി നമ്പർ എന്നിവ ഉപയോഗിച്ച് തിരയാം. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')+'</p>'
+ top.insertAdjacentHTML('beforeend','<a href="#followup">'+t('Track the 80 projects with ₹0 spent','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ പരിശോധിക്കുക')+' →</a>')
  $('#top form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
  if(question){answer(question);return}
  const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
@@ -85,4 +103,4 @@ function page(){
  $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
 }
 document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page()}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-2025-26.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
-try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json');if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.textContent='Could not load records. Reload the page. രേഖകൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.'}
+try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.textContent='Could not load records. Reload the page. രേഖകൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.'}

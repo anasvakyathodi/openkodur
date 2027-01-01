@@ -1,4 +1,4 @@
-export const names=['projects','wards','places','benefits','programmes','evidence','status'];
+export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha'];
 export const sec='https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
@@ -22,12 +22,30 @@ export function ask(D,input,lang='auto'){
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!q)return unavailable();
- if(/why|എന്തുകൊണ്ട്|എന്താണ് കാരണം|എന്തിനാ|കാരണം|എന്താ കാരണം/.test(q)&&/zero|പൂജ്യ|ചെലവ|spen|expense|₹0/.test(q)){
-  const number=q.match(/(?:^|[^0-9])(\d{2,3})(?![0-9])/)
-  const a=D.projects.filter(p=>p.spent_INR===0&&(number?p.project===+number[1]:/valiyad|വലിയാ/.test(q)?/\bValiyad\b/i.test(p.short_label):true))
+ if(/data update|data fresh|last update|when.*updated|real data|scrap|source status|അവസാനം പരിശോധി|ഡാറ്റ പുതു/.test(q)){
+  const checks=Object.entries(D.status.checks)
+  return result(t('Official source checks','ഔദ്യോഗിക ഉറവിടങ്ങൾ'),t('Daily checks scheduled at 6:47 am IST. Figures and notices refresh after validation. Benefits, translations and project links require review.','ദിവസവും രാവിലെ 6:47 ന് പരിശോധന നിശ്ചയിച്ചിട്ടുണ്ട്. തുകയും അറിയിപ്പുകളും പരിശോധിച്ച് പുതുക്കും. ആനുകൂല്യങ്ങൾ, പരിഭാഷ, പദ്ധതി ബന്ധങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക പരിശോധന വേണം.'),'programmes',checks.map(([k,v])=>['',k,k,(v.error?'Check failed. Previous data retained. ':'')+'Last successful check '+(v.checked||'—'),(v.error?'പരിശോധന പരാജയപ്പെട്ടു. ':'')+'അവസാന വിജയകരമായ പരിശോധന '+(v.checked||'—'),v.url]))
+ }
+ const portal='https://plan.lsgkerala.gov.in/formulation/Public.aspx'
+ const number=q.replace(/80 (?:projects|പദ്ധതി)/g,'').replace(/20\d\d[-–/]\d{2,4}/g,'').match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
+ const track=/carry|carried|follow.?up|spill.?over.*2026|തുടർപദ്ധതി|തുടർ പദ്ധതി|സ്പിൽ.*2026/.test(q)
+ if(track||(/why|എന്തുകൊണ്ട്|കാരണം/.test(q)&&/zero|പൂജ്യ|ചെലവ|spen|expense|₹0/.test(q))){
+  const a=D.followup.filter(x=>number?x.project===+number[1]:/valiyad|വലിയാ/.test(q)?/Valiyad/i.test(x.short_label):true)
   if(!a.length)return unavailable()
-  const count=a.filter(x=>x.plan_type==='New').length
-  return result(t('No project-specific reason published in the ledger','പദ്ധതി റിപ്പോർട്ടിൽ കാരണം നൽകിയിട്ടില്ല'),t('2025–26 · '+count+' new and '+(a.length-count)+' spillover entries show zero expenditure. Work could be awaiting tender, measurement, payment or a revised number. Ask the engineer for the work order, measurement book, bill and next-year project ID.','2025–26 · '+count+' പുതിയ പദ്ധതികളിലും '+(a.length-count)+' സ്പിൽ ഓവർ പദ്ധതികളിലും ചെലവ് പൂജ്യം. ടെൻഡർ, അളവെടുപ്പ്, ബിൽ, തുടർപദ്ധതി എന്നിവയിൽ ഏത് ഘട്ടത്തിലാണെന്ന് അറിയാൻ അസിസ്റ്റന്റ് എൻജിനീയറോട് രേഖകൾ ചോദിക്കുക.'),'projects',a,a.length===1?a[0].source:plan)
+  return result(t('Zero spending · '+a.length+' reviewed','ചെലവ് പൂജ്യം · '+a.length+' പരിശോധനകൾ'),t('2025–26 → 2026–27. Matching names alone cannot confirm carryover. No official reason verified. Ask for the revised ID, work order and bill dates.','പേര് മാത്രം കൊണ്ട് തുടർച്ച ഉറപ്പിക്കാനാവില്ല. ഔദ്യോഗിക കാരണം ലഭിച്ചിട്ടില്ല. പുതിയ നമ്പറും പ്രവൃത്തി ഉത്തരവും ബിൽ തീയതികളും ചോദിക്കുക.'),'followup',a,portal)
+ }
+ if(/2026[-–/](?:20)?27/.test(q)&&!/(budget|ബജറ്റ്|audit)/.test(q)){
+  let a=D.sulekha.filter(x=>x.year==='2026-2027'&&(!number||x.project===+number[1])&&(!/valiyad|വലിയാ/.test(q)||x.title.includes('വലിയാട'))&&(!/zero|പൂജ്യ/.test(q)||!x.spent_INR)&&(!/road|റോഡ/.test(q)||x.title.includes('റോഡ')))
+  if(!a.length)return unavailable()
+  return result('2026–27 · '+a.length+t(' approved projects',' അംഗീകൃത പദ്ധതികൾ'),t('Sulekha · Malayalam titles. Filters cover ID, Valiyad, roads and zero spending only.','സുലേഖ · നമ്പർ, വലിയാട്, റോഡ്, പൂജ്യം ചെലവ് എന്നിവ മാത്രം തിരയാം.'),'sulekha',a,portal)
+ }
+ if(/vaya+s|vayass|vayasa|vayodha|vayoja|muthirn|muthass|elderly|older (?:adults|people|residents)|old people|senior|വയോജന|പ്രായമായ|വയസ്സായ|മുതിർന്ന/.test(q)&&!/pension|പെൻഷ/.test(q)){
+  const rows=D.benefits.filter(x=>/old age|mandahasam/i.test(x.name))
+  for(const x of D.sulekha.filter(x=>x.year==='2026-2027'&&[133,149].includes(x.project)&&x.title.includes('വയോജന'))){
+   const prefix='2026–27 #'+x.project+' · '
+   rows.push({name:prefix+(x.project===133?'Medical camp and assistive devices':'Senior day home'),ml:prefix+x.title,office:'Kodur GP',source:portal,checked:D.status.checks['Sulekha 2026–27'].checked.slice(0,10),who:'Approved project for older residents. Confirm availability with Kodur GP.',who_ml:'വയോജനങ്ങൾക്കുള്ള അംഗീകൃത പദ്ധതി. ലഭ്യത പഞ്ചായത്തിൽ ഉറപ്പാക്കുക.',deadline:'Intake and deadline unverified.',deadline_ml:'അപേക്ഷാ തീയതി സ്ഥിരീകരിച്ചിട്ടില്ല.',docs:'Ask Kodur GP for the current checklist.',docs_ml:'രേഖകളുടെ പട്ടിക പഞ്ചായത്തിൽ ചോദിക്കുക.'})
+  }
+  return result(t('Options for older residents','വയോജനങ്ങൾക്ക് ലഭ്യമായ സഹായങ്ങൾ'),t('Check eligibility and current openings with Kodur GP on 0483 2868756.','അർഹതയും ലഭ്യതയും അറിയാൻ 0483 2868756 ൽ വിളിക്കുക.'),'benefits',rows)
  }
  if(/(?:20[0-9]{2})[-–/](?:[0-9]{2,4})/.test(q)&&!/(?:2025[-–/](?:20)?26|2026[-–/](?:20)?27|2024[-–/]25|2023[-–/]24)/.test(q))return unavailable();
  if(/^(?:എന്റെ|my) (?:ward|വാർഡ്)/.test(q)&&!/[0-9]/.test(q))return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));

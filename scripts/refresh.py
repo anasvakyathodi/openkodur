@@ -90,6 +90,8 @@ def main():
    v['error']='Check failed • '+type(e).__name__;print(k,v['error'])
   return k,v
  with ThreadPoolExecutor(4) as pool:st['checks']=dict(pool.map(task,sources.items()))
+ import sulekha
+ sulekha.refresh(base,st,stamp,read)
  st['documents']=[x for v in st['checks'].values() for x in v.get('documents',[]) if x.get('expires','9999')>=now.date().isoformat()]
  save('status',st);print('Successful checks',sum('error' not in v for v in st['checks'].values()))
 if __name__=='__main__':main()

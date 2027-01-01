@@ -11,3 +11,13 @@ Landcover2021.tif cropped ESA WorldCover 2021 v200, N09E075, CC BY 4.0 https://w
 Surface_m.tif contains modified Copernicus DEM GLO-30 data, DLR e.V. 2010–2014 and Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. N10 and N11 E076 mosaicked and cropped. P05 and P95 surface elevation percentiles include canopy. No engineering use.
 Benefits are orientation from https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf and https://malappuram.nic.in/en/social-justice-department/ . Verify current notices and conditions before applying. Do not submit private data to this site.
 Map library Leaflet 1.9.4, see Leaflet-license.txt.
+
+ZERO SPENDING FOLLOW-UP • Review 1 January 2027
+https://plan.lsgkerala.gov.in/formulation/Public.aspx
+Choose 2025-2026 or 2026-2027 → Grama Panchayat → Malappuram → Kodur Grama Panchayat → project number. This state report uses session navigation. Page numbers refer to each extraction. Check the individual source status for freshness. The retrieval date does not establish an accounting cut-off.
+
+All 80 zero rows of the 295-row PDF matched their 2025–26 Sulekha numbers, outlays and spending. Gross outlay ₹3,66,00,152 includes possible overlaps. The 299-row Sulekha list has seven additional zero entries (18, 29, 291, 299, 362, 363, 366). PDF entries 377–379 are absent there. Do not combine these lists. For example, Valiyad #362 resembles 2026–27 #251 outside the 80.
+
+We compared all 80 original Malayalam titles with 233 approved entries for 2026–27, collapsing whitespace. 50 identical titles (25 with some expenditure against an identical title at review), seven manually related by scope or location, 23 without clear matches. Each original ID counts once. Annual services can recur, names and project numbers can be reused, and searches can miss changed titles. #22 includes an additional dated lead #293. #320 has three possible successors. #348 and #375 share a candidate. Do not sum candidates or infer cancellation, completion, wrongdoing or available funds.
+
+Tenderkart and TenderDetail links are secondary procurement evidence. Verify with https://etenders.kerala.gov.in/nicgep/app and the signed order. Records for #172, #345 and #371 list later award dates but cite earlier resolutions. #298 procurement was published after year-end. None of these establishes the official reason for zero spending. Request the revised plan, spillover register, sanctions, tender and cancellation files, measurement books, bill queue and payment references from Kodur GP.
