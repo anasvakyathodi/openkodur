@@ -116,8 +116,8 @@ def main():
   try:
    try:raw=fetch(u)
    except OSError:
-    if k!='Ward roll':raise
-    u=u.replace('https://sec.','https://www.sec.')
+    if k not in ('Ward roll','Polling stations'):raise
+    u=u.replace('https://sec.','https://www.sec.') if k=='Ward roll' else u.replace('https://www.sec.','https://sec.')
     raw=fetch(u)
     v['url']=u
    data=raw;docs=[]
@@ -131,6 +131,7 @@ def main():
    elif k=='Ward roll':data=str(roll(raw)).encode()
    elif k=='Polling stations':
     rows=station_rows(raw,stamp)
+    for row in rows:row['source']=u
     data=json.dumps([(x['ward_code'],x['station_code'],x['station']) for x in rows]).encode()
     save('polling_stations',rows)
    elif k=='Kodur tenders':

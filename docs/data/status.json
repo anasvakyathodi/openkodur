@@ -184,13 +184,17 @@
  ],
  "checks": {
   "Polling stations": {
-   "url": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
-   "attempt": "2027-01-01T18:26+05:30",
-   "checked": "2027-01-01T18:16+05:30",
+   "url": "https://sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+   "attempt": "2027-01-01T18:29+05:30",
+   "checked": "2027-01-01T18:29+05:30",
    "changed": "2027-01-01T18:16+05:30",
    "hash": "3fede9698688d80d6ef295bfd1e1397016da7e1047b560f47658cd2f03c6909e",
    "documents": [],
-   "error": "Check failed • URLError"
+   "rechecked_after": {
+    "attempt": "2027-01-01T18:26+05:30",
+    "error": "GitHub runner URL error",
+    "recovery": "Independent local validation"
+   }
   },
   "Kodur tenders": {
    "url": "https://tender.lsgkerala.gov.in/pages/displayTender.php?a=0&nameDist=10.0&namelbtype=5.0&namelocalbody=949&Start=1&Index=0",
@@ -303,12 +307,16 @@
   },
   "Ward roll": {
    "url": "https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
-   "attempt": "2027-01-01T18:26+05:30",
+   "attempt": "2027-01-01T18:27+05:30",
    "changed": "2027-01-01T16:43+05:30",
    "hash": "3f7d9cfce79fa5828d5bca0207898ec9f1eaa811b17f556791ba6cbd95fb4d9d",
-   "checked": "2027-01-01T17:08+05:30",
+   "checked": "2027-01-01T18:27+05:30",
    "documents": [],
-   "error": "Check failed • URLError"
+   "rechecked_after": {
+    "attempt": "2027-01-01T18:26+05:30",
+    "error": "GitHub runner URL error",
+    "recovery": "Independent local validation"
+   }
   },
   "Plan ledger": {
    "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
@@ -500,18 +508,42 @@
   },
   "Profile MLPJJM09219072P1": {
    "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/3b5f657f49a25ad6dae77d4e048d1003hYiJeYY",
-   "attempt": "2027-01-01T18:26+05:30",
-   "error": "Check failed • URLError"
+   "attempt": "2027-01-01T18:27+05:30",
+   "changed": "2027-01-01T18:27+05:30",
+   "hash": "bfa82cecb13f7daa183c269a754cd01dc020e49bab8b3d1d7e5374c1e650a004",
+   "checked": "2027-01-01T18:27+05:30",
+   "documents": [],
+   "rechecked_after": {
+    "attempt": "2027-01-01T18:26+05:30",
+    "error": "GitHub runner URL error",
+    "recovery": "Independent local validation"
+   }
   },
   "Profile MLPJJM09219072P2": {
    "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/30875cf3491d376f2b9815c231b3e1a5hoeEe4M",
-   "attempt": "2027-01-01T18:26+05:30",
-   "error": "Check failed • URLError"
+   "attempt": "2027-01-01T18:27+05:30",
+   "changed": "2027-01-01T18:27+05:30",
+   "hash": "35906fa0402f0630aad622fab0db823b8c5be9bc1acd9888b136ca03afb4c1d5",
+   "checked": "2027-01-01T18:27+05:30",
+   "documents": [],
+   "rechecked_after": {
+    "attempt": "2027-01-01T18:26+05:30",
+    "error": "GitHub runner URL error",
+    "recovery": "Independent local validation"
+   }
   },
   "Profile MLPJJM09219072P3": {
    "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/ad01564d8f0f4da5627726cc96f717d6hoeEe4c",
-   "attempt": "2027-01-01T18:26+05:30",
-   "error": "Check failed • URLError"
+   "attempt": "2027-01-01T18:27+05:30",
+   "changed": "2027-01-01T18:27+05:30",
+   "hash": "d767c85c764968dc525f59cfdee72d53d0f8506d591ac2050e8b03d6129d90aa",
+   "checked": "2027-01-01T18:27+05:30",
+   "documents": [],
+   "rechecked_after": {
+    "attempt": "2027-01-01T18:26+05:30",
+    "error": "GitHub runner URL error",
+    "recovery": "Independent local validation"
+   }
   },
   "Sulekha 2026–27": {
    "url": "https://plan.lsgkerala.gov.in/formulation/Public.aspx",
@@ -521,7 +553,7 @@
   }
  },
  "plan_hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
- "checked": "2027-01-01T18:26+05:30",
+ "checked": "2027-01-01T18:29+05:30",
  "history": [
   {
    "name": "Annual financial statements • Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
