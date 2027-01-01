@@ -292,6 +292,26 @@ export function mount(D){
   const b=add('');make(b,'strong',t('Draft only · nothing sent','കരട് മാത്രം · അയച്ചിട്ടില്ല'));make(b,'p',text)
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
+ function projectPreview(bubble,r){
+  if(r.kind!=='projects'||!r.rows?.length||r.rows.some(x=>!Number.isFinite(x.outlay_INR)||!Number.isFinite(x.spent_INR)))return
+  const rows=r.rows,zero=rows.filter(x=>x.spent_INR===0)
+  const total=k=>money(rows.reduce((sum,x)=>sum+x[k],0))
+  const box=make(bubble,'div','','projectPreview')
+  make(box,'strong',t(rows.length+' matching projects · 2025–26','2025–26 · '+rows.length+' പദ്ധതികൾ'))
+  const numbers=make(box,'div','','projectFigures')
+  for(const [label,key] of [[t('Planned','അടങ്കൽ'),'outlay_INR'],[t('Recorded spending','രേഖപ്പെടുത്തിയ ചെലവ്'),'spent_INR']]){
+   const metric=make(numbers,'div','')
+   make(metric,'small',label)
+   make(metric,'b',total(key))
+  }
+  if(zero.length){
+   const ids=zero.slice(0,5).map(x=>'#'+x.project).join(', ')+(zero.length>5?'…':'')
+   make(box,'p',t('No spending was recorded for '+zero.length+' of these projects','ഇതിൽ '+zero.length+' പദ്ധതികൾക്ക് ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല')+' ('+ids+').')
+  }
+  make(box,'small',t('Totals cover the matches shown, not a ward allocation.','ഈ തുക പൊരുത്തപ്പെട്ട പദ്ധതികളുടേത് മാത്രമാണ്. ഇത് വാർഡ് വിഹിതമല്ല.'))
+  source(box,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
+  return box
+ }
  async function send(q){
   q=q.trim();if(!q||input.readOnly)return
   const original=q
@@ -359,8 +379,18 @@ export function mount(D){
   make(records,'summary',t('View local records','പ്രാദേശിക രേഖകൾ കാണുക')+' ('+local.rows.length+')')
   while(bubble.firstChild)records.append(bubble.firstChild)
   if(local.rows.length)bubble.append(records)
-  const status=make(bubble,'small',t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
-  bubble.prepend(status)
+  const preview=projectPreview(bubble,local)
+  if(preview){
+   bubble.prepend(preview)
+   entry.answer=preview.innerText.slice(0,235)
+   anchor(bubble)
+   // A direct list request is already answered by the on-device MCP ledger.
+   const place=original.toLowerCase().replace(/[?.!]+$/,'').replace(/\s+(projects?|പദ്ധതികൾ)$/u,'').trim()
+   if(!attached&&place!==original.toLowerCase().trim()&&D.wards.some(w=>w.Ward_Name.toLowerCase()===place||w.WardMal===place))return
+  }
+  const status=make(bubble,'small',preview?t('Preparing an explanation…','വിശദീകരണം തയ്യാറാക്കുന്നു…'):t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
+  if(preview)preview.after(status)
+  else bubble.prepend(status)
   anchor(bubble)
   const initialScroll=history.scrollTop
   const ctrl=new AbortController()
@@ -378,6 +408,7 @@ export function mount(D){
    entry.answer=result.ai.slice(0,235)
    entry.context=result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ').slice(0,220)
    status.remove()
+   preview?.remove()
    records.remove()
    const prose=make(bubble,'p','','reply')
    for(const part of result.ai.split(/(\[\d+\])/)){
@@ -398,7 +429,7 @@ export function mount(D){
    done=true
    if(Math.abs(history.scrollTop-initialScroll)<8&&!records.open)anchor(bubble)
   }catch{}finally{
-   if(!done&&(!unverified||token!==turn||!ai.checked||prev!==local)){
+   if(!done&&!preview&&(!unverified||token!==turn||!ai.checked||prev!==local)){
     records.remove()
     records.firstChild.remove()
     bubble.append(...records.childNodes)
@@ -410,6 +441,7 @@ export function mount(D){
     status.classList.remove('thinking')
     status.textContent=t('AI limit reached. Try again in '+retryAfter+' seconds.','AI പരിധിയിലെത്തി. '+retryAfter+' സെക്കൻഡ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.')
    }
+   else if(!done&&unverified&&preview)status.remove()
    else if(!done&&unverified){
     status.remove()
     const note=make(bubble,'p',local.rows.length

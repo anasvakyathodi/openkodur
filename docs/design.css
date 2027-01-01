@@ -492,3 +492,16 @@ body[data-page=ask] header{border-color:#edf0ee}
  #chatHome #agent:not(:has(.intro)) .suggest{display:none}
  #chatHome #agent:not(:has(.intro)) .head{min-height:36px;padding:0}
 }
+#agent .projectPreview{line-height:1.55;margin-bottom:10px}
+#agent .projectPreview p{margin:8px 0}
+#agent .projectPreview small{display:block;font-size:13px;line-height:1.55;color:#496359}
+#agent .projectPreview a{display:inline-flex;align-items:center;min-height:40px;font-size:14px}
+#agent .projectFigures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:10px;margin:12px 0;padding:12px 14px;border-radius:14px;background:#eef5f1}
+#agent .projectFigures>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+#agent .projectFigures b{font-size:clamp(16px,3.5vw,21px);font-variant-numeric:tabular-nums}
+#chatHome #agent[open]:not(:has(.intro)){height:calc(100dvh - 126px);min-height:0}
+#chatHome #agent .history:not(:has(.intro)){min-height:0;overflow-y:auto}
+@media(max-width:760px){#chatHome #agent[open]:not(:has(.intro)){height:calc(100dvh - 134px)}}
+@media(max-height:520px){
+ #chatHome #agent:not(:has(.intro)) .settings{padding-bottom:0}
+}

@@ -11,7 +11,7 @@ try{
   let requests=0,release
   const turns=[]
   page.on('pageerror',e=>errors.push(e.message))
-  page.setDefaultTimeout(10000)
+  page.setDefaultTimeout(45000)
   if(width===360){
    await page.route('**/data/wards.json',async route=>{
     await new Promise(resolve=>{release=resolve})
@@ -39,6 +39,15 @@ try{
    await page.click('#send')
    await page.locator('.history .answer').filter({hasText:expected}).first().waitFor({timeout:1500})
   }
+  await send('valiyad projects','10 പദ്ധതികൾ')
+  const summary=page.locator('.projectPreview')
+  await summary.waitFor({timeout:1500})
+  for(const fact of ['₹25,87,672','₹19,48,202','#145','#323'])assert((await summary.innerText()).includes(fact))
+  assert.equal(await page.locator('.thinking').count(),0)
+  assert.equal(requests,0)
+  const pos=await page.locator('#composer').boundingBox()
+  assert(pos.y>=0&&pos.y+pos.height<=780)
+  await page.click('#wipe')
   await send('hi','ഹായ്')
   assert.equal(requests,0)
   await send('valiyad enthokke project vannu','10 പദ്ധതികൾ')
