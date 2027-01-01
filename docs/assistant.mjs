@@ -20,7 +20,7 @@ export function mount(D){
   return ++turn
  }
  const root=document.createElement('div')
- root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
+ root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" tabindex="-1" autofocus role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
  document.body.append(root)
  const launch=root.querySelector('#launch')
  document.querySelector('header').append(launch)
@@ -138,7 +138,12 @@ export function mount(D){
    else make(tasks,'button',title).dataset.complaint=''
   };options()}
  const add=(text,cls='answer')=>make(history,'div',text,cls)
- function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
+ function anchor(n){
+  const question=n.previousElementSibling
+  const start=question?.classList.contains('user')?question:n
+  history.scrollTop+=start.getBoundingClientRect().top-history.getBoundingClientRect().top-10
+ }
+ function finish(n){options();anchor(n);if(!matchMedia('(pointer:coarse)').matches)input.focus({preventScroll:true})}
  function guide(c,x){
    const local=x.office.startsWith('Kodur')
    source(c,x.source,x.source===portal?'Sulekha · 2026–27':local?t('Kerala LSGD · Services guide','തദ്ദേശ വകുപ്പ് · സേവന മാർഗരേഖ'):t('Malappuram Social Justice · 2022','മലപ്പുറം സാമൂഹ്യനീതി · 2022'))
@@ -251,8 +256,10 @@ export function mount(D){
   make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
   const list=selection,kind=r.kind
   let index=0
-  function group(){list.slice(index,index+4).forEach((x,i)=>{if(r.ai)make(bubble,'small','['+(index+i+1)+']');item(bubble,x,kind)});index+=4
-   if(index<list.length){const more=action(bubble,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
+  function group(){
+   const host=bubble.querySelector('.localRecords')||bubble
+   list.slice(index,index+4).forEach((x,i)=>{if(r.ai)make(bubble,'small','['+(index+i+1)+']');item(host,x,kind)});index+=4
+   if(index<list.length){const more=action(host,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
   group();finish(bubble);return bubble
  }
  function refine(mode){
@@ -291,6 +298,10 @@ export function mount(D){
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   history.querySelector('.intro')?.remove()
   add(q,'user');input.value=''
+  if(/^(hi+|hello|hey|namaskaram|ഹായ്|ഹലോ|നമസ്കാരം|നമസ്‌കാരം)[!?. ]*$/i.test(q))
+   return finish(add(t('Hi! What would you like to know about Kodur? You can start with your ward or a benefit you need.','ഹായ്! കോഡൂരിനെക്കുറിച്ച് എന്താണ് അറിയേണ്ടത്? നിങ്ങളുടെ വാർഡിനെക്കുറിച്ചോ ആവശ്യമുള്ള ആനുകൂല്യത്തെക്കുറിച്ചോ ചോദിക്കാം.')))
+  if(/^(thanks|thank you|nandi|നന്ദി)[!?. ]*$/i.test(q))
+   return finish(add(t('You’re welcome!','സന്തോഷം!')))
   if(attached){
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
   }else{
@@ -341,8 +352,15 @@ export function mount(D){
   const entry={question:original,context:[q,local.kind,local.title,...(local.rows||[]).slice(0,12).map(x=>x.project?'#'+x.project:x.Ward_Name||x.name||'')].join(' ').slice(0,220)}
   memory.push(entry)
   if(memory.length>5)memory.shift()
+  const records=document.createElement('details')
+  records.className='localRecords'
+  make(records,'summary',t('View local records','പ്രാദേശിക രേഖകൾ കാണുക')+' ('+local.rows.length+')')
+  while(bubble.firstChild)records.append(bubble.firstChild)
+  if(local.rows.length)bubble.append(records)
   const status=make(bubble,'small',t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
   bubble.prepend(status)
+  anchor(bubble)
+  const initialScroll=history.scrollTop
   const ctrl=new AbortController()
   pending=ctrl
   stop.hidden=false
@@ -354,12 +372,8 @@ export function mount(D){
    if(token!==turn||!ai.checked||prev!==local||!result?.ai||!result.sources?.length)return
    entry.answer=result.ai.slice(0,235)
    entry.context=result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ').slice(0,220)
-   const atStart=Math.abs(history.scrollTop-bubble.offsetTop+12)<90
-   const records=document.createElement('details')
-   records.className='localRecords'
-   make(records,'summary',t('Local search results','പ്രാദേശിക തിരച്ചിൽ ഫലങ്ങൾ')+' ('+local.rows.length+')')
    status.remove()
-   while(bubble.firstChild)records.append(bubble.firstChild)
+   records.remove()
    const prose=make(bubble,'p','','reply')
    for(const part of result.ai.split(/(\[\d+\])/)){
     const group=result.sources[Number(part.slice(1,-1))-1]
@@ -377,8 +391,13 @@ export function mount(D){
    }
    if(local.rows.length)bubble.append(records)
    done=true
-   if(atStart)history.scrollTop=bubble.offsetTop-12
+   if(Math.abs(history.scrollTop-initialScroll)<8&&!records.open)anchor(bubble)
   }catch{}finally{
+   if(!done){
+    records.remove()
+    records.firstChild.remove()
+    bubble.append(...records.childNodes)
+   }
    clearTimeout(timer)
    if(pending===ctrl){pending=null;stop.hidden=true}
    if(token!==turn||!ai.checked||prev!==local)status.remove()

@@ -483,3 +483,12 @@ body[data-page=ask] header{border-color:#edf0ee}
 #chatHome #agent:has(.intro) .intro .tasks{display:flex;gap:14px;margin-top:6px}
 #chatHome .tasks :is(a,button){border-radius:0;background:transparent;font-weight:500;font-size:13px;min-height:38px;padding:3px 0;color:#235e4c;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b9d5ca}
 @media(max-width:360px){#chatHome #agent:has(.intro) .intro .tasks{gap:10px}#chatHome .tasks :is(a,button){font-size:12px}}
+#agent .history:focus{outline:none}
+#chatHome #agent:not(:has(.intro)) .suggest{mask-image:linear-gradient(to right,black 96%,transparent);padding-right:18px}
+#chatHome #agent:not(:has(.intro)) .suggest button{flex:none}
+#chatHome #agent[open]{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-height:550px){
+ #chatHome #agent[open]:not(:has(.intro)){min-height:245px}
+ #chatHome #agent:not(:has(.intro)) .suggest{display:none}
+ #chatHome #agent:not(:has(.intro)) .head{min-height:36px;padding:0}
+}

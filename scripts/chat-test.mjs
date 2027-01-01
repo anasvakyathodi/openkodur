@@ -39,6 +39,8 @@ try{
    await page.click('#send')
    await page.locator('.history .answer').filter({hasText:expected}).first().waitFor({timeout:1500})
   }
+  await send('hi','ഹായ്')
+  assert.equal(requests,0)
   await send('valiyad enthokke project vannu','10 പദ്ധതികൾ')
   await page.waitForSelector('.reply .cite')
   assert.equal(requests,1)
