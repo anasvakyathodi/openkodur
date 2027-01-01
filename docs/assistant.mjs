@@ -5,6 +5,8 @@ import {ask,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
+ const provider=new URLSearchParams(location.search).get("provider")==="groq"?"groq":"nvidia"
+ const vendor=provider==="groq"?"Groq":"NVIDIA"
  const ai=document.createElement('input')
  ai.type='checkbox'
  ai.id='useAI'
@@ -89,8 +91,8 @@ export function mount(D){
   input.placeholder=t('Ask about Kodur…','ചോദിക്കാം…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
   caption.textContent=ai.checked?t('AI on','AI ഓൺ'):t('Local only','ലോക്കൽ മാത്രം')
-  ai.setAttribute('aria-label',t('Use NVIDIA AI','NVIDIA AI ഉപയോഗിക്കുക'))
-  el('#privacy').textContent=ai.checked?t('NVIDIA receives your question and recent chat. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും NVIDIAയ്ക്ക് അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):t('Text search stays on this device.','ചോദ്യങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.')
+  ai.setAttribute('aria-label',t('Use '+vendor+' AI',vendor+' AI ഉപയോഗിക്കുക'))
+  el('#privacy').textContent=ai.checked?t(vendor+' receives your question and recent chat. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും '+vendor+' ലേക്ക് അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):t('Text search stays on this device.','ചോദ്യങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.')
 
  }
  function options(){
@@ -252,7 +254,7 @@ export function mount(D){
  }
  function show(r){
   prev=r;selection=r.rows||[]
-  const bubble=add('');if(r.ai){make(bubble,'small','NVIDIA · '+r.model);make(bubble,'p',r.ai);make(bubble,'strong',t('Sources','രേഖകൾ'))}
+  const bubble=add('');if(r.ai){make(bubble,'small',vendor+' · '+r.model);make(bubble,'p',r.ai);make(bubble,'strong',t('Sources','രേഖകൾ'))}
   make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
   const list=selection,kind=r.kind
   let index=0
@@ -365,11 +367,14 @@ export function mount(D){
   pending=ctrl
   stop.hidden=false
   const timer=setTimeout(()=>ctrl.abort(),52000)
-  let done=false
+  let done=false,unverified=false,retryAfter=0
   try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:original,language,evidence_id,history:turns}),signal:ctrl.signal})
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,query:original,language,evidence_id,history:turns}),signal:ctrl.signal})
+   if(response.status===429)retryAfter=Number((await response.json()).retryAfter)||60
    const result=response.ok?await response.json():null
+   unverified=response.ok&&!result?.ai
    if(token!==turn||!ai.checked||prev!==local||!result?.ai||!result.sources?.length)return
+   entry.lookup=result.sources[0].lookup
    entry.answer=result.ai.slice(0,235)
    entry.context=result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ').slice(0,220)
    status.remove()
@@ -393,7 +398,7 @@ export function mount(D){
    done=true
    if(Math.abs(history.scrollTop-initialScroll)<8&&!records.open)anchor(bubble)
   }catch{}finally{
-   if(!done){
+   if(!done&&(!unverified||token!==turn||!ai.checked||prev!==local)){
     records.remove()
     records.firstChild.remove()
     bubble.append(...records.childNodes)
@@ -401,6 +406,17 @@ export function mount(D){
    clearTimeout(timer)
    if(pending===ctrl){pending=null;stop.hidden=true}
    if(token!==turn||!ai.checked||prev!==local)status.remove()
+   else if(!done&&retryAfter){
+    status.classList.remove('thinking')
+    status.textContent=t('AI limit reached. Try again in '+retryAfter+' seconds.','AI പരിധിയിലെത്തി. '+retryAfter+' സെക്കൻഡ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.')
+   }
+   else if(!done&&unverified){
+    status.remove()
+    const note=make(bubble,'p',local.rows.length
+     ?t('I found some related records, but I couldn’t verify a direct answer. You can check the matches below.','ബന്ധപ്പെട്ട രേഖകൾ കിട്ടി. കൃത്യമായ മറുപടി സ്ഥിരീകരിക്കാനായില്ല. താഴെയുള്ള രേഖകൾ നോക്കാം.')
+     :t('I couldn’t verify that yet. Can you share the ward, project number or scheme name?','അത് ഉറപ്പിക്കാനായില്ല. വാർഡിന്റെ പേരോ പദ്ധതി നമ്പറോ ആനുകൂല്യത്തിന്റെ പേരോ പറയാമോ?'),'reply')
+    bubble.prepend(note)
+   }
    else if(!done){status.classList.remove('thinking');status.textContent=t('AI unavailable · Local results shown','AI വിശദീകരണം ലഭ്യമല്ല · പ്രാദേശിക ഫലങ്ങൾ കാണിക്കുന്നു')}
   }
  }

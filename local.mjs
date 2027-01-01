@@ -10,7 +10,7 @@ const host='127.0.0.1:'+port,base='http://'+host
 const types={'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.geojson':'application/geo+json','.txt':'text/plain','.csv':'text/csv'}
 const read=path=>readFile(new URL('./docs/'+path,import.meta.url))
 let times=[]
-const env={NVIDIA_API_KEY:process.env.NVIDIA_API_KEY,AI_LIMIT:{limit(){times=times.filter(x=>Date.now()-x<60000);return {success:times.push(Date.now())<=8}}},
+const env={GROQ_API_KEY:process.env.GROQ_API_KEY,NVIDIA_API_KEY:process.env.NVIDIA_API_KEY,AI_LIMIT:{limit(){times=times.filter(x=>Date.now()-x<60000);return {success:times.push(Date.now())<=8}}},
  async localLoad(){return Object.fromEntries(await Promise.all(names.map(async n=>[n,JSON.parse(await read('data/'+n+'.json'))])))}}
 createServer(async(req,res)=>{
  try{
@@ -32,7 +32,7 @@ createServer(async(req,res)=>{
   const file=path==='/'?'index.html':path.substring(1)
   if(!/^[a-zA-Z0-9_.\/-]+$/.test(file)||file.includes('..'))throw Error()
   let body=await read(file)
-  if(file==='index.html'&&env.NVIDIA_API_KEY)body=body.toString().replace('https://openkodur-mcp.openkodur.workers.dev/ask','/ask')
+  if(file==='index.html')body=body.toString().replace('https://openkodur-mcp.openkodur.workers.dev/ask','/ask')
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'})
   res.end(body)
  }catch{res.writeHead(404);res.end()}

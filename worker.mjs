@@ -29,12 +29,15 @@ export default {async fetch(req,env={}){
   if(!m||Array.isArray(m)||typeof m!=='object')return Response.json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Invalid request'}},{status:400,headers})
   const get=env.localLoad||load
   if(u.pathname==='/ask'){
-   if(!origin||!env.NVIDIA_API_KEY||!env.AI_LIMIT)return new Response(null,{status:503,headers})
+   if(!origin||!(m.provider==='groq'?env.GROQ_API_KEY:env.NVIDIA_API_KEY)||!env.AI_LIMIT)return new Response(null,{status:503,headers})
    const {success}=await env.AI_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'local'})
-   if(!success)return new Response(null,{status:429,headers})
+   if(!success)return Response.json({retryAfter:60},{status:429,headers:{...headers,'Retry-After':'60'}})
    if(typeof m.query!=='string'||m.query.length>240)return new Response(null,{status:400,headers})
    try{return Response.json(await answerAI(m,env,get),{headers})}
-   catch{return new Response(null,{status:503,headers})}
+   catch(e){
+    if(e.retryAfter)return Response.json({retryAfter:e.retryAfter},{status:429,headers:{...headers,'Retry-After':String(e.retryAfter)}})
+    return new Response(null,{status:503,headers})
+   }
   }
   const mismatch=checkHTTP(m,req.headers)
   if(mismatch)return Response.json(mismatch,{status:400,headers})

@@ -103,3 +103,11 @@ Connect to [OpenKodur MCP](https://openkodur-mcp.openkodur.workers.dev/mcp) with
 * Only read-only civic operations are exposed. No local file access, client roots, client model sampling, login, background task extension or complaint submission is required. The website AI route is separate.
 
 Run `npm test` for local civic and protocol checks. For a loopback server, run `node local.mjs` and use http://127.0.0.1:8345/mcp.
+
+### Live conversation review
+
+Run `NODE_PATH=/path/to/node_modules node scripts/conversations.cjs` with Chrome and playwright-core installed. Optional arguments are case names, for example `projects benefits`. Each case sends two real Manglish questions through the chat UI. These requests use provider quota. The script spaces submissions, uses separate contexts, and prints one JSON line per response. The target is a test label, never part of the prompt. Compare the actual tool, returned record type, source URLs, numbers, scope and wording. An empty result has no visible tool trace. The full suite is separate from `npm test`.
+
+The Worker defaults to NVIDIA. To trial Groq, configure GROQ_API_KEY as an encrypted Worker secret. Use `?provider=groq#ask` for a separate chat or `PROVIDER=groq` for the browser test. Groq runs openai/gpt-oss-120b. Verify the provider notice before asking. The same chat context and public evidence go to the selected provider. Neither provider receives the other key. There is no automatic transfer to another provider on failure. Set CHAT_URL to use the loopback server for tests. For local preview supply provider credentials in the server environment only.
+
+The chat agent uses a mix of register lookups and model-selected tools. The Worker resolves unambiguous IDs and some domain-specific questions before model planning. A follow-up can reuse a recent read-only lookup, which is validated again against the MCP schema and rerun on current data. Exact ledger replies and some missing-document explanations are generated from the evidence directly and labelled OpenKodur in the API.
