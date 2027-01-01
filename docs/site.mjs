@@ -13,7 +13,7 @@ const example=()=>[t('Valiyad road projects','വലിയാട്ടിലെ 
 const input=()=>'<form><input type=search maxlength=240 required id=query aria-label="Ask OpenKodur" placeholder="'+t('Ask in English or Malayalam','ചോദ്യം എഴുതുക')+'" value="'+esc(question)+'"><button>'+t('Ask','ചോദിക്കുക')+' →</button></form>'
 function projects(a){
  rows=a;
- return '<div class=flex><p>'+a.length+t(' entries · short English labels, original Malayalam in linked pages',' പദ്ധതികൾ · മലയാളം പേരിന് നമ്പറിൽ ക്ലിക്ക് ചെയ്യുക')+'</p><button id=export>'+t('Download results','ഡൗൺലോഡ്')+' ↓</button></div><div class=scroll><table><thead><tr><th>#</th><th>'+t('Project','പദ്ധതി')+'</th><th>'+t('Outlay','അടങ്കൽ')+'</th><th>'+t('Spent','ചെലവ്')+'</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+link(x.source,x.project)+'</td><td>'+esc(x.short_label)+'</td><td>'+money(x.outlay_INR)+'</td><td>'+(x.spent_INR?money(x.spent_INR):'<span class=tag>₹0</span>')+'</td></tr>').join('')+'</tbody></table></div>'
+ return '<div class=flex><p>'+a.length+t(' entries · short English labels, original Malayalam in linked pages',' പദ്ധതികൾ · മലയാളം പേരിന് നമ്പറിൽ ക്ലിക്ക് ചെയ്യുക')+'</p><button id=export>'+t('Download results','ഡൗൺലോഡ്')+' ↓</button></div><div class=scroll><table><thead><tr><th>#</th><th>'+t('Project','പദ്ധതി')+'</th><th>'+t('Outlay','അടങ്കൽ')+'</th><th>'+t('Spent','ചെലവ്')+'</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+link(x.source,x.project)+'</td><td>'+esc(x.short_label)+'<br><small>'+(x.plan_type==='New'?t('New','പുതിയത്'):t('Spillover','സ്പിൽ ഓവർ'))+'</small></td><td>'+money(x.outlay_INR)+'</td><td>'+(x.spent_INR?money(x.spent_INR):'<span class=tag>₹0</span>')+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function render(kind,a){
  if(kind==='projects')return projects(a)

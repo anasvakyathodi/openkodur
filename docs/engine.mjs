@@ -22,6 +22,13 @@ export function ask(D,input,lang='auto'){
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!q)return unavailable();
+ if(/why|എന്തുകൊണ്ട്|എന്താണ് കാരണം|എന്തിനാ|കാരണം|എന്താ കാരണം/.test(q)&&/zero|പൂജ്യ|ചെലവ|spen|expense|₹0/.test(q)){
+  const number=q.match(/(?:^|[^0-9])(\d{2,3})(?![0-9])/)
+  const a=D.projects.filter(p=>p.spent_INR===0&&(number?p.project===+number[1]:/valiyad|വലിയാ/.test(q)?/\bValiyad\b/i.test(p.short_label):true))
+  if(!a.length)return unavailable()
+  const count=a.filter(x=>x.plan_type==='New').length
+  return result(t('No project-specific reason published in the ledger','പദ്ധതി റിപ്പോർട്ടിൽ കാരണം നൽകിയിട്ടില്ല'),t('2025–26 · '+count+' new and '+(a.length-count)+' spillover entries show zero expenditure. Work could be awaiting tender, measurement, payment or a revised number. Ask the engineer for the work order, measurement book, bill and next-year project ID.','2025–26 · '+count+' പുതിയ പദ്ധതികളിലും '+(a.length-count)+' സ്പിൽ ഓവർ പദ്ധതികളിലും ചെലവ് പൂജ്യം. ടെൻഡർ, അളവെടുപ്പ്, ബിൽ, തുടർപദ്ധതി എന്നിവയിൽ ഏത് ഘട്ടത്തിലാണെന്ന് അറിയാൻ അസിസ്റ്റന്റ് എൻജിനീയറോട് രേഖകൾ ചോദിക്കുക.'),'projects',a,a.length===1?a[0].source:plan)
+ }
  if(/(?:20[0-9]{2})[-–/](?:[0-9]{2,4})/.test(q)&&!/(?:2025[-–/](?:20)?26|2026[-–/](?:20)?27|2024[-–/]25|2023[-–/]24)/.test(q))return unavailable();
  if(/^(?:എന്റെ|my) (?:ward|വാർഡ്)/.test(q)&&!/[0-9]/.test(q))return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));
  if(/(?:district|ജില്ലാ).*(?:notice|അറിയിപ്പ്|jobs|ഒഴിവ്)/.test(q)){

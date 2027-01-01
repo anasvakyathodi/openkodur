@@ -22,6 +22,7 @@ export function mount(D){
   suggest.replaceChildren()
   const option=(a,b,f)=>action(suggest,t(a,b),()=>f?f():send(t(a,b)))
   if(prev?.kind==='projects'&&selection?.length){
+   if(selection.every(r=>!r.spent_INR))option('Why zero?','ചെലവ് പൂജ്യം എന്തുകൊണ്ട്?',reason)
    if(selection.some(r=>r.spent_INR))option('Zero spending only','ചെലവ് പൂജ്യം മാത്രം',()=>refine('zero'))
    option('Largest outlays','കൂടിയ അടങ്കൽ',()=>refine('largest'))
    option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
@@ -85,6 +86,16 @@ export function mount(D){
   const rows=mode==='zero'?a.filter(x=>!x.spent_INR):[...a].sort((x,y)=>y.outlay_INR-x.outlay_INR).slice(0,5)
   show({rows,kind:'projects',title:rows.length+t(' results from the last list',' ഫലങ്ങൾ മുൻ പട്ടികയിൽ നിന്ന്'),note:t('2025–26 · Recorded expenditure alone cannot confirm work status.','2025–26 · ചെലവ് മാത്രം നോക്കി പ്രവൃത്തിയുടെ നില ഉറപ്പിക്കാനാവില്ല.'),source:plan})
  }
+ function reason(){
+  const x=selection.filter(r=>!r.spent_INR)
+  const n=x.filter(r=>r.plan_type==='New').length
+  const b=add('')
+  make(b,'strong',t('2025–26 · '+n+' new, '+(x.length-n)+' spillover','2025–26 · '+n+' പുതിയത്, '+(x.length-n)+' സ്പിൽ ഓവർ'))
+  make(b,'p',t('The report records no payment for these entries. It does not say why. Check tender, site measurements, bill status and any replacement project number.','ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല. കാരണം റിപ്പോർട്ടിലില്ല. ടെൻഡർ, അളവുപുസ്തകം, ബിൽ നില, തുടർപദ്ധതി നമ്പർ എന്നിവ പരിശോധിക്കുക.'))
+  source(b,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
+  action(b,t('Draft request for these records','അപേക്ഷ തയ്യാറാക്കുക'),()=>draft(x))
+  finish(b)
+ }
  function draft(a=selection){
   const ids=a.map(x=>x.project).join(', ')
   const text=t('To the Secretary, Kodur Grama Panchayat\n\nPlease provide the available records for FY 2025–26 projects '+ids+'. I request the sanctions, locations, work orders, relevant measurement book pages, bills, completion records and any carry-forward or cancellation decisions. Please omit personal details. Electronic copies are preferred.\n\nName / date / signature','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്\n\n2025–26 വർഷത്തെ '+ids+' എന്നീ നമ്പറുകളിലുള്ള പദ്ധതികളുടെ ലഭ്യമായ അനുമതികൾ, സ്ഥലവിവരം, പ്രവൃത്തി ഉത്തരവുകൾ, അളവുപുസ്തകത്തിലെ ബന്ധപ്പെട്ട പേജുകൾ, ബില്ലുകൾ, പൂർത്തീകരണ രേഖകൾ, തുടർപദ്ധതി അല്ലെങ്കിൽ റദ്ദാക്കൽ തീരുമാനങ്ങൾ എന്നിവയുടെ പകർപ്പുകൾ വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കി ഇലക്ട്രോണിക് രൂപത്തിൽ നൽകണമെന്നപേക്ഷിക്കുന്നു.\n\nപേര് / തീയതി / ഒപ്പ്')
@@ -96,6 +107,7 @@ export function mount(D){
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   add(q,'user');input.value=''
   if(prev?.kind==='projects'&&selection.length){
+   if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
    if(/^(zero|only zero|പൂജ്യം|ചെലവ് പൂജ്യം|which of these.*zero)/i.test(q))return refine('zero')
    if(/^(largest|highest|കൂടിയ|ഏറ്റവും)/i.test(q))return refine('largest')

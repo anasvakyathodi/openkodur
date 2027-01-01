@@ -25,16 +25,18 @@ def extract(raw):
     n=cell(36,51,y-4);out=cell(1108,1166,y);spent=cell(1108,1166,y+13)
     name=' '.join(p.get_text(clip=(54,y-7,216,y+21)).split())
     check(name and n not in rows and (0<=spent<=out or (out==0 and n in (377,378,379))))
-    rows[n]=[digest(name.encode()),int(s),p.number+1,out,spent]
+    mode=[t for X,Y,_,_,t,*_ in w if 216<=X<236 and abs(Y-y)<6]
+    check(mode in (['New'],['SO']))
+    rows[n]=[digest(name.encode()),int(s),p.number+1,out,spent,mode[0]]
   check(len(rows)==295 and sorted(v[1] for v in rows.values())==list(range(1,296)))
   check([sum(v[i] for v in rows.values()) for i in [3,4]]==[int(s) for x,y,_,_,s,*_ in d[-1].get_text('words') if x>1108 and s.isdigit()])
   return rows
 def update_projects(raw,st):
  records=read('projects');items=extract(raw);keys=read('titles')
  for r in records:
-  h,s,p,a,b=items[r['project']]
+  h,s,p,a,b,mode=items[r['project']]
   check(h==keys[str(r['project'])] and r['serial']==s and r['page']==p)
-  r.update(outlay_INR=a,spent_INR=b,difference_INR=a-b)
+  r.update(outlay_INR=a,spent_INR=b,difference_INR=a-b,plan_type=mode)
  check(len(items)==len(records));save('projects',records);st['plan_hash']=digest(raw)
 def html(raw):return bs4.BeautifulSoup(raw.decode('utf-8'),'html.parser')
 def roll(raw):
