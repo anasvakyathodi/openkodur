@@ -1,3 +1,4 @@
+import {inbox,notices} from './notices.mjs'
 import {opportunities} from './engine.mjs'
 import {workPanel} from './works.mjs'
 import {ledger} from './ledger.mjs'
@@ -56,7 +57,7 @@ function page(){
 function renderPage(){
  dispose?.(); dispose=null
  if(map){map.remove();map=null}
- const tabs={ask:t('Chat','ചാറ്റ്'),browse:t('Browse','തിരയാം'),services:t('Local services','പ്രാദേശിക സേവനങ്ങൾ'),finance:t('Budget & accounts','ബജറ്റും കണക്കുകളും'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),updates:t('New documents','പുതിയ രേഖകൾ'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ const tabs={notices:t('Opportunities & alerts','അവസരങ്ങളും അറിയിപ്പുകളും'),ask:t('Chat','ചാറ്റ്'),browse:t('Browse','തിരയാം'),services:t('Local services','പ്രാദേശിക സേവനങ്ങൾ'),finance:t('Budget & accounts','ബജറ്റും കണക്കുകളും'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),updates:t('New documents','പുതിയ രേഖകൾ'),data:t('Open data','തുറന്ന ഡാറ്റ')}
  let id=location.hash.slice(1).split('?')[0];if(!Object.hasOwn(tabs,id))id='ask'
  document.body.dataset.page=id
  document.body.classList.toggle('tracking',id==='followup'||id==='priorities')
@@ -65,10 +66,13 @@ function renderPage(){
  $('#launch').setAttribute('aria-label',t('Ask OpenKodur','ചോദിക്കാം'))
  $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
  $('nav').innerHTML=['ask','browse'].map(k=>'<a href="#'+k+'" '+((k==='ask')===(id==='ask')?'aria-current="'+(id===k?'page':'location')+'"':'')+'>'+icon(k==='ask'?'M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM7 9h9M7 13h5':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')+tabs[k]+'</a>').join('')
+ const count=inbox(D).unread.length
+ if(count)$('nav a[href="#browse"]').append(' ('+count+')')
  const checkList=Object.values(D.status.checks)
  const failures=Object.values(D.status.checks).filter(x=>x.error).length
  $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. AI sends questions and recent chat to NVIDIA. Switch it off for local search.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. ചോദ്യവും സമീപകാല ചാറ്റും NVIDIAയ്ക്ക് അയയ്ക്കും. ലോക്കൽ തിരച്ചിലിന് AI ഓഫ് ചെയ്യുക.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
  out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
+ if(id==='notices'){notices({D,top,out,t,esc,link,render:page});return}
  if(id==='projects'){ledger({D,top,out,esc,t,link,exportRows:a=>rows=a});return}
  if(id==='priorities'){
   top.innerHTML+='<p>'+t('Independent proposals for the Grama Sabha, ranked by everyday access, urgency and existing commitments. Verify site conditions and overlap with approved works before requesting funds.','ദൈനംദിന ആവശ്യവും അടിയന്തരതയും നിലവിലെ പദ്ധതികളും പരിഗണിച്ചുള്ള ഗ്രാമസഭാ നിർദേശങ്ങൾ. ഫണ്ട് ചോദിക്കുന്നതിന് മുമ്പ് സ്ഥലവും പദ്ധതികളും പരിശോധിക്കുക.')+'</p><p>'+dl('priorities.json','JSON')+' · <a href="#wards">'+t('Ward data','വാർഡ് വിവരങ്ങൾ')+'</a> · <a href="#followup">'+t('Zero spending','പൂജ്യം ചെലവ്')+'</a></p>'
@@ -92,13 +96,13 @@ function renderPage(){
   return
  }
  if(id==='browse'){
-  const groups=[[t('Everyday help','ദൈനംദിന സഹായം'),['benefits','services','complaint','programmes']],[t('My neighbourhood','എന്റെ നാട്'),['wards','evidence','priorities']],[t('Public money','പൊതുപണം'),['projects','finance','followup']],[t('Sources','ഉറവിടങ്ങൾ'),['updates','data']]]
+  const groups=[[t('Everyday help','ദൈനംദിന സഹായം'),['notices','benefits','services','complaint','programmes']],[t('My neighbourhood','എന്റെ നാട്'),['wards','evidence','priorities']],[t('Public money','പൊതുപണം'),['projects','finance','followup']],[t('Sources','ഉറവിടങ്ങൾ'),['updates','data']]]
   top.innerHTML='<h1>'+t('Explore Kodur','കോഡൂരിനെ അറിയാം')+'</h1><input id="findTopic" type="search" placeholder="'+t('Find a topic','വിഷയം തിരയുക')+'" aria-label="'+tabs.browse+'">'
   const draw=()=>{
    const term=$('#findTopic').value.trim().toLowerCase()
    out.innerHTML=groups.map(([heading,keys])=>{
     const items=keys.filter(k=>[heading,tabs[k],k,({services:'water schools health akshaya ജലം സ്കൂൾ അക്ഷയ',benefits:'pension പെൻഷൻ',complaint:'pdf പരാതി',finance:'budget accounts ബജറ്റ്',wards:'voters വോട്ടർമാർ'})[k]].join(' ').toLowerCase().includes(term))
-    return items.length?'<section><h2>'+heading+'</h2>'+items.map(k=>k==='complaint'?'<button data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക')+' <span>→</span></button>':'<a href="#'+k+'">'+tabs[k]+' <span>→</span></a>').join('')+'</section>':''
+    return items.length?'<section><h2>'+heading+'</h2>'+items.map(k=>k==='complaint'?'<button data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക')+' <span>→</span></button>':'<a href="#'+k+'">'+tabs[k]+(k==='notices'&&count?' ('+count+')':'')+' <span>→</span></a>').join('')+'</section>':''
    }).join('')||'<p>'+t('No topic found.','വിഷയം കണ്ടെത്തിയില്ല.')+' <a href="#ask">'+tabs.ask+' →</a></p>'
   }
   $('#findTopic').oninput=draw;draw();return
@@ -132,7 +136,7 @@ function renderPage(){
  const review=checkList.some(x=>x.review)
  const {listings:current,feeds}=opportunities(D.status)
  if(id==='programmes'||id==='benefits'){
- top.innerHTML+='<section class="panel">'+title('District notices and jobs','ജില്ലാ അറിയിപ്പുകളും ജോലികളും')+
+ top.innerHTML+='<a class="watchLink" href="#notices">'+tabs.notices+' →</a><section class="panel">'+title('District notices and jobs','ജില്ലാ അറിയിപ്പുകളും ജോലികളും')+
  (current.length?current.map(x=>'<p>'+link(x.url,x.name)+' · '+t('Listed end date ','അവസാന തീയതി ')+esc(x.expires)+'</p>').join(''):
  '<p>'+t('No current dated listings verified here. Check the district pages for changes.','നിലവിലെ തീയതിയുള്ള അറിയിപ്പുകൾ സ്ഥിരീകരിക്കാനായില്ല. ജില്ലാ പേജുകൾ പരിശോധിക്കുക.')+'</p>')+
  feeds.map(f=>'<p>'+link(f.url,f.name==='District jobs'?t('Recruitment','നിയമനം'):t('Announcements','അറിയിപ്പുകൾ'))+' · '+(f.fresh?t('Checked ','പരിശോധിച്ചത് '):t('Update overdue · ','പുതുക്കണം · '))+esc(f.checked?.slice(0,10)||'—')+'</p>').join('')+'</section>'

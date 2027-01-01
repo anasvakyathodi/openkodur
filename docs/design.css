@@ -516,3 +516,17 @@ body[data-page=ask] header{border-color:#edf0ee}
 #chatHome #agent:not(:has(.intro)) .head{min-height:44px;padding:0}
 #agent .draftBox{padding:16px;background:#f2f7f4;border:1px solid #d6e3dc;border-radius:16px;margin:12px 0}
 #agent .draftBox button{background:#105341;color:white;padding:10px 16px;border-radius:12px;min-height:44px}
+
+.watch {max-width:48rem;margin-inline:auto;overflow-wrap:anywhere}
+.watch h2 {margin:1.6rem 0 .6rem}
+.watch article {padding:1rem 0;border-bottom:1px solid #d7e4df}
+.watch article p,.watch article h3 {margin:.35rem 0}
+.watch summary,.watchLink {display:block;color:#07573f;font-weight:650;cursor:pointer;padding:.85rem 0}
+.watch summary::after {content:' +'}
+.watch details[open] summary::after {content:' −'}
+.watch fieldset {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));border:0;padding:0;min-width:0}
+.watch label {min-height:46px;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.watch select {max-width:100%;min-width:0}
+.watch input[type=checkbox] {width:1.3rem;height:1.3rem;min-height:0;accent-color:#07573f}
+.watch button[type=submit] {background:#07573f;color:white}
+.watch #alerts {display:block}.watch #alerts input[type=checkbox]{flex:none}.watch #alerts button {margin:4px 0}

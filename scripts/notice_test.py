@@ -2,6 +2,7 @@
 from datetime import date
 import unittest
 from refresh import district_documents
+from watch import extract, update
 
 title = '<title>Notifications | Malappuram</title>'
 table = title + """<table><tr><th>Title</th><th>Description</th><th>Start Date</th>
@@ -12,6 +13,18 @@ table = title + """<table><tr><th>Title</th><th>Description</th><th>Start Date</
 class DistrictTest(unittest.TestCase):
     def parse(self, page, day=5):
         return district_documents(page.encode(), 'https://example.org/', date(2027, 3, day))
+
+    def test_watch_baseline_and_change(self):
+        page = '<title>National Scholarship</title><div id="table_scroll"><p>Closing dates for student application is 02-04-2027. Institute verification is 05-04-2027.</p></div>'
+        initial = extract('National Scholarships', page.encode())
+        self.assertEqual(initial[0]['student_deadline'], '2027-04-02')
+        baseline = update({}, initial, 'first')
+        self.assertIsNone(baseline['items'][0]['first_seen'])
+        changed = extract('National Scholarships', page.replace('02-04','03-04').encode())
+        second = update(baseline, changed, 'second')
+        self.assertEqual(update(second, changed, 'third')['items'][0]['first_seen'], 'second')
+        with self.assertRaises(ValueError):
+            extract('National Scholarships', b'<title>National Scholarship</title>')
 
     def test_window(self):
         self.assertEqual(self.parse(table, 4), [])

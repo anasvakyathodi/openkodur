@@ -807,5 +807,1105 @@
    "first": "2027-01-01T17:05+05:30",
    "baseline": true
   }
- ]
+ ],
+ "watch": {
+  "Kodur": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "7bd5eea98f594ab5ba376705",
+     "name": "സ്വരാജ് ട്രോഫി കോഡൂർ ഗ്രാമപഞ്ചായത്ത് – സ്വരാജ് ട്രോഫി നേട്ടം (2009)-കേരളത്തിലെ തദ്ദേശസ്വയംഭരണ സ്ഥാപനങ്ങളുടെ മികച്ച...",
+     "url": "https://kodurpanchayat.lsgkerala.gov.in/ml/paragraph/12",
+     "topic": "local",
+     "first_seen": null
+    },
+    {
+     "id": "3fea53f8d3bc0f0b76d9dc01",
+     "name": "നൂറിൻ നിറവിൽ തുടർച്ചയായ 5 വർഷം 100% നികുതി പിരിവ് നേട്ടം",
+     "url": "https://kodurpanchayat.lsgkerala.gov.in/ml/paragraph/13",
+     "topic": "local",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "7bd5eea98f594ab5ba376705": null,
+    "3fea53f8d3bc0f0b76d9dc01": null
+   },
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/ml",
+   "topic": "local",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "Kerala Agriculture": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "6e58e697675081eb315e42de",
+     "name": "Notification- KERA Project- Temporary Appointment of Driver-cum-Office Attendant",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2026/12/Driver-Notification.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "46633a83d1ce028658fb49a7",
+     "name": "Selected list of candidates for Plant Tissue Culture Technician Certificate Course 2026-27 - BMFC, Kazhakkoottam",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2026/09/TCT-Course-Verification-1.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "a4b22d34f12610872c4f2d2e",
+     "name": "കാർഷികകേരളം – പുതുയുഗപ്പിറവിയിലേക്ക് : സംസ്ഥാനതല ഫാം ഫോട്ടോഗ്രാഫി മത്സരം 2026-27-ലേക്ക് എൻട്രികൾ ക്ഷണിച്ചു-അവസാന തിയതി ഒക്ടോബർ 15",
+     "url": "https://keralaagriculture.gov.in/farm-photography-competition-2026-27/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "a6ef1f1c7293451086c12041",
+     "name": "SMAM - Empanelment Notice for the year 2025 26",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/06/Emp-1_Emp-2_merged.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "a4d2926ec31d456852de6fda",
+     "name": "K_FON connectivity Assessment - Sub offices fill details here",
+     "url": "https://keralaagriculture.gov.in/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "4f634a46524ce411029bdb88",
+     "name": "കാർഷിക വികസന കർഷക ക്ഷേമ വകുപ്പ് - സംസ്ഥാന തല അവാര്‍ഡ് -2024 - അവാർഡിനുള്ള അപേക്ഷാ ഫോറങ്ങൾ ഡൗൺലോഡ് ചെയ്യുന്നത്തിനായി ഇവിടെ ക്ലിക്ക് ചെയ്യുക",
+     "url": "https://keralaagriculture.gov.in/farmers-corner-new/#A-2-content",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "fcdc1db7c0d4fa422159f8d7",
+     "name": "Notification - KERA - PROJECT IMPLEMENTATION UNIT KSUM",
+     "url": "https://keralaagriculture.gov.in/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "cff3a639895d05e013cc8ef1",
+     "name": "ദേശീയ കര്‍ഷക രജിസ്ട്രിയില്‍ രജിസ്റ്റര്‍ ചെയ്യുന്നതിനായി ഇവിടെ ക്ലിക്ക് ചെയ്യുക",
+     "url": "https://keralaagriculture.gov.in/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "87ab46ed4abcd4d3e87a378c",
+     "name": "EOI is invited from Chartered Accountants for the financial year 2023-24-State Horticulture Mission Kerala",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/05/to-Web-site.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "1223db12c7d025f44510a7e1",
+     "name": "കാര്‍ഷിക യന്ത്രോപകരണങ്ങള്‍ക്കുള്ള (കാര്‍ഷിക ഉപ പദ്ധതി- SMAM) ഓണ്‍ലൈന്‍ അപേക്ഷ 31/12/2025 മുതല്‍",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/12/document-65.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "adf759f044b5c994719e37c6",
+     "name": "കാർഷികയന്ത്രോപകരണങ്ങള്‍ക്കുള്ള (കാർഷിക യന്ത്രവല്‍ക്കരണ ഉപ പദ്ധതി (SMAM) ഓണ്‍ലൈന്‍ അപേക്ഷ 01/07/2026 മുതല്‍",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2026/06/SMAM-Online-Application.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "a96bc395e10dacb420d3ebfe",
+     "name": "KERA- Amendment to Laptop specification for supply and installation of Laptops and TAB's",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/04/TAB-Amendment.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "a5395bbe7907cb278f52cdbe",
+     "name": "Kharif Season - Weather based Recommendations 2022",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2022/07/Kharif-season.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "5d47b769adb0c4a851328d7d",
+     "name": "To Register for RESCO Solar Project of ANERT for offices of Agricultural Dept. Please Click here...",
+     "url": "https://keralaagriculture.gov.in/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "b81e6693019e0d1d190d2bed",
+     "name": "Applications are invited for the Post of Co-ordinator, Millet Processing Unit, Cherthala South",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/06/application-Millet-processing-unit.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "e09bf5bcc4d9b814ff1c2d39",
+     "name": "Situation Assessment Survey on Agriculture Households in Kerala 2024-25 - Brochure",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2024/11/brochure-agri-2024_web.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "e8344e4f2247dfd00d100231",
+     "name": "Crop Insurance User Manual for farmers in AIMS 2",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2026/03/Crop-Insurance-Consolidated-UM.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "855ce0676a05c6500ecf897a",
+     "name": "NOTIFICATION- Recruitment notice for the post of Kera Field Officers (KFOs)on contract basis in KERA Project",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/03/NotificationKERA.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "41c9c6a8d742899c338dd8e1",
+     "name": "Click here for NAWO-DHAN Expression of Interest",
+     "url": "https://keralaagriculture.gov.in/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "7b585ce2e15a326b049ebfdd",
+     "name": "KERA- Recruitment of Officials Re-Notification",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2025/04/KERA-renotification-1.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "833002d410f93257bd737e63",
+     "name": "പ്രകൃതിക്ഷോഭ സമയത്ത് വിളപരിപാലന പ്രശ്നങ്ങള്‍ പരിഹരിക്കുന്നതിനുള്ള ഹെല്‍പ് ലൈന്‍ നമ്പറുകള്‍",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2024/08/KAU-Helpline.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "b4ad41488407e5612651c265",
+     "name": "AIMS പോര്‍ട്ടലിനെ സംബന്ധിച്ച് കൂടുതല്‍ അറിയാന്‍ ഇവിടെ ക്ലിക്ക് ചെയ്യുക",
+     "url": "https://keralaagriculture.gov.in/aims/",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "6f03205e8a94a15aff1e7f81",
+     "name": "Expression of Interest- Empanelment of Accredited Agencies for Implementing Infrastructure Projects in Department of Agriculture, Kerala",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2023/05/EOI.pdf",
+     "topic": "farming",
+     "first_seen": null
+    },
+    {
+     "id": "94cc2a289f4115f7a6976490",
+     "name": "A COMPENDIUM OF AGRICULTURAL STATISTICS - KERALA 2023",
+     "url": "https://keralaagriculture.gov.in/wp-content/uploads/2023/06/New-A-Compendium-of-Agril-Stat-Kerala-2023-2.pdf",
+     "topic": "farming",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "6e58e697675081eb315e42de": null,
+    "46633a83d1ce028658fb49a7": null,
+    "a4b22d34f12610872c4f2d2e": null,
+    "a6ef1f1c7293451086c12041": null,
+    "a4d2926ec31d456852de6fda": null,
+    "4f634a46524ce411029bdb88": null,
+    "fcdc1db7c0d4fa422159f8d7": null,
+    "cff3a639895d05e013cc8ef1": null,
+    "87ab46ed4abcd4d3e87a378c": null,
+    "1223db12c7d025f44510a7e1": null,
+    "adf759f044b5c994719e37c6": null,
+    "a96bc395e10dacb420d3ebfe": null,
+    "a5395bbe7907cb278f52cdbe": null,
+    "5d47b769adb0c4a851328d7d": null,
+    "b81e6693019e0d1d190d2bed": null,
+    "e09bf5bcc4d9b814ff1c2d39": null,
+    "e8344e4f2247dfd00d100231": null,
+    "855ce0676a05c6500ecf897a": null,
+    "41c9c6a8d742899c338dd8e1": null,
+    "7b585ce2e15a326b049ebfdd": null,
+    "833002d410f93257bd737e63": null,
+    "b4ad41488407e5612651c265": null,
+    "6f03205e8a94a15aff1e7f81": null,
+    "94cc2a289f4115f7a6976490": null
+   },
+   "url": "https://keralaagriculture.gov.in/",
+   "topic": "farming",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "e-Grantz": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "5d818a26a903f43a86b37448",
+     "name": "എംപ്ലോയബിലിറ്റി എൻഹാൻസ്മെന്റ്റ് പ്രോഗ്രാം എന്ന പദ്ധതി പ്രകാരം മെഡിക്കൽ/എഞ്ചിനീയറിംഗ് എൻട്രൻസ്, സിവിൽ സർവ്വീസ്, ബാങ്കിങ് സർവ്വീസ്, GATE/MAT, UGC-NET/JRF എന്നീ മത്സര പരീക്ഷകൾക്കുള്ള പരിശീലനം നടത്തുന്ന ഉദ്യാഗാർത്ഥികൾ/ വിദ്യ",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/8d1f2c736db0f52a6c369ae49b895493.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "b16f9455661085082222fd62",
+     "name": "e-Grantz Overseas Scholarship notification",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/overseas%20notification%2026-27.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "7bec170189667e313eff498d",
+     "name": "സംസ്ഥാനത്തിന് പുറത്തെ ദേശീയ പ്രാധാന്യമുള്ള സ്ഥാപനങ്ങളിൽ പഠനം നടത്തുന്ന ഒ.ഇ.സി./ഒ.ബി.സി.(എച്ച്) വിഭാഗത്തിൽപ്പെട്ട പോസ്റ്റ്മെട്രിക് വിദ്യാർത്ഥികൾക്ക് പിന്നാക്ക വിഭാഗ വികസന വകുപ്പ് മുഖേന സ്കോളർഷിപ്പ് അനുവദിക്കുന്ന ഒ.ഇ.സി പോ",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/a0b77c26ce26536a5338e55ca12edfd6.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "ffbb2620a177f03cff086a99",
+     "name": "കെടാവിളക്ക് സ്കോളർഷിപ്പ് പദ്ധതി (2026-27) അപേക്ഷ ക്ഷണിച്ചു. അവസാന തീയതി 30.09.2026",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/a4c9d0a2e4df570475d8a4c448d1cd28.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "390b9cccf8308746f5302112",
+     "name": "സംസ്ഥാനത്തെ ഒ.ബി.സി വിഭാഗത്തിൽ ഉൾപ്പെട്ടതും, മെഡിക്കൽ/ മെഡിക്കൽ അനുബന്ധ കോഴ്സുകൾക്ക് പഠിക്കുന്നതും, മാതാവിനെയോ പിതാവിനെയോ അല്ലെങ്കിൽ ഇരുവരെയുമോ നഷ്ടപ്പെട്ടതുമായ വിദ്യാർത്ഥിനികൾക്ക് പിന്നാക്ക വിഭാഗ വികസന വകുപ്പ് മുഖേന പ്ര",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/5feee394ade51f51720ddb27a266a50e.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "f7aeebdc2d2416dbd85c2840",
+     "name": "OEC Prematric circular & Amended circular",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/2d4bff24b8b04383d5fe06f7bb9eb1a9.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "16a0441ca92f28de9a41b4d0",
+     "name": "Standard Operating Procedure (SOP) for Aadhaar Seeding & Mapping Status Verification through NPCI BASE Portal",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/7c53ae72e34ee672419d8e093bb51589.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "45f116c8538be070b9178719",
+     "name": "EEP-2025-26-Banking, Civil Service, GATE-MAT, UGC-NET Main list published",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/afa5bfe3a7fade2018410df1332bc1c2.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "a495ba51a4e1f0e096e7be6b",
+     "name": "EEP-2025-26-Banking, Civil Service, GATE-MAT, UGC-NET Draft list published",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/be67ab36ba08701479e9511cde9ae3f3.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "3c6f398c0ca3c8ca8a069550",
+     "name": "EEP-2025-26-Medical/Engineering- Main list Published",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/83fe96a8b5b2d5ffbcaad662baca8915.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "f6761b6c676b3cc614fc8399",
+     "name": "വിദ്യാഭ്യാസ വായ്പയെടുത്ത് വിദേശ പഠനം നടത്തുന്നവർക്ക് പലിശയിളവ് അനുവദിക്കുന്നു.",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/6414a810f9b0865071c5a1f46aac408b.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "642d03b7653bf1236a6b41f1",
+     "name": "Overseas scholarship Notification 2025-26 published",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/d3c63aabbf194791169bdc6ca515a87f.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "99976abcd66cf9262935dece",
+     "name": "Revised University Rank list- Overseas scholarship 2025-26",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/436ff11b791287002dcdf9fe9d3e13ac.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "924d1e3edc59f76058e6713b",
+     "name": "Employability Enhancement programme-2025-2026-Med/Eng- Draft list published",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/dca5f8a43de4814e7f10a3960c27c33f.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "6f95ce7bedf1b3d6b7a89f46",
+     "name": "എംപ്ലോയബിലിറ്റി എൻഹാൻസ്മെന്റ്റ് പ്രോഗ്രാം എന്ന പദ്ധതി പ്രകാരം മെഡിക്കൽ/എഞ്ചിനീയറിംഗ് എൻട്രൻസ്, സിവിൽ സർവ്വീസ്, ബാങ്കിങ് സർവ്വീസ്, GATE/MAT, UGC-NET/JRF എന്നീ മത്സര പരീക്ഷകൾക്കുള്ള പരിശീലനം നടത്തുന്ന ഉദ്യാഗാർത്ഥികൾ/ വിദ്",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/ddf0ce20b64d1d3c765295c753723c11.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "cb82691f90f0e11870d7ef5a",
+     "name": "സംസ്ഥാനത്തെ ഒ.ഇ.സി /ഒ.ബി.സി(എച്ച്)/എസ്.ഇ.ബി.സി വിദ്യാർത്ഥികൾക്ക് ഒ.ഇ.സി പോസ്റ്റ് മെട്രിക് വിദ്യാഭ്യാസാനുകൂല്യ പദ്ധതി പ്രകാരം അപേക്ഷ സമർപ്പിക്കുന്നതിനും അപേക്ഷയിന്മേൽ ആവശ്യമായ തുടർനടപടികൾ സ്വീകരിക്കുന്നതിനുമായി 2025 സെപ്റ",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/45241434689234814487bbb91f0d787c.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "cfb6cc64a56195923133ba67",
+     "name": "ഓവർസീസ് സ്കോളർഷിപ്പ് 2024-25 അന്തിമ ഗുണഭോക്തൃ പട്ടിക പ്രസിദ്ധീകരിച്ചു",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/104305df348499a4bc89fe5b3a7f6bec.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "8c2f330eb790144b612777f9",
+     "name": "സ്പെഷ്യൽ സ്കോളർഷിപ്പ് പദ്ധതി 2025-26 – അപേക്ഷ ക്ഷണിച്ചു. അവസാന തീയതി – ജൂലൈ 31",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/b3a448a7e3abdde6fd612e0ac9a391eb.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "36972823754d4a0fea1f6c94",
+     "name": "പിന്നാക്ക വിഭാഗം വിദ്യാർത്ഥികൾക്ക് പോസ്റ്റ്മെട്രിക് വിദ്യാഭ്യാസാനുകൂല്യം ലഭിക്കുന്നതിനുള്ള അപേക്ഷാ നടപടികൾ സംബന്ധിച്ച് സർക്കുലർ പുറപ്പെടുവിച്ചു",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/32706ab4b4816187c27cc8fff2e2a9da.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "0430ca326f8be413cbeb296f",
+     "name": "അഭിഭാഷക ധനസഹായ പദ്ധതി 2024-25 -ഗുണഭോക്താക്കളുടെ അന്തിമ പട്ടിക പ്രസിദ്ധികരിച്ചു.",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/d617322c0272316ef00c05f7f25e7b8a.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "4a3bc4cbec8c87df328b6302",
+     "name": "അഭിഭാഷക ധനസഹായ പദ്ധതി 2024-25",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/7f13ea25ed7d4bb95a6ee0b1557c382d.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "ce719b60f16aa9e70591de6e",
+     "name": "പോസ്റ്റ്മെട്രിക് തലത്തിൽ സംസ്ഥാനത്തിനകത്ത് പഠനം നടത്തുന്ന ഒ.ഇ.സി/ഒ.ബി.സി(എച്ച്)/എസ്.ഇ.ബി.സി വിഭാഗം വിദ്യാർത്ഥികൾക്കു വിദ്യാഭ്യാസാനുകൂല്യം അനുവദിക്കുന്നതിനായി പിന്നാക്ക വിഭാഗ വികസന വകുപ്പ് മുഖേന നടപ്പാക്കി വരുന്ന \"ഒ.ഇ.സി ",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/f59aba44a607c1de32ef3c3f4a35d309.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "502d68f5506c31c4c42f6ff9",
+     "name": "പട്ടികവർഗ്ഗ വിദ്യാർത്ഥികൾക്ക് ലാപ്‌ടോപ്പ് വാങ്ങുന്നതിനുള്ള സ്‌കോളർഷിപ്പ് ലഭിക്കുന്നതിനുള്ള അപേക്ഷകൾ സ്വീകരിക്കുന്ന അവസാന തീയതി 22.03.2025 വരെ നീട്ടിയിട്ടുണ്ട്. അർഹതയുള്ള കോഴ്സുകളെ സംബന്ധിച്ച വിവരങ്ങൾക്ക് ബന്ധപ്പെട്ട പ്രോ",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/e793f3e7f25b8e36be8d856bf09e34fa.pdf",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "df582e63017abf5bd09f8ebe",
+     "name": "ഇ.ഇ.പി 2024-25 – മെഡിക്കൽ/എഞ്ചിനീയറിംഗ് – അന്തിമ ഗുണഭോക്തൃപട്ടിക പ്രസിദ്ധീകരിച്ചു.",
+     "url": "https://egrantz.kerala.gov.in/egrantz_uploads/ec1cb5458bcc9e8ac0ae927242af52e6.pdf",
+     "topic": "study",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "5d818a26a903f43a86b37448": null,
+    "b16f9455661085082222fd62": null,
+    "7bec170189667e313eff498d": null,
+    "ffbb2620a177f03cff086a99": null,
+    "390b9cccf8308746f5302112": null,
+    "f7aeebdc2d2416dbd85c2840": null,
+    "16a0441ca92f28de9a41b4d0": null,
+    "45f116c8538be070b9178719": null,
+    "a495ba51a4e1f0e096e7be6b": null,
+    "3c6f398c0ca3c8ca8a069550": null,
+    "f6761b6c676b3cc614fc8399": null,
+    "642d03b7653bf1236a6b41f1": null,
+    "99976abcd66cf9262935dece": null,
+    "924d1e3edc59f76058e6713b": null,
+    "6f95ce7bedf1b3d6b7a89f46": null,
+    "cb82691f90f0e11870d7ef5a": null,
+    "cfb6cc64a56195923133ba67": null,
+    "8c2f330eb790144b612777f9": null,
+    "36972823754d4a0fea1f6c94": null,
+    "0430ca326f8be413cbeb296f": null,
+    "4a3bc4cbec8c87df328b6302": null,
+    "ce719b60f16aa9e70591de6e": null,
+    "502d68f5506c31c4c42f6ff9": null,
+    "df582e63017abf5bd09f8ebe": null
+   },
+   "url": "https://egrantz.kerala.gov.in/",
+   "topic": "study",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "National Scholarships": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "814419a266b08faa99e491d4",
+     "name": "The PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) scheme is now open for fresh applications. Last date to submit applications by student is 31-12-2026.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "student_deadline": "2026-12-31",
+     "first_seen": null
+    },
+    {
+     "id": "8236a41f18976c560a4c9ce9",
+     "name": "The PM YASASVI Central Sector Scheme Of Top Class Education In Schools For OBC, EBC And DNT Students is now open for receiving Fresh applications. Students who do not belong to Rajasthan, Keralam and Karnataka can submit",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "4d92a76b2c1a9e3aec462b66",
+     "name": "All disabled students must first login in the UDID portal and provide consent to share their UDID details and then submit application in NSP. Otherwise, they will not be able to submit their application.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "f3213b2146b0fe2920bf51ff",
+     "name": "Renewal applications for the \"PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)\" and \"PM USP Special Scholarship Scheme For Jammu Kashmir And Ladakh (Merit Base",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "student_deadline": "2026-12-31",
+     "first_seen": null
+    },
+    {
+     "id": "734ca7f7b019faa8b78403a2",
+     "name": "The Portal is open for Academic year 2026-27 from 1'st June 2026 onwards.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "e3d29e79f9c4d366099dbbd0",
+     "name": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "b9f1a85c33b996c889a70816",
+     "name": "NPCI has launched Bharat Aadhaar Seeding Enabler (BASE) platform to facilitate Aadhaar Seeding and De-seeding activities in self-service mode for Direct Benefit Transfer(DBT) by enabling the citizens to carry out certain",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "abec1525ec2a04821eb4884c",
+     "name": "NSP services are now available at Common Service Centres (CSCs). Students can avail the scholarship related services by visiting the nearby CSCs. The total charges for the entire activity per candidate (including generat",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "7d7fecf3cc20267382696f38",
+     "name": "Dear Student , if you are getting error 904 while doing face authentication, kindly update UIDAI AadhaarFACERD App from PlayStore.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "71845d7b74f86893b294fae7",
+     "name": "It has been observed in some cases that student’s / parent’s / legal guardian’s face authentication for generation of OTR is getting failed as they (Aadhaar Holder) have locked the biometrics for authentication in their ",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "18cbfdce32f82b756f259e7a",
+     "name": "The Portal is open for One Time Registration(OTR) for students. Apply now",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "b95f3be9fbf0dfe5aefb9cb7",
+     "name": "One Time Registration (OTR) is a unique number allotted to the student and is applicable for entire academic career on National Scholarship Portal.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "a1facbd5d539e2e3db767db1",
+     "name": "OTR is required to apply for the scholarships on National Scholarship Portal from AY 2024-25.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "863183e62c3e0e9eda7c6c62",
+     "name": "OTR can be generated using Aadhaar/Aadhaar Enrollment number(EID)",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    },
+    {
+     "id": "bcf25e5cf14921e4e3d75833",
+     "name": "NSP OTR App is available on Google Play Store.",
+     "url": "https://scholarships.gov.in/",
+     "topic": "study",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "814419a266b08faa99e491d4": null,
+    "8236a41f18976c560a4c9ce9": null,
+    "4d92a76b2c1a9e3aec462b66": null,
+    "f3213b2146b0fe2920bf51ff": null,
+    "734ca7f7b019faa8b78403a2": null,
+    "e3d29e79f9c4d366099dbbd0": null,
+    "b9f1a85c33b996c889a70816": null,
+    "abec1525ec2a04821eb4884c": null,
+    "7d7fecf3cc20267382696f38": null,
+    "71845d7b74f86893b294fae7": null,
+    "18cbfdce32f82b756f259e7a": null,
+    "b95f3be9fbf0dfe5aefb9cb7": null,
+    "a1facbd5d539e2e3db767db1": null,
+    "863183e62c3e0e9eda7c6c62": null,
+    "bcf25e5cf14921e4e3d75833": null
+   },
+   "url": "https://scholarships.gov.in/",
+   "topic": "study",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "LIFE Mission": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "41fe2362246fdb5d6327fc0c",
+     "name": "ലൈഫ്‌ മിഷനിൽ 14 ജില്ലകളിലും ജില്ലാ മിഷന്‍ കോ- ഓര്‍ഡിനേറ്റര്‍ (ഡി.എം.സി) തസ്തികയിലേക്ക്‌ അന്യത്രസേവന വ്യവസ്ഥയില്‍ നിയമനം നടത്തുന്നതിന്‌ അപേക്ഷകള്‍ ക്ഷണിക്കുന്നു.",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1288",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "3fa8ee75f45cbe859b38a3c6",
+     "name": "ലൈഫ്‌ മിഷനിൽ ഒഴിവുള്ള ജില്ലാ മിഷന്‍ കോ- ഓര്‍ഡിനേറ്റര്‍ (ഡി.എം.സി) തസ്തികയിലേക്ക്‌ അന്യത്രസേവന വ്യവസ്ഥയില്‍ നിയമനം നടത്തുന്നതിന്‌ അപേക്ഷകള്‍ ക്ഷണിക്കുന്നു.",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1287",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "ce30c7cbc8e918cba039a0db",
+     "name": "ലൈഫ് മിഷൻ 5 ലക്ഷം വീടുകളുടെ പൂർത്തീകരണ പ്രഖ്യാപനവുമായി ബന്ധപ്പെട്ട പ്രവർത്തനങ്ങളുടെ ക്വട്ടേഷൻ ക്ഷണിക്കുന്നു",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1283",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "42f74919dea4182d35abd3ae",
+     "name": "അക്കൗണ്ടന്‍റ് തസ്തികയില്‍ കരാറടിസ്ഥാനത്തില്‍ നിയമനം നടത്തുന്നതിന് അപേക്ഷ ക്ഷണിക്കുന്നു.",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1282",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "a60ed00fa74620f8c0ddf2a4",
+     "name": "EOI for TPQMA for all LGSF LIFE Tower Construction across Kerala",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1279",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "62dbc492ab4af2e9837e79f6",
+     "name": "Extension of time for the Appointment as Internal Auditor- date 29-07-2025, 3.00pm",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1276",
+     "topic": "housing",
+     "first_seen": null
+    },
+    {
+     "id": "ee4088884b5df24a20cfae99",
+     "name": "Appointment as Internal Auditor.... Last Date:-15-07-2025,3pm",
+     "url": "https://lifemission.kerala.gov.in/ml/article/1275",
+     "topic": "housing",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "41fe2362246fdb5d6327fc0c": null,
+    "3fa8ee75f45cbe859b38a3c6": null,
+    "ce30c7cbc8e918cba039a0db": null,
+    "42f74919dea4182d35abd3ae": null,
+    "a60ed00fa74620f8c0ddf2a4": null,
+    "62dbc492ab4af2e9837e79f6": null,
+    "ee4088884b5df24a20cfae99": null
+   },
+   "url": "https://lifemission.kerala.gov.in/",
+   "topic": "housing",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "Kudumbashree Finance": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "f7939251111355798a2b6128",
+     "name": "Click here to download Data Entry Status Report",
+     "url": "https://www.kudumbashree.org/storage//files/lyojp_eshakti.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "df2165e54b102235fb554aeb",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/pc0jh_trivandrum%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "efb4dd1387e7f9aae6893863",
+     "name": "1. View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/tymlk_kollam%20success%20story%201.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "e39187cf3805bfa86743dba4",
+     "name": "2. View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/r524e_kollam%20success%20story%202.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "4582ed03b13ce3f5d737ad93",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/ibzyu_pathanamthitta%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "75fed7d27b66f2f481385aa4",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/6d3xx_alappuzha%20success%20story%20mf.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "46c2ad45c5e9c12bbbc3f606",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/bt3h9_idukki%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "f1933566edb5f74bac26169c",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/nudsl_ernakulam%20best%20practice%20mf.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "136a9d5996af0a983008c274",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/7fqfo_thrissur%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "f08678b784ed92c7423ac302",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/hi5a7_palakkad%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "b7a1f075805310b5d2375902",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/storage//files/gnlwm_malappuram%20success%20story.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "284af14543af58284bc9941f",
+     "name": "View / Download",
+     "url": "https://www.kudumbashree.org/pages/5",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "27a876dae5a3ef8f5997033f",
+     "name": "Download Circular - Resurgent Kerala loan scheme",
+     "url": "https://www.kudumbashree.org/pages/5",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "5cc846903a06415f273b9549",
+     "name": "Download RF Guideline",
+     "url": "https://www.kudumbashree.org/storage//files/ifi7y_rf%20guidelines.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "e6ce2fe7dff004493578d299",
+     "name": "Download VRF Circular",
+     "url": "https://www.kudumbashree.org/storage//files/ajvs3_vrf%20circular.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "5a61f11d32274bcbfc68f26e",
+     "name": "Download CIF Circular",
+     "url": "https://www.kudumbashree.org/storage//files/dwifm_cif%20circular.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "cd6d0927d38d042d6a063cdd",
+     "name": "Download Interest Subsidy Guidelines",
+     "url": "https://www.kudumbashree.org/storage//files/egv0e_interest%20subsidy%20guidelines%20-%20mf.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "d8ad9d57351e9482d7e4e19f",
+     "name": "Download Circular - Bank Linkage Subsidy",
+     "url": "https://www.kudumbashree.org/storage//files/43qf6_circular%20-%20mf.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "d8ef9077886018dc6e97d3b2",
+     "name": "Download Circular - KAASS Guideline",
+     "url": "https://www.kudumbashree.org/storage//files/ss7ix_kaass%20guideline.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "a8cf545162b5ca42102c1784",
+     "name": "Download Circular - KAASS - ID Card",
+     "url": "https://www.kudumbashree.org/storage//files/lzuch_kaass%20id%20card.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "b27d8c30ce244a74a0f1f67a",
+     "name": "Download GO - Bhavanashree",
+     "url": "https://www.kudumbashree.org/storage//files/27a6f_g.o%20bhavanashree.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "f526f4437664d1151dc3a623",
+     "name": "Download Circular - Financial Literacy Campaign",
+     "url": "https://www.kudumbashree.org/storage//files/uxshj_flc%20circular.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "5328e8f9926d50a1735f58d1",
+     "name": "Download Circular - Matching Grant - Guidelines",
+     "url": "https://www.kudumbashree.org/storage//files/fjp4p_mg%20circular.pdf",
+     "topic": "finance",
+     "first_seen": null
+    },
+    {
+     "id": "bdab3fcc14624140ecd5f397",
+     "name": "Download Letter - Interest Subsidy",
+     "url": "https://www.kudumbashree.org/storage//files/cxnsa_dmcs%20-%20interest%20subsidy.pdf",
+     "topic": "finance",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "f7939251111355798a2b6128": null,
+    "df2165e54b102235fb554aeb": null,
+    "efb4dd1387e7f9aae6893863": null,
+    "e39187cf3805bfa86743dba4": null,
+    "4582ed03b13ce3f5d737ad93": null,
+    "75fed7d27b66f2f481385aa4": null,
+    "46c2ad45c5e9c12bbbc3f606": null,
+    "f1933566edb5f74bac26169c": null,
+    "136a9d5996af0a983008c274": null,
+    "f08678b784ed92c7423ac302": null,
+    "b7a1f075805310b5d2375902": null,
+    "284af14543af58284bc9941f": null,
+    "27a876dae5a3ef8f5997033f": null,
+    "5cc846903a06415f273b9549": null,
+    "e6ce2fe7dff004493578d299": null,
+    "5a61f11d32274bcbfc68f26e": null,
+    "cd6d0927d38d042d6a063cdd": null,
+    "d8ad9d57351e9482d7e4e19f": null,
+    "d8ef9077886018dc6e97d3b2": null,
+    "a8cf545162b5ca42102c1784": null,
+    "b27d8c30ce244a74a0f1f67a": null,
+    "f526f4437664d1151dc3a623": null,
+    "5328e8f9926d50a1735f58d1": null,
+    "bdab3fcc14624140ecd5f397": null
+   },
+   "url": "https://www.kudumbashree.org/pages/5",
+   "topic": "finance",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "District events": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [],
+   "seen": {},
+   "url": "https://malappuram.nic.in/en/events/",
+   "topic": "local",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "Kudumbashree": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "fdf68fa090fa4341590b2f03",
+     "name": "1 January 2027 Walk- in interview revised Notification - NRLM OSS - Kudumbashree Kollam District Mission ( Date : 07 January 2027 at 10:30 am) Click here to download Revised Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "ed3a60550be2f61a35903f4a",
+     "name": "30 December 2026 Walk- in interview Notification - NRLM OSS - Kudumbashree Kollam District Mission ( Date : 04 January 2027 at 10:30 am) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "3f064f27fcf23d5ecf14d429",
+     "name": "29 December 2026 Vacancy Notification - Snehitha Service Provider - Kudumbashree Alappuzha District Mission (Last Date : 04 January 2027 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "fae7ed399aea3f2f33f49229",
+     "name": "19 December 2026 BUDS School / BRC Teacher Vacancy Notification (Last Date: 31 December 2026 at 5.00 pm) Click here to download Notification Click here to download Application Form",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "0940ff5ec7fcb0d41a813a11",
+     "name": "16 December 2026 Deputation Vacancies - OSS (Office Secretarial Staff) (Last Date: 24 December 2026 at 5.00 pm) Click here to download Notification Click here to download Form 144 - Deputation",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "247457ddda9c15da11c2d994",
+     "name": "9 December 2026 Vacancy Notification - Walk-in Interview - PR Intern - TVM District (Date : 28 December 2026 at 11.00 am) Click here to download Walk-in interview Notification Date : 28 December 2026 at 11.00 am Venue : ",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "b58e2e19e9ac2432f720edf0",
+     "name": "3 December 2026 Rank List - ST Animator - Kudumbashree TVM District Mission Click here to Download Rank List",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "1930570cb41e07a63b07ca44",
+     "name": "24 October 2026 Vacancy Notification - IFC Anchor, Senior_CRP - Kudumbashree Kollam District Mission (Last Date : 07 November 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "a5487d733fe9c64bb936a6c0",
+     "name": "17 October 2026 Deputation Vacancies - DMC, ADMC - Amended notification (Last Date: 31 October 2026 at 5.00 pm) Click here to download Notification Click here to download Form 144 - Deputation",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "3831152132f043d78ef7c692",
+     "name": "26 September 2026 Vacancy Notification - IFC Anchor, Senior_CRP - Kudumbashree Alappuzha District Mission (Last Date : 10 October 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "4c8d72c30c6165d95323d9e0",
+     "name": "17 September 2026 Vacancy Notification - IFC Anchor, Senior_CRP - Kudumbashree TVM District Mission (Last Date : 17 Sep 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "243c27508035e25e5aaad9c7",
+     "name": "8 September 2026 Vacancy Notification - ST Animator - Kudumbashree TVM District Mission (Last Date : 24 Sep 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "b7b57c8c9f35570c0f86d467",
+     "name": "20 June 2026 Rank List - Lifting Supervisor - KBFPCL - TVM District Click here to Download Rank List",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "0fdb814b85ca4767c4da5e7f",
+     "name": "18 June 2026 Vacancy Notification - Accountant (NRLM) - District Mission (Last Date: 07 July 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    },
+    {
+     "id": "973be87d4b38c7ccd6eac5b3",
+     "name": "10 June 2026 Vacancy Notification - Snehitha Care Taker - Kannur District (Last Date: 24 June 2026 at 5.00 pm) Click here to download Notification",
+     "url": "https://www.kudumbashree.org/careers",
+     "topic": "work",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "fdf68fa090fa4341590b2f03": null,
+    "ed3a60550be2f61a35903f4a": null,
+    "3f064f27fcf23d5ecf14d429": null,
+    "fae7ed399aea3f2f33f49229": null,
+    "0940ff5ec7fcb0d41a813a11": null,
+    "247457ddda9c15da11c2d994": null,
+    "b58e2e19e9ac2432f720edf0": null,
+    "1930570cb41e07a63b07ca44": null,
+    "a5487d733fe9c64bb936a6c0": null,
+    "3831152132f043d78ef7c692": null,
+    "4c8d72c30c6165d95323d9e0": null,
+    "243c27508035e25e5aaad9c7": null,
+    "b7b57c8c9f35570c0f86d467": null,
+    "0fdb814b85ca4767c4da5e7f": null,
+    "973be87d4b38c7ccd6eac5b3": null
+   },
+   "url": "https://www.kudumbashree.org/careers",
+   "topic": "work",
+   "attempted": "2027-01-01T22:11+05:30"
+  },
+  "State Health Agency": {
+   "checked": "2027-01-01T22:11+05:30",
+   "items": [
+    {
+     "id": "73962bf1bdb712523cbdf47f",
+     "name": "ആന്റിബയോട്ടിക് സാക്ഷരകേരളം ക്യാമ്പയിൻ",
+     "url": "https://sha.kerala.gov.in/?p=8210&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "b1a3f49e30ba732a4e1c3722",
+     "name": "Antibiotic Literacy Campaign",
+     "url": "https://sha.kerala.gov.in/?p=8179&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "16284e851990369854b2d707",
+     "name": "Portal and Mobile App Launching",
+     "url": "https://sha.kerala.gov.in/?p=8025&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "c62d0a62a09a58aa25575a09",
+     "name": "E Governance Award",
+     "url": "https://sha.kerala.gov.in/?p=7960&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "f5dd64f4fa669894fd3d5e28",
+     "name": "അതിദാരിദ്ര്യമുക്ത കേരളം",
+     "url": "https://sha.kerala.gov.in/?p=7148&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "ca529e3b0e8ec28a7f5b94fe",
+     "name": "KASP Services – Hospital Kiosks",
+     "url": "https://sha.kerala.gov.in/?p=6687&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "e96889eee7a3a4c36b7e8e51",
+     "name": "Antibiotic Campaign",
+     "url": "https://sha.kerala.gov.in/?p=5393&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "4b470239e7925656560233b0",
+     "name": "Anubhav Sadas – Cross Learning Workshop",
+     "url": "https://sha.kerala.gov.in/?p=4706&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "756b2b67ed6b2ecf16e50561",
+     "name": "Launching of Disable Friendly IEC Materials",
+     "url": "https://sha.kerala.gov.in/?p=4002&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "86782f96cb022ce279212413",
+     "name": "Launching of Disable Friendly KASP Card",
+     "url": "https://sha.kerala.gov.in/?p=3986&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "34cbf1f112d684dc7e12bc45",
+     "name": "No to Drugs Campaign",
+     "url": "https://sha.kerala.gov.in/?p=3857&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "34117522115f43e901a6f7a9",
+     "name": "No to Drugs Campaign",
+     "url": "https://sha.kerala.gov.in/?p=3853&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "bdd04e75fd6577d62977c2d1",
+     "name": "No to Drugs campaign",
+     "url": "https://sha.kerala.gov.in/?p=3847&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "5d6a269cc6b73b587cde54c7",
+     "name": "No to Drugs Campaign",
+     "url": "https://sha.kerala.gov.in/?p=3859&lang=en",
+     "topic": "health",
+     "first_seen": null
+    },
+    {
+     "id": "93e2d4d66a88c56b3145476a",
+     "name": "AROGYA MANTHAN 2022 – Best Performing State for Highest Scheme Utilization",
+     "url": "https://sha.kerala.gov.in/?p=3803&lang=en",
+     "topic": "health",
+     "first_seen": null
+    }
+   ],
+   "seen": {
+    "73962bf1bdb712523cbdf47f": null,
+    "b1a3f49e30ba732a4e1c3722": null,
+    "16284e851990369854b2d707": null,
+    "c62d0a62a09a58aa25575a09": null,
+    "f5dd64f4fa669894fd3d5e28": null,
+    "ca529e3b0e8ec28a7f5b94fe": null,
+    "e96889eee7a3a4c36b7e8e51": null,
+    "4b470239e7925656560233b0": null,
+    "756b2b67ed6b2ecf16e50561": null,
+    "86782f96cb022ce279212413": null,
+    "34cbf1f112d684dc7e12bc45": null,
+    "34117522115f43e901a6f7a9": null,
+    "bdd04e75fd6577d62977c2d1": null,
+    "5d6a269cc6b73b587cde54c7": null,
+    "93e2d4d66a88c56b3145476a": null
+   },
+   "url": "https://sha.kerala.gov.in/",
+   "topic": "health",
+   "attempted": "2027-01-01T22:11+05:30"
+  }
+ }
 }

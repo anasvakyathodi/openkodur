@@ -119,3 +119,11 @@ The chat agent uses a mix of register lookups and model-selected tools. The Work
 The browser, Worker and MCP use the same current ward directory. A simple ward project list can be answered on the device. Longer questions may use model planning, register lookups and source-backed summaries. Follow-ups can retain a ward, fiscal year and topic across recent turns. New chat clears them. Current ward numbers differ from historical election boundaries. An unqualified project search defaults to the 2025–26 expenditure report. Specify 2026–27 for Sulekha.
 
 Use the ward name or "ward N" in the query field of projects, sulekha, workrecords, project_context or project_mappings. The title_wards array in the crosswalk identifies current ward names found in titles. Multiple wards may share a record. Never add overlapping searches to compute a budget. A missing match can reflect spelling or unnamed works. Distances in the existing map dataset are measured from the Valiyad pin.
+
+### Opportunity alerts
+
+Open `#notices` and save a ward and interests. The browser keeps preferences and read IDs locally. A count appears on Browse on a subsequent visit. There is no background push service. Ward matching uses notice titles. Unscoped notices remain visible. Interests describe the publishing section, so a department may also post material outside its topic.
+
+The daily workflow runs `scripts/watch.py` after the district refresh. It monitors up to 24 items per selected HTML section on nine additional pages, including Kodur's Malayalam home page. Initial results form a baseline. A new title or link creates a change with its first observation date. A change can be an old publication. Only the configured district listings are treated as dated windows. The monitor does not infer eligibility or read linked PDF contents. Gram Sabha notices, beneficiary lists and camps can only be detected if published in monitored sections. Regional and national coverage is partial.
+
+For MCP use `status` and inspect `rows[0].opportunities`. The `monitored` array reports individual source health and links. The `changes` array contains changes seen in the last 30 days still present on fresh pages. Feeds with errors or checks older than 36 hours do not generate current results. See `scripts/notice_test.py` for layout and deadline checks.

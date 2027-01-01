@@ -24,6 +24,8 @@ jobs:
       - run: python scripts/notice_test.py
       - run: python scripts/refresh.py
         if: github.event_name != 'push'
+      - run: python scripts/watch.py
+        if: github.event_name != 'push'
       - run: node scripts/mappings.mjs
       - run: npm test
       - name: Record validated changes

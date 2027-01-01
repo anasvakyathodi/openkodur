@@ -62,8 +62,10 @@ function compact(x,depth=0){
 }
 function facts(x,kind){
  if(kind==='status'){
-  const {today,feeds,listings,scope}=x.opportunities
-  return {today,scope,verified_listing_count:listings.length,
+  const {today,feeds,listings,scope,monitored,changes}=x.opportunities
+  return {today,scope,other_monitors:monitored.map(({name,topic,fresh})=>({name,topic,fresh})),
+   unverified_source_changes:changes.slice(0,8).map(({feed,name,first_seen,student_deadline})=>({feed,name,first_seen,student_deadline})),
+   verified_listing_count:listings.length,
    monitored_pages:feeds.map(({name,checked,fresh})=>({name,last_check:checked,check_valid:fresh,verified_listing_count:listings.filter(l=>l.feed===name).length})),
    verified_listings:listings.slice(0,12).map(({feed,name,starts,expires})=>({feed,name,starts,expires})),
    checked:x.checked,snapshot:x.snapshot,source_count:Object.keys(x.checks).length,failed:Object.keys(x.checks).filter(k=>x.checks[k].error)}
@@ -206,7 +208,8 @@ export async function answerAI(m,env,load){
   }
   const refs=new Set(),contacts=[]
   if(kind==='status'){
-   for(const check of rows[0].opportunities?.feeds||[])refs.add(check.url)
+   const {feeds,monitored,changes}=rows[0].opportunities
+   for(const check of [...feeds,...monitored,...changes.slice(0,8)])refs.add(check.url)
    refs.add('https://anasvakyathodi.github.io/openkodur/data/status.json')
   }
   const data=[]

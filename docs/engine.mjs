@@ -444,5 +444,17 @@ export function opportunities(status,now=Date.now()){
    listings.push({...x,feed:name})
   }
  }
- return {today,feeds,listings:listings.sort((a,b)=>a.expires.localeCompare(b.expires)),scope:'District notices and recruitment only. A listing does not establish eligibility or confirm that intake is still open.'}
+ const monitored=[],changes=[]
+ for(const [name,source] of Object.entries(status.watch||{})){
+  const age=now-Date.parse(source.checked)
+  const fresh=!source.error&&age>=-60000&&age<=36*3600000
+  monitored.push({name,topic:source.topic,url:source.url,checked:source.checked,fresh})
+  if(!fresh)continue
+  for(const item of source.items){
+   if(!item.first_seen||now-Date.parse(item.first_seen)>30*86400000||item.student_deadline<today)continue
+   changes.push({...item,feed:name})
+  }
+ }
+ changes.sort((a,b)=>b.first_seen.localeCompare(a.first_seen))
+ return {today,feeds,monitored,changes,listings:listings.sort((a,b)=>a.expires.localeCompare(b.expires)),scope:'Dated listings cover district notices and recruitment. Changes are newly observed source items from the past 30 days, never confirmation of open intake or eligibility.'}
 }

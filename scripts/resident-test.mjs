@@ -20,6 +20,9 @@ assert.deepEqual(listing(midnight).map(x=>x.expires),['2027-06-01'])
 assert.equal(listing(midnight-1)[0].expires,'2027-05-31')
 assert.equal(listing(midnight,{error:'unavailable'}).length,0)
 assert.equal(listing(midnight+36*3600000).length,0)
+const watch={checked:new Date(midnight).toISOString(),items:[{id:'old',first_seen:null},{id:'new',first_seen:new Date(midnight).toISOString()}]}
+assert.deepEqual(opportunities({checks:{},watch:{sample:watch}},midnight).changes.map(x=>x.id),['new'])
+assert.equal(opportunities({checks:{},watch:{sample:{...watch,error:'failed'}}},midnight).changes.length,0)
 const original=globalThis.fetch
 const seen=[]
 let steps
