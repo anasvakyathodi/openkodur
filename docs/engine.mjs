@@ -17,11 +17,34 @@ const topics=[
 ['bus','bus|ബസ്','bus|platform'],
 ['flood','flood|വെള്ളപ്പൊക്ക|പ്രളയ','flood'],
 ['scholarship','scholarship|സ്കോളർ','scholarship']];
-export function ask(D,input,lang='auto'){
+export function ask(D,input,lang='auto',evidenceId){
  let q=norm(input),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!q)return unavailable();
+ if(/(?:file|submit|lodge|raise|register|track|how|where).*complaint|complaint (portal|website)|grievance portal|k.?smart|പരാതി (നൽക|സമർപ്പി|രജിസ്റ്റർ|എങ്ങനെ|എവിടെ)|പരാതിപ്പെട/.test(q)){
+  return result(t('File a complaint with Kodur GP','കോഡൂർ പഞ്ചായത്തിൽ പരാതി നൽകുക'),t('Sign in as a citizen. Select Apply → PGR & Complaints → Complaints & Grievances. Choose Malappuram and Kodur Grama Panchayat. Keep the reference and check My Applications.','സിറ്റിസൺ ലോഗിൻ വഴി Apply → PGR & Complaints → Complaints & Grievances തുറക്കുക. മലപ്പുറം, കോഡൂർ ഗ്രാമപഞ്ചായത്ത് തിരഞ്ഞെടുക്കുക. നമ്പർ സൂക്ഷിക്കുക. My Applications വഴി നില പരിശോധിക്കാം.'),'programmes',[
+   ['Kerala','K-SMART','കെ-സ്മാർട്ട്','File and track a grievance','പരാതി നൽകാനും നില അറിയാനും','https://ksmart.lsgkerala.gov.in/'],
+   ['Kerala','Malayalam guide','മലയാളം മാർഗരേഖ','Official instructions','ഔദ്യോഗിക നിർദേശങ്ങൾ','https://cdn.ksmart.lsgkerala.gov.in/common/webpage/news/KSmart_PGR_User_Manual.pdf#page=3'],
+   ['Kodur','Office feedback','ഓഫീസ് സേവന അഭിപ്രായം','Rate office services separately','ഓഫീസ് സേവനത്തെ വിലയിരുത്താം',gp+'feedback']
+  ])
+ }
+ if(evidenceId){
+  const x=D.evidence.find(r=>r.id===evidenceId)
+  if(!x)return unavailable()
+  const rows=(x.projects_2025_26||[]).map(n=>D.projects.find(p=>p.project===n)).filter(Boolean)
+  const next=t(x.follow_up,x.follow_up_ml)
+  const fact=t(x.finding,x.ml)
+  const check=/next|verify|who.*ask|follow|check|record.*request|നടപടി|പരിശോധി|ചോദിക്ക|എന്ത് ചെയ്യ/.test(q)
+  let note=check?next:fact
+  if(x.id==='shared-roads'&&rows.length===3){
+   const spent=rows.reduce((s,r)=>s+r.spent_INR,0),budget=rows.reduce((s,r)=>s+r.outlay_INR,0)
+   note=t('Reported ','ചെലവ് ')+money(spent)+t(' of ',' / ')+money(budget)+t('. Difference ','. വ്യത്യാസം ')+money(budget-spent)+t('. This does not establish what is still payable.',' ഇത് നൽകാനുള്ള തുകയാണെന്ന് ഉറപ്പില്ല.')+(check?' '+next:'')
+  }
+  if(/why|completed|finished|delay|കാരണം|പൂർത്തി/.test(q))note+=' '+t('This record alone cannot verify the cause or present status.','ഈ രേഖയിൽ നിന്ന് മാത്രം കാരണമോ ഇപ്പോഴത്തെ സ്ഥിതിയോ ഉറപ്പിക്കാനാകില്ല.')
+  const r=result(x.area+' · '+x.date,note,rows.length?'projects':'evidence',rows.length?rows:[x],x.source)
+  return {...r,record:x}
+ }
  if(/data update|data fresh|last update|when.*updated|real data|scrap|source status|അവസാനം പരിശോധി|ഡാറ്റ പുതു/.test(q)){
   const checks=Object.entries(D.status.checks)
   return result(t('Official source checks','ഔദ്യോഗിക ഉറവിടങ്ങൾ'),t('Daily checks scheduled at 6:47 am IST. Figures and notices refresh after validation. Benefits, translations and project links require review.','ദിവസവും രാവിലെ 6:47 ന് പരിശോധന നിശ്ചയിച്ചിട്ടുണ്ട്. തുകയും അറിയിപ്പുകളും പരിശോധിച്ച് പുതുക്കും. ആനുകൂല്യങ്ങൾ, പരിഭാഷ, പദ്ധതി ബന്ധങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക പരിശോധന വേണം.'),'programmes',checks.map(([k,v])=>['',k,k,(v.error?'Check failed. Previous data retained. ':'')+'Last successful check '+(v.checked||'—'),(v.error?'പരിശോധന പരാജയപ്പെട്ടു. ':'')+'അവസാന വിജയകരമായ പരിശോധന '+(v.checked||'—'),v.url]))

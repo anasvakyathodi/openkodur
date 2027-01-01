@@ -26,8 +26,8 @@ export function connect(D){
   }
   return first
  }
- async function answer(query,language){
-  const r=await call('ask',{query,language})
+ async function answer(query,language,evidence_id){
+  const r=await call('ask',{query,language,evidence_id})
   if(r.kind==='projects'&&r.rows.length===1&&!r.rows[0].spent_INR){
    const trace=await call('followup',{project:r.rows[0].project})
    r.rows[0].trace=trace.rows[0]

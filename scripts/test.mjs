@@ -61,3 +61,13 @@ assert.equal((await worker.fetch(req('https://other.example'))).status,403)
 assert.equal((await worker.fetch(req('https://openkodur.example'))).status,503)
 assert.equal((await worker.fetch(req('https://openkodur.example'),{NVIDIA_API_KEY:'test',AI_LIMIT:{limit:()=>({success:false})}})).status,429)
 console.log('AI evidence and endpoint checks passed')
+assert.equal(new Set(D.evidence.map(x=>x.id)).size,D.evidence.length)
+for(const x of D.evidence){
+ const answer=await agent.answer('What should I check next?','en',x.id)
+ assert.equal(answer.record.source,x.source)
+ assert(answer.note.includes(x.follow_up))
+}
+const road=await agent.answer('What is the difference?','en','shared-roads')
+assert.deepEqual(road.rows.map(x=>x.project),[246,275,242])
+assert(road.note.includes('₹39,148'))
+assert.equal((await agent.answer('How to file a complaint?','en','shared-roads')).rows[0][5],'https://ksmart.lsgkerala.gov.in/')

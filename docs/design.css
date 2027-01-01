@@ -171,3 +171,13 @@ header #more{white-space:nowrap}
  html[lang=ml] body[data-page=projects] td:nth-child(3):before{content:'അടങ്കൽ'}
  html[lang=ml] body[data-page=projects] td:nth-child(4):before{content:'ചെലവ്'}
 }
+.recordLinks{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:14px;border-top:1px solid var(--edge)}
+.recordLinks a{font-size:14px}
+.recordLinks button{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--pine);border-color:#bbdccc;background:var(--light);font-weight:620}
+.recordLinks button:hover{background:#d5ebdf}
+.recordLinks svg{width:18px}
+.attached:not([hidden]){display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:#e1f1ea;border-bottom:1px solid #bdd9cb}
+.attached strong,.attached small{display:block;line-height:1.45}
+.attached button{font-size:22px;line-height:1;padding:5px;min-width:44px}
+.filing{border:1px solid #cddfd6;background:white;padding:5px 18px;border-radius:12px}
+.filing summary{font-weight:620}

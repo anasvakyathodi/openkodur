@@ -21,6 +21,34 @@ export function mount(D){
  const el=s=>s==='#launch'?launch:root.querySelector(s),panel=el('dialog'),history=el('.history'),input=el('textarea'),suggest=el('.suggest')
  let ml=localStorage.getItem('ok-lang')==='ml',prev,selection
  const t=(a,b)=>ml?b:a
+ let attached
+ const context=document.createElement('div')
+ context.className='attached'
+ context.hidden=true
+ history.before(context)
+ function pin(){
+  context.replaceChildren()
+  context.hidden=!attached
+  if(!attached)return
+  const info=make(context,'div','')
+  make(info,'small',t('Asking about','തിരഞ്ഞെടുത്ത രേഖ')+' · '+attached.date)
+  make(info,'strong',attached.area)
+  const close=action(context,'×',()=>{turn++;attached=null;prev=null;selection=[];pin();options();input.focus()})
+  close.setAttribute('aria-label',t('Remove record','രേഖ നീക്കുക'))
+ }
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-issue]')
+  if(!button)return
+  const x=D.evidence.find(r=>r.id===button.dataset.issue)
+  if(!x)return
+  turn++;prev=null;selection=[];input.value='';attached=x
+  ml=document.documentElement.lang==='ml';labels();pin();options()
+  const b=add('')
+  make(b,'strong',x.area+' · '+x.date)
+  make(b,'div',t(x.finding,x.ml))
+  source(b,x.source,t('Read record','രേഖ കാണുക'))
+  panel.showModal();finish(b)
+ })
  function make(parent,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n}
  function action(parent,label,fn){let b=make(parent,'button',label);b.onclick=fn;return b}
  function source(parent,url,label){if(!url||!url.startsWith('https://'))return;const l=make(parent,'a',(label||t('View source','രേഖ കാണുക'))+' ↗');l.href=url;l.target='_blank';l.rel='noopener'}
@@ -37,6 +65,13 @@ export function mount(D){
  function options(){
   suggest.replaceChildren()
   const option=(a,b,f)=>action(suggest,t(a,b),()=>f?f():send(t(a,b)))
+  if(attached){
+   option('Explain this record','രേഖ വിശദീകരിക്കുക')
+   option('What should I check next?','എന്ത് പരിശോധിക്കണം?')
+   if(attached.projects_2025_26)option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project))))
+   option('How to file a complaint?','പരാതി എങ്ങനെ നൽകാം?')
+   return
+  }
   if(prev?.kind==='followup'&&selection.length){
    option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
   }else if(prev?.kind==='projects'&&selection?.length){
@@ -62,7 +97,7 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){turn++;history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
+ function welcome(){turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
  const add=(text,cls='answer')=>make(history,'div',text,cls)
  function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
  function guide(c,x){
@@ -146,6 +181,9 @@ export function mount(D){
   q=q.trim();if(!q)return
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   add(q,'user');input.value=''
+  if(attached){
+   if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
+  }else{
   if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
   if(prev?.kind==='projects'&&selection.length){
    if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()
@@ -162,29 +200,31 @@ export function mount(D){
    if(/^(which documents|what documents( do I need)?|documents|രേഖകൾ|എന്തൊക്കെ രേഖകൾ)[?.! ]*$/i.test(q))return refine('docs')
   }
   if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
+  }
   const token=++turn
+  const evidence_id=attached?.id
   const language=ml?'ml':'en'
   const attempted=Boolean(endpoint&&ai.checked)
   if(attempted){
    const loading=add(t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
    history.scrollTop=history.scrollHeight
    try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language}),signal:AbortSignal.timeout(58000)})
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language,evidence_id}),signal:AbortSignal.timeout(58000)})
     const result=response.ok?await response.json():null
     if(token!==turn)return
     if(result?.ai&&ai.checked){show(result);return}
    }catch{}finally{loading.remove()}
   }
-  try{const r=await agent.answer(q,language);if(token===turn)show({...r,attempted})}
-  catch{if(token===turn){connected=false;labels();show(ask(D,q,ml?'ml':'en'))}}
+  try{const r=await agent.answer(q,language,evidence_id);if(token===turn)show({...r,attempted})}
+  catch{if(token===turn){connected=false;labels();show(ask(D,q,language,evidence_id))}}
  }
  ai.onchange=labels
  el('#launch').onclick=()=>{if(!prev)options();panel.showModal();input.focus()}
- el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(!prev)welcome()}
+ el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()
  el('#send').onclick=()=>send(input.value)
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
- document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(!prev)welcome()})
+ document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(attached)pin();else if(!prev)welcome()})
  panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
  labels();welcome();agent.ready.then(tools=>{connected=['ask','followup','sulekha'].every(k=>tools.includes(k));labels()}).catch(()=>{el('#privacy').textContent='MCP unavailable'})
 }
