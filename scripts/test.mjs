@@ -121,3 +121,9 @@ console.log('Project identity, reverse links, evidence and MCP mapping export pa
 assert.equal((await agent.call('project_context',{query:'G265307#1'})).rows[0].project,145)
 assert.equal((await agent.call('project_context',{query:'2026–27#109'})).rows[0].locality.notice_ward,18)
 assert.equal((await agent.call('project_context',{query:'BOQ_1503411.xls'})).rows[0].project,251)
+for(const query of ['Valiyad','വലിയാട്']){
+ const hits=await agent.call('project_mappings',{query})
+ assert.equal(hits.total,crosswalk.filter(x=>x.locality).length)
+}
+assert.equal((await project(145,'2025-2026'))[0].work.notices[0].scheduled_opening,'2025-10-28')
+assert.equal((await project(251,'2026-2027'))[0].work.notices[0].opening_time,null)

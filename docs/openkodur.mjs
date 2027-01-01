@@ -27,7 +27,7 @@ const indexes=new WeakMap()
 export const guidance={
  identity:'Use year + project. Without a year, show separate results for reused numbers. A place name is not a ward allocation. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.',
  financial:'Ledger and Sulekha are overlapping views. Never add them. Missing spending is unknown. Zero spending does not establish non-execution or explain a delay.',
- procurement:'Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Allowed days are not completion dates. Award reports and BOQ references are secondary leads.',
+ procurement:'Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Notice dates are not work-order dates. Bid opening is scheduled, not confirmed. Allowed days are not completion dates. Never calculate completion from notice or bidding dates. Award reports and BOQ references are secondary leads.',
  links:'A shared tender item cites both project numbers. Exact titles and related projects are leads only. None of these links alone confirms administrative carryover. Priorities are independent proposals.',
  gaps:'Null means unverified. Ask Kodur GP for the signed order, agreement, sanctioned rate and quantity schedule, revisions, final measurements, bills, completion certificate and any carryover or cancellation decision.',
  mappings:base+'data/project-mappings.json',download:base+'data/workrecords.csv',archive:'https://tender.lsgkerala.gov.in/pages/displayTender.php?a=0&nameDist=10.0&namelbtype=5.0&namelocalbody=949&Start=1&Index=0'
@@ -60,7 +60,7 @@ export function projectIndex(d){
   for(const [x,y] of [[a,b],[b,a]]){
    if(x.links.some(l=>l.id===y.id&&l.basis===basis&&l.notice===notice))continue
    const plan=y.ledger||y.sulekha
-   x.links.push({id:y.id,basis,notice,source,carryover:'unconfirmed',title:y.title,outlay_INR:plan?.outlay_INR??null,spent_INR:plan?.spent_INR??null,plan_source:plan?.source,page:plan?.page,related_notices:y.work?.notices.map(n=>({window:n.window,serial:n.serial,source:n.source,estimate_PAC_INR:n.estimate_PAC_INR,allowed_days:n.allowed_days}))})
+   x.links.push({id:y.id,basis,notice,source,carryover:'unconfirmed',title:y.title,outlay_INR:plan?.outlay_INR??null,spent_INR:plan?.spent_INR??null,plan_source:plan?.source,page:plan?.page,related_notices:y.work?.notices.map(n=>({window:n.window,serial:n.serial,source:n.source,notice_date:n.notice_date,bid_close_archive:n.bid_close_archive,bid_close_time:n.bid_close_time,scheduled_opening:n.scheduled_opening,opening_time:n.opening_time,estimate_PAC_INR:n.estimate_PAC_INR,allowed_days:n.allowed_days}))})
   }
  }
  for(const f of d.followup){
@@ -103,7 +103,7 @@ export function projectIndex(d){
 export function mapping(x){
  return {id:x.id,year:x.year,project:x.project,title:x.title,label:x.label,register:x.work?.register,locality:x.locality,evidence_level:x.evidence_level,
   ledger_page:x.ledger?.page,sulekha_page:x.sulekha?.page,tender_id:x.work?.tender_id,boq:x.work?.boq,
-  notices:x.work?.notices.map(n=>({window:n.window,serial:n.serial,source:n.source})),
+  notices:x.work?.notices.map(n=>({window:n.window,serial:n.serial,source:n.source,notice_date:n.notice_date,bid_close_archive:n.bid_close_archive,bid_close_time:n.bid_close_time,scheduled_opening:n.scheduled_opening,opening_time:n.opening_time})),
   links:x.links.map(({id,basis,source,notice,carryover})=>({id,basis,source,notice,carryover})),
   evidence_ids:x.evidence.map(e=>e.id),proposals:x.proposals.map(p=>p.name)}
 }
@@ -138,6 +138,7 @@ export async function handle(m,get=load){
  const matches=x=>{
   if(a.year&&x.year!==a.year||a.project&&x.project!==a.project)return false
   if(!q)return true
+  if(/^(?:valiya+d[u]?|വലിയാട്)$/.test(q))return Boolean(x.locality)
   if(/^20(?:25|26)[–-](?:20)?(?:26|27)#\d+$/.test(q))return x.id===q.replace('–','-').replace(/-(\d{2})#/,'-20$1#')
   if(/^#?\d+$/.test(q))return x.project===Number(q.replace('#',''))
   const w=x.work

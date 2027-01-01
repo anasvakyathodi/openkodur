@@ -2,7 +2,7 @@
  "guidance": {
   "identity": "Use year + project. Without a year, show separate results for reused numbers. A place name is not a ward allocation. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.",
   "financial": "Ledger and Sulekha are overlapping views. Never add them. Missing spending is unknown. Zero spending does not establish non-execution or explain a delay.",
-  "procurement": "Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Allowed days are not completion dates. Award reports and BOQ references are secondary leads.",
+  "procurement": "Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Notice dates are not work-order dates. Bid opening is scheduled, not confirmed. Allowed days are not completion dates. Never calculate completion from notice or bidding dates. Award reports and BOQ references are secondary leads.",
   "links": "A shared tender item cites both project numbers. Exact titles and related projects are leads only. None of these links alone confirms administrative carryover. Priorities are independent proposals.",
   "gaps": "Null means unverified. Ask Kodur GP for the signed order, agreement, sanctioned rate and quantity schedule, revisions, final measurements, bills, completion certificate and any carryover or cancellation decision.",
   "mappings": "https://anasvakyathodi.github.io/openkodur/data/project-mappings.json",
@@ -280,7 +280,12 @@
     {
      "window": "G265304",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -310,7 +315,9 @@
     {
      "window": "G277728",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -1673,7 +1680,9 @@
     {
      "window": "G256866",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1",
+     "notice_date": "2025-07-25",
+     "bid_close_archive": "2025-08-02"
     }
    ],
    "links": [
@@ -1701,7 +1710,9 @@
     {
      "window": "G257329",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1",
+     "notice_date": "2025-07-29",
+     "bid_close_archive": "2025-08-06"
     }
    ],
    "links": [],
@@ -1722,7 +1733,9 @@
     {
      "window": "G256866",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1",
+     "notice_date": "2025-07-25",
+     "bid_close_archive": "2025-08-02"
     }
    ],
    "links": [],
@@ -1743,7 +1756,9 @@
     {
      "window": "G259026",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -1764,7 +1779,9 @@
     {
      "window": "G272510",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [
@@ -1792,7 +1809,9 @@
     {
      "window": "G259026",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -1813,7 +1832,9 @@
     {
      "window": "G259026",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -1835,12 +1856,16 @@
     {
      "window": "G261646",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     },
     {
      "window": "G259026",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -1861,7 +1886,9 @@
     {
      "window": "G257329",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1",
+     "notice_date": "2025-07-29",
+     "bid_close_archive": "2025-08-06"
     }
    ],
    "links": [],
@@ -1882,7 +1909,9 @@
     {
      "window": "G267556",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [
@@ -1910,7 +1939,9 @@
     {
      "window": "G256866",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1",
+     "notice_date": "2025-07-25",
+     "bid_close_archive": "2025-08-02"
     }
    ],
    "links": [
@@ -1938,7 +1969,9 @@
     {
      "window": "G267556",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [
@@ -1966,7 +1999,9 @@
     {
      "window": "G267556",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [
@@ -2009,7 +2044,12 @@
     {
      "window": "G265304",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -2030,7 +2070,12 @@
     {
      "window": "G265304",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -2051,7 +2096,12 @@
     {
      "window": "G265307",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1",
+     "notice_date": "2025-10-14",
+     "bid_close_archive": "2025-10-23",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-28",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -2072,7 +2122,9 @@
     {
      "window": "G261646",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [],
@@ -2100,7 +2152,12 @@
     {
      "window": "G265307",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1",
+     "notice_date": "2025-10-14",
+     "bid_close_archive": "2025-10-23",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-28",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -2130,7 +2187,9 @@
     {
      "window": "G259026",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2151,7 +2210,9 @@
     {
      "window": "G272510",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [],
@@ -2172,7 +2233,9 @@
     {
      "window": "G272510",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [],
@@ -2193,7 +2256,9 @@
     {
      "window": "G257329",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1",
+     "notice_date": "2025-07-29",
+     "bid_close_archive": "2025-08-06"
     }
    ],
    "links": [],
@@ -2214,7 +2279,12 @@
     {
      "window": "G265304",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -2235,7 +2305,9 @@
     {
      "window": "G272510",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [],
@@ -2256,7 +2328,9 @@
     {
      "window": "G257329",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1",
+     "notice_date": "2025-07-29",
+     "bid_close_archive": "2025-08-06"
     }
    ],
    "links": [],
@@ -2277,7 +2351,9 @@
     {
      "window": "G259026",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2298,7 +2374,9 @@
     {
      "window": "G272510",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [
@@ -2326,7 +2404,9 @@
     {
      "window": "G261646",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [],
@@ -2347,7 +2427,9 @@
     {
      "window": "G272510",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [
@@ -2375,7 +2457,9 @@
     {
      "window": "G259026",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2396,7 +2480,9 @@
     {
      "window": "G259026",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2417,7 +2503,9 @@
     {
      "window": "G259026",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2438,7 +2526,9 @@
     {
      "window": "G256866",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1",
+     "notice_date": "2025-07-25",
+     "bid_close_archive": "2025-08-02"
     }
    ],
    "links": [],
@@ -2459,7 +2549,9 @@
     {
      "window": "G257329",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=257329&lbid=949&filename=G257329_2025.pdf#page=1",
+     "notice_date": "2025-07-29",
+     "bid_close_archive": "2025-08-06"
     }
    ],
    "links": [],
@@ -2480,7 +2572,9 @@
     {
      "window": "G259026",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2503,17 +2597,26 @@
     {
      "window": "G272510",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     },
     {
      "window": "G265304",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     },
     {
      "window": "G261646",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [
@@ -2541,12 +2644,19 @@
     {
      "window": "G265304",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     },
     {
      "window": "G261646",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [
@@ -2574,7 +2684,12 @@
     {
      "window": "G265304",
      "serial": 12,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -2610,12 +2725,19 @@
     {
      "window": "G274564",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1",
+     "notice_date": "2026-03-03",
+     "bid_close_archive": "2026-03-10"
     },
     {
      "window": "G265304",
      "serial": 13,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -2643,7 +2765,9 @@
     {
      "window": "G267556",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [],
@@ -2664,7 +2788,9 @@
     {
      "window": "G259026",
      "serial": 13,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=2",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2685,7 +2811,9 @@
     {
      "window": "G259026",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=259026&lbid=949&filename=G259026_2025.pdf#page=1",
+     "notice_date": "2025-08-18",
+     "bid_close_archive": "2025-08-26"
     }
    ],
    "links": [],
@@ -2706,7 +2834,9 @@
     {
      "window": "G261646",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [],
@@ -3160,7 +3290,12 @@
     {
      "window": "G286133",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [
@@ -4390,7 +4525,9 @@
     {
      "window": "G289771",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     }
    ],
    "links": [
@@ -4425,7 +4562,9 @@
     {
      "window": "G275762",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1",
+     "notice_date": "2026-03-11",
+     "bid_close_archive": "2026-03-20"
     }
    ],
    "links": [
@@ -4453,7 +4592,12 @@
     {
      "window": "G265304",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -4474,7 +4618,9 @@
     {
      "window": "G261646",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [],
@@ -4495,7 +4641,9 @@
     {
      "window": "G261646",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=2",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [
@@ -4525,7 +4673,9 @@
     {
      "window": "G277728",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [],
@@ -4545,12 +4695,19 @@
     {
      "window": "G290977",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     },
     {
      "window": "G287780",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [
@@ -4586,7 +4743,9 @@
     {
      "window": "G275261",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275261&lbid=949&filename=G275261_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275261&lbid=949&filename=G275261_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-03-13"
     }
    ],
    "links": [
@@ -4666,7 +4825,9 @@
     {
      "window": "G256866",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=256866&lbid=949&filename=G256866_2025.pdf#page=1",
+     "notice_date": "2025-07-25",
+     "bid_close_archive": "2025-08-02"
     }
    ],
    "links": [],
@@ -4687,7 +4848,12 @@
     {
      "window": "G265307",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1",
+     "notice_date": "2025-10-14",
+     "bid_close_archive": "2025-10-23",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-28",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -4717,7 +4883,12 @@
     {
      "window": "G265304",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -4745,7 +4916,12 @@
     {
      "window": "G265304",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=2",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -4926,7 +5102,12 @@
     {
      "window": "G265307",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265307&lbid=949&filename=G265307_2025.pdf#page=1",
+     "notice_date": "2025-10-14",
+     "bid_close_archive": "2025-10-23",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-28",
+     "opening_time": "11:00"
     }
    ],
    "links": [],
@@ -4954,7 +5135,12 @@
     {
      "window": "G265304",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=265304&lbid=949&filename=G265304_2025.pdf#page=1",
+     "notice_date": "2025-10-08",
+     "bid_close_archive": "2025-10-17",
+     "bid_close_time": "18:00",
+     "scheduled_opening": "2025-10-23",
+     "opening_time": "11:00"
     }
    ],
    "links": [
@@ -4984,7 +5170,9 @@
     {
      "window": "G261646",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=261646&lbid=949&filename=G261646_2025.pdf#page=1",
+     "notice_date": "2025-09-12",
+     "bid_close_archive": "2025-09-22"
     }
    ],
    "links": [],
@@ -5079,7 +5267,9 @@
     {
      "window": "G275762",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1",
+     "notice_date": "2026-03-11",
+     "bid_close_archive": "2026-03-20"
     }
    ],
    "links": [
@@ -5196,7 +5386,9 @@
     {
      "window": "G272510",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [],
@@ -5294,7 +5486,9 @@
     {
      "window": "G272510",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=1",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [],
@@ -5317,7 +5511,9 @@
     {
      "window": "G272510",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [
@@ -5384,7 +5580,9 @@
     {
      "window": "G277728",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -5412,7 +5610,9 @@
     {
      "window": "G267556",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [
@@ -5455,7 +5655,9 @@
     {
      "window": "G272510",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=272510&lbid=949&filename=G272510_2026.pdf#page=2",
+     "notice_date": "2026-02-13",
+     "bid_close_archive": "2026-02-23"
     }
    ],
    "links": [
@@ -5505,7 +5707,9 @@
     {
      "window": "G267556",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=267556&lbid=949&filename=G267556_2025.pdf#page=1",
+     "notice_date": "2025-10-28",
+     "bid_close_archive": "2025-11-05"
     }
    ],
    "links": [
@@ -5628,12 +5832,19 @@
     {
      "window": "G286133",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     },
     {
      "window": "G277728",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -5661,7 +5872,9 @@
     {
      "window": "G277728",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -5710,7 +5923,9 @@
     {
      "window": "G274564",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1",
+     "notice_date": "2026-03-03",
+     "bid_close_archive": "2026-03-10"
     }
    ],
    "links": [
@@ -5740,7 +5955,9 @@
     {
      "window": "G277728",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -5768,7 +5985,9 @@
     {
      "window": "G275762",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1",
+     "notice_date": "2026-03-11",
+     "bid_close_archive": "2026-03-20"
     }
    ],
    "links": [
@@ -5820,7 +6039,9 @@
     {
      "window": "G274564",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=274564&lbid=949&filename=G274564_2026.pdf#page=1",
+     "notice_date": "2026-03-03",
+     "bid_close_archive": "2026-03-10"
     }
    ],
    "links": [
@@ -5848,7 +6069,9 @@
     {
      "window": "G277728",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=277728&lbid=949&filename=G277728_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-06-01"
     }
    ],
    "links": [
@@ -5878,7 +6101,9 @@
     {
      "window": "G275762",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=275762&lbid=949&filename=G275762_2026.pdf#page=1",
+     "notice_date": "2026-03-11",
+     "bid_close_archive": "2026-03-20"
     }
    ],
    "links": [
@@ -6093,7 +6318,9 @@
     {
      "window": "G283983",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6113,7 +6340,9 @@
     {
      "window": "G279768",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [
@@ -6231,7 +6460,9 @@
     {
      "window": "G283983",
      "serial": 16,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6272,7 +6503,9 @@
     {
      "window": "G279768",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -6293,7 +6526,12 @@
     {
      "window": "G286133",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -6327,7 +6565,9 @@
     {
      "window": "G280932",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -6361,7 +6601,9 @@
     {
      "window": "G279768",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -6382,7 +6624,9 @@
     {
      "window": "G283983",
      "serial": 15,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6403,7 +6647,9 @@
     {
      "window": "G283983",
      "serial": 18,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=3"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=3",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6423,7 +6669,9 @@
     {
      "window": "G283983",
      "serial": 17,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6464,7 +6712,9 @@
     {
      "window": "G283983",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6483,7 +6733,9 @@
     {
      "window": "G280932",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -6504,7 +6756,9 @@
     {
      "window": "G283983",
      "serial": 12,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6524,7 +6778,9 @@
     {
      "window": "G283983",
      "serial": 13,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -6558,7 +6814,12 @@
     {
      "window": "G286133",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -6580,7 +6841,9 @@
     {
      "window": "G279768",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -6669,12 +6932,19 @@
     {
      "window": "G290977",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     },
     {
      "window": "G287780",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -6694,7 +6964,9 @@
     {
      "window": "G279768",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7078,7 +7350,12 @@
     {
      "window": "G286133",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -7097,7 +7374,9 @@
     {
      "window": "G283983",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -7117,7 +7396,9 @@
     {
      "window": "G279768",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7137,7 +7418,9 @@
     {
      "window": "G279768",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7157,7 +7440,9 @@
     {
      "window": "G280932",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -7176,12 +7461,16 @@
     {
      "window": "G289771",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -7201,7 +7490,9 @@
     {
      "window": "G279768",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7244,7 +7535,9 @@
     {
      "window": "G280932",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -7263,7 +7556,9 @@
     {
      "window": "G283983",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -7283,7 +7578,9 @@
     {
      "window": "G279768",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7303,7 +7600,9 @@
     {
      "window": "G279768",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=1",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7323,7 +7622,9 @@
     {
      "window": "G279768",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=279768&lbid=949&filename=G279768_2026.pdf#page=2",
+     "notice_date": null,
+     "bid_close_archive": "2026-07-15"
     }
    ],
    "links": [],
@@ -7343,7 +7644,9 @@
     {
      "window": "G280932",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -7364,7 +7667,9 @@
     {
      "window": "G283983",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -7383,7 +7688,12 @@
     {
      "window": "G290977",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=2",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -7411,7 +7721,12 @@
     {
      "window": "G290977",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -7440,7 +7755,12 @@
     {
      "window": "G290977",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=2",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -7459,12 +7779,16 @@
     {
      "window": "G289771",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -7483,12 +7807,16 @@
     {
      "window": "G283983",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     },
     {
      "window": "G280932",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=2",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -7507,12 +7835,19 @@
     {
      "window": "G290977",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     },
     {
      "window": "G287780",
      "serial": 12,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -7531,12 +7866,16 @@
     {
      "window": "G289771",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -7555,12 +7894,16 @@
     {
      "window": "G289771",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -7580,7 +7923,9 @@
     {
      "window": "G280932",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=2",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -7676,7 +8021,9 @@
     {
      "window": "G280932",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=280932&lbid=949&filename=G280932_2026.pdf#page=1",
+     "notice_date": "2026-08-01",
+     "bid_close_archive": "2026-08-11"
     }
    ],
    "links": [],
@@ -8775,7 +9122,12 @@
     {
      "window": "G286133",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [
@@ -9704,7 +10056,9 @@
     {
      "window": "G289771",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     }
    ],
    "links": [
@@ -9737,12 +10091,19 @@
     {
      "window": "G290977",
      "serial": 2,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     },
     {
      "window": "G287780",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [
@@ -9786,7 +10147,12 @@
     {
      "window": "G286133",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [
@@ -9818,7 +10184,9 @@
     {
      "window": "G283983",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [
@@ -9888,7 +10256,12 @@
     {
      "window": "G286133",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -9908,7 +10281,12 @@
     {
      "window": "G286133",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -9929,7 +10307,12 @@
     {
      "window": "G286133",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -9950,7 +10333,9 @@
     {
      "window": "G283983",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -9969,12 +10354,16 @@
     {
      "window": "G289771",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 9,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -10049,7 +10438,9 @@
     {
      "window": "G283983",
      "serial": 7,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -10084,7 +10475,12 @@
     {
      "window": "G286133",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=1",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -10133,7 +10529,9 @@
     {
      "window": "G283983",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -10154,7 +10552,12 @@
     {
      "window": "G286133",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -10173,12 +10576,16 @@
     {
      "window": "G289771",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 4,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -10197,12 +10604,16 @@
     {
      "window": "G289771",
      "serial": 8,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=2",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -10265,7 +10676,9 @@
     {
      "window": "G283983",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=1",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [
@@ -10427,7 +10840,9 @@
     {
      "window": "G283983",
      "serial": 14,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=283983&lbid=949&filename=G283983_2026.pdf#page=2",
+     "notice_date": "2026-10-01",
+     "bid_close_archive": "2026-10-09"
     }
    ],
    "links": [],
@@ -10722,12 +11137,16 @@
     {
      "window": "G289771",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=1",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     },
     {
      "window": "G287780",
      "serial": 3,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -10767,7 +11186,12 @@
     {
      "window": "G286133",
      "serial": 12,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=286133&lbid=949&filename=G286133_2026.pdf#page=2",
+     "notice_date": "2026-10-29",
+     "bid_close_archive": "2026-11-07",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-11-10",
+     "opening_time": null
     }
    ],
    "links": [],
@@ -10800,7 +11224,9 @@
     {
      "window": "G289771",
      "serial": 10,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     }
    ],
    "links": [],
@@ -10819,7 +11245,9 @@
     {
      "window": "G289771",
      "serial": 11,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=289771&lbid=949&filename=G289771_2026.pdf#page=2",
+     "notice_date": "2026-12-08",
+     "bid_close_archive": "2026-12-17"
     }
    ],
    "links": [],
@@ -10852,12 +11280,19 @@
     {
      "window": "G290977",
      "serial": 1,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     },
     {
      "window": "G287780",
      "serial": 6,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=287780&lbid=949&filename=G287780_2026.pdf#page=1",
+     "notice_date": "2026-11-13",
+     "bid_close_archive": "2026-11-23"
     }
    ],
    "links": [],
@@ -10876,7 +11311,12 @@
     {
      "window": "G290977",
      "serial": 5,
-     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1"
+     "source": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf#page=1",
+     "notice_date": "2026-12-19",
+     "bid_close_archive": "2026-12-29",
+     "bid_close_time": null,
+     "scheduled_opening": "2026-12-31",
+     "opening_time": null
     }
    ],
    "links": [],

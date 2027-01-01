@@ -63,8 +63,8 @@ export function ask(D,input,lang='auto',evidenceId){
  const explicit=plain.match(/(?:#|project\s*(?:no\.?|number)?|പദ്ധതി|പ്രോജക്ട്)\s*(\d{1,3})(?!\d)/)
  const number=explicit||plain.match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
  const id=q.match(/(?:g\d{6}|20\d\d_lsgd_\d+_\d+|boq_\d+)/)?.[0]
- const workIntent=/work ?order|tender|boq|bill of quantities|estimate|complet(?:ion|ed)|award date|ടെൻഡർ|ടെണ്ടർ|കരാർ|പ്രവൃത്തി ഉത്തരവ്|എസ്റ്റിമേറ്റ്|പൂർത്തിയാ|പൂർത്തീകരണ/.test(q)
- const detail=explicit&&(/what happened|status|context|details|നില|വിവരം|വിശദാംശ|എന്തായി/.test(q)||year||!D.projects.some(p=>p.project===+explicit[1]))
+ const workIntent=/issue[ds]? date|bid opening|opening date|work ?order|tender|boq|bill of quantities|estimate|complet(?:ion|ed)|award date|ടെൻഡർ|ടെണ്ടർ|കരാർ|പ്രവൃത്തി ഉത്തരവ്|എസ്റ്റിമേറ്റ്|പൂർത്തിയാ|പൂർത്തീകരണ/.test(q)
+ const detail=explicit&&(/what happened|status|context|dates?|തീയതി|details|നില|വിവരം|വിശദാംശ|എന്തായി/.test(q)||year||!D.projects.some(p=>p.project===+explicit[1]))
  if((workIntent||id||detail||year&&number&&/\d\/(?:25|26)[-–]/.test(q))&&D.workrecords){
   const ward=q.match(/(?:ward|വാർഡ്)\s*(\d+)/)
   if(ward&&!/valiyad/.test(q)&&!explicit&&!id)return result(t('Search by place or project','സ്ഥലമോ പദ്ധതി നമ്പറോ നൽകുക'),t('Tender records do not establish complete ward allocations.','ടെൻഡർ രേഖകൾ മുഴുവൻ വാർഡ് വിഹിതവും വ്യക്തമാക്കുന്നില്ല.'))

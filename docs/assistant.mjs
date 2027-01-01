@@ -115,6 +115,11 @@ export function mount(D){
    source(c,x.source,x.source===portal?'Sulekha · 2026–27':local?t('Kerala LSGD · Services guide','തദ്ദേശ വകുപ്പ് · സേവന മാർഗരേഖ'):t('Malappuram Social Justice · 2022','മലപ്പുറം സാമൂഹ്യനീതി · 2022'))
    if(local){const a=make(c,'a',t('Call Kodur GP · 0483 2868756','കോഡൂർ പഞ്ചായത്തിൽ വിളിക്കുക · 0483 2868756'));a.href='tel:+914832868756'}
  }
+ function schedule(c,n){
+  if(n.notice_date)make(c,'div',t('Notice ','വിജ്ഞാപനം ')+n.notice_date)
+  make(c,'div',t('Bid deadline ','അവസാന തീയതി ')+n.bid_close_archive+(n.bid_close_time?' '+n.bid_close_time:''))
+  if(n.scheduled_opening)make(c,'div',t('Scheduled opening ','തുറക്കാൻ നിശ്ചയിച്ചത് ')+n.scheduled_opening+(n.opening_time?' '+n.opening_time:''))
+ }
  function item(box,x,kind){
   const c=make(box,'div','','record')
   if(kind==='workrecords'){
@@ -122,7 +127,7 @@ export function mount(D){
    if(x.register==='Tender only')make(c,'div',t('Tender only','ടെൻഡർ മാത്രം'))
    if(!x.notices.length)source(c,x.source,t('Plan record only','പദ്ധതി രേഖ മാത്രം'))
    for(const n of x.notices){
-    source(c,n.source,n.window+' #'+n.serial)
+    source(c,n.source,n.window+' #'+n.serial);schedule(c,n)
     make(c,'div',t('Tender estimate ','ടെൻഡർ എസ്റ്റിമേറ്റ് ')+money(n.estimate_PAC_INR)+' · '+n.allowed_days+t(' days allowed',' ദിവസം അനുവദിച്ചു'))
     if(n.references)make(c,'div',n.references)
    }
@@ -174,7 +179,7 @@ export function mount(D){
    }
    if(w&&kind!=='workrecords'){
     for(const n of w.notices){
-     source(details,n.source,n.window+' #'+n.serial)
+     source(details,n.source,n.window+' #'+n.serial);schedule(details,n)
      make(details,'div',t('Tender estimate ','ടെൻഡർ എസ്റ്റിമേറ്റ് ')+money(n.estimate_PAC_INR)+' · '+n.allowed_days+t(' days allowed',' ദിവസം അനുവദിച്ചു'))
     }
     if(w.reported_award)source(details,w.award_listing||w.listing,t('Reported award ','കരാർ റിപ്പോർട്ട് ')+w.reported_award)
@@ -243,7 +248,7 @@ export function mount(D){
   if(attached){
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
   }else{
-  if(selection?.length===1&&selection[0].project_context?.id&&!/\d/.test(q)&&/^(?:what about |show |its |is it |was it |when was it )?(?:the )?(?:tender|work ?order|estimate|boq|completion|completed|award|ടെൻഡർ|എസ്റ്റിമേറ്റ്|കരാർ|പൂർത്തിയാ)/i.test(q))q=selection[0].project_context.id+' '+q
+  if(selection?.length===1&&selection[0].project_context?.id&&!/\d/.test(q)&&/^(?:what about |show |its |is it |was it |when was it )?(?:the )?(?:issue date|dates?|opening date|tender|work ?order|estimate|boq|completion|completed|award|തീയതി|ടെൻഡർ|എസ്റ്റിമേറ്റ്|കരാർ|പൂർത്തിയാ)/i.test(q))q=selection[0].project_context.id+' '+q
   if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
   if(prev?.kind==='projects'&&selection.length){
    if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()

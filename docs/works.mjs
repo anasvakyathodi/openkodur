@@ -3,7 +3,8 @@ import {money} from './engine.mjs'
 export function workPanel(w,t,esc,link){
  if(!w)return '<p>'+t('Awaiting document review','രേഖാ പരിശോധന ബാക്കി')+'</p>'
  const notices=w.notices.map(n=>'<div class="fundRow">'+link(n.source,n.window+' · '+t('item ','ഇനം ')+n.serial)+'<br>'+
- (n.notice_date?t('Notice ','വിജ്ഞാപനം ')+n.notice_date+' · ':'')+t('Bid deadline in archive ','ടെൻഡർ അവസാന തീയതി ')+n.bid_close_archive+
+ (n.notice_date?t('Notice ','വിജ്ഞാപനം ')+n.notice_date+' · ':'')+t('Bid deadline in archive ','ടെൻഡർ അവസാന തീയതി ')+n.bid_close_archive+(n.bid_close_time?' '+n.bid_close_time:'')+
+ (n.scheduled_opening?'<br>'+t('Scheduled bid opening ','ടെൻഡർ തുറക്കാൻ നിശ്ചയിച്ചത് ')+n.scheduled_opening+(n.opening_time?' '+n.opening_time:''):'')+
  '<p><b>'+money(n.estimate_PAC_INR)+'</b> '+t('tender estimate (PAC, excluding GST and LS)','ടെൻഡർ എസ്റ്റിമേറ്റ് (PAC, GST, LS എന്നിവ ഒഴികെ)')+' · '+n.allowed_days+t(' days allowed',' ദിവസം അനുവദിച്ചു')+'</p>'+
  (n.references?t('IDs cited together ','ഒരുമിച്ച് നൽകിയ നമ്പറുകൾ ')+esc(n.references):'')+'</div>').join('')
  const refs=w.notices.map(n=>n.window+' #'+n.serial).join(', ')
