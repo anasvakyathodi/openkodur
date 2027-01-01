@@ -1,0 +1,122 @@
+import {ask,money,plan,gp} from './engine.mjs'
+export function mount(D){
+ const root=document.createElement('div')
+ root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
+ document.body.append(root)
+ const el=s=>root.querySelector(s),panel=el('dialog'),history=el('.history'),input=el('textarea'),suggest=el('.suggest')
+ let ml=document.documentElement.lang==='ml',prev,selection
+ const t=(a,b)=>ml?b:a
+ function make(parent,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;parent.append(n);return n}
+ function action(parent,label,fn){let b=make(parent,'button',label);b.onclick=fn;return b}
+ function source(parent,url,label){if(!url||!url.startsWith('https://'))return;const l=make(parent,'a',(label||t('View source','രേഖ കാണുക'))+' ↗');l.href=url;l.target='_blank';l.rel='noopener'}
+ function labels(){
+  el('#launch').textContent='✦  '+t('Ask OpenKodur','ചോദിക്കാം')
+  el('#agentname').textContent=t('Kodur assistant','കോഡൂർ സഹായി')
+  el('#wipe').textContent=t('Clear','മായ്ക്കുക')
+  el('#alanguage').textContent=t('മലയാളം','English')
+  input.placeholder=t('Ask a question…','ചോദ്യം എഴുതുക…');input.setAttribute('aria-label',input.placeholder)
+  el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
+  el('#privacy').textContent=t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
+ }
+ function options(){
+  suggest.replaceChildren()
+  const option=(a,b,f)=>action(suggest,t(a,b),()=>f?f():send(t(a,b)))
+  if(prev?.kind==='projects'&&selection?.length){
+   if(selection.some(r=>r.spent_INR))option('Zero spending only','ചെലവ് പൂജ്യം മാത്രം',()=>refine('zero'))
+   option('Largest outlays','കൂടിയ അടങ്കൽ',()=>refine('largest'))
+   option('Draft records request','അപേക്ഷ തയ്യാറാക്കുക',()=>draft())
+  }else if(prev?.kind==='benefits'&&selection?.length===1){
+   option('Which documents?','എന്തൊക്കെ രേഖകൾ?',()=>refine('docs'))
+   option('Last date?','അവസാന തീയതി?',()=>refine('deadline'))
+  }else if(prev?.kind==='wards'&&selection?.length===1){
+   option('Local projects','പ്രാദേശിക പദ്ധതികൾ',()=>send(selection[0].Ward_Name+' projects'))
+   option('Local issues','പ്രാദേശിക പ്രശ്നങ്ങൾ',()=>send(selection[0].Ward_Name+' complaints'))
+  }else if(prev?.kind==='choose'){
+   option('Valiyad','വലിയാട്');option('East Kodur','ഈസ്റ്റ് കോഡൂർ')
+  }else{
+   if(location.hash==='#benefits'){option('Widow pension documents','വിധവാ പെൻഷൻ രേഖകൾ');option('Marriage aid deadline','വിവാഹസഹായം അവസാന തീയതി')}
+   else if(location.hash==='#wards'&&document.querySelector('#ward')?.value){const x=D.wards[Number(document.querySelector('#ward').value)-1];option(x.Ward_Name+' projects',x.WardMal+' പദ്ധതികൾ')}
+   else if(location.hash==='#evidence'){option('Water complaints','കുടിവെള്ള പരാതികൾ');option('Road issues','റോഡ് പ്രശ്നങ്ങൾ')}
+   else {option('Valiyad roads','വലിയാട്ടിലെ റോഡുകൾ');option('Pension documents','പെൻഷൻ രേഖകൾ')}
+   option('District schemes','ജില്ലാ പദ്ധതികൾ')
+  }
+ }
+ function welcome(){history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
+ const add=(text,cls='answer')=>make(history,'div',text,cls)
+ function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
+ function guide(c,x){
+   const local=x.office.startsWith('Kodur')
+   source(c,x.source,local?t('Kerala LSGD · Services guide','തദ്ദേശ വകുപ്പ് · സേവന മാർഗരേഖ'):t('Malappuram Social Justice · 2022','മലപ്പുറം സാമൂഹ്യനീതി · 2022'))
+   if(local){const a=make(c,'a',t('Call Kodur GP · 0483 2868756','കോഡൂർ പഞ്ചായത്തിൽ വിളിക്കുക · 0483 2868756'));a.href='tel:+914832868756'}
+ }
+ function item(box,x,kind){
+  const c=make(box,'div','','record')
+  if(kind==='projects'){
+   make(c,'strong','#'+x.project+' · '+x.short_label)
+   make(c,'div',t('Outlay ','അടങ്കൽ ')+money(x.outlay_INR)+t(' · Spent ',' · ചെലവ് ')+money(x.spent_INR))
+   source(c,x.source,t('Plan p. ','പേജ് ')+x.page)
+   action(c,t('Ask for records','രേഖകൾ ചോദിക്കുക'),()=>draft([x]))
+  }else if(kind==='benefits'){
+   make(c,'strong',ml?x.ml:x.name);make(c,'div',ml?x.who_ml:x.who)
+   make(c,'div',ml?x.deadline_ml:x.deadline)
+   const det=make(c,'details','');make(det,'summary',t('Documents','രേഖകൾ'));make(det,'div',ml?x.docs_ml:x.docs)
+   guide(c,x);action(c,t('Details','വിശദാംശങ്ങൾ'),()=>show({kind,rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
+  }else if(kind==='wards'||kind==='choose'){
+   make(c,'strong',x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name));make(c,'div',x.member_role);source(c,x.profile,t('Member','അംഗം'))
+   action(c,t('Projects','പദ്ധതികൾ'),()=>send(ml?x.WardMal+' പദ്ധതികൾ':x.Ward_Name+' projects'))
+  }else if(kind==='places'){make(c,'strong',x.name||x.kind);make(c,'div',x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward);source(c,'https://www.openstreetmap.org/'+x.osm,'OSM')}
+  else if(kind==='programmes'){make(c,'strong',x[ml?2:1]);make(c,'div',x[ml?4:3]);source(c,x[5])}
+  else{make(c,'strong',x.area+' · '+x.date);make(c,'div',ml?x.ml:x.finding);source(c,x.source)}
+ }
+ function show(r){
+  prev=r;selection=r.rows||[]
+  const bubble=add('');make(bubble,'strong',r.title);make(bubble,'div',r.note);source(bubble,r.source)
+  const list=selection,kind=r.kind
+  let index=0
+  function group(){list.slice(index,index+4).forEach(x=>item(bubble,x,kind));index+=4
+   if(index<list.length){const more=action(bubble,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
+  group();finish(bubble)
+ }
+ function refine(mode){
+  const a=selection
+  if(mode==='docs'||mode==='deadline'){
+   const x=a[0],k=(mode==='docs'?'docs':'deadline')+(ml?'_ml':'');const b=add('');make(b,'strong',ml?x.ml:x.name);make(b,'div',x[k]);guide(b,x);finish(b);return
+  }
+  const rows=mode==='zero'?a.filter(x=>!x.spent_INR):[...a].sort((x,y)=>y.outlay_INR-x.outlay_INR).slice(0,5)
+  show({rows,kind:'projects',title:rows.length+t(' results from the last list',' ഫലങ്ങൾ മുൻ പട്ടികയിൽ നിന്ന്'),note:t('2025–26 · Recorded expenditure alone cannot confirm work status.','2025–26 · ചെലവ് മാത്രം നോക്കി പ്രവൃത്തിയുടെ നില ഉറപ്പിക്കാനാവില്ല.'),source:plan})
+ }
+ function draft(a=selection){
+  const ids=a.map(x=>x.project).join(', ')
+  const text=t('To the Secretary, Kodur Grama Panchayat\n\nPlease provide the available records for FY 2025–26 projects '+ids+'. I request the sanctions, locations, work orders, relevant measurement book pages, bills, completion records and any carry-forward or cancellation decisions. Please omit personal details. Electronic copies are preferred.\n\nName / date / signature','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്\n\n2025–26 വർഷത്തെ '+ids+' എന്നീ നമ്പറുകളിലുള്ള പദ്ധതികളുടെ ലഭ്യമായ അനുമതികൾ, സ്ഥലവിവരം, പ്രവൃത്തി ഉത്തരവുകൾ, അളവുപുസ്തകത്തിലെ ബന്ധപ്പെട്ട പേജുകൾ, ബില്ലുകൾ, പൂർത്തീകരണ രേഖകൾ, തുടർപദ്ധതി അല്ലെങ്കിൽ റദ്ദാക്കൽ തീരുമാനങ്ങൾ എന്നിവയുടെ പകർപ്പുകൾ വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കി ഇലക്ട്രോണിക് രൂപത്തിൽ നൽകണമെന്നപേക്ഷിക്കുന്നു.\n\nപേര് / തീയതി / ഒപ്പ്')
+  const b=add('');make(b,'strong',t('Draft only · nothing sent','കരട് മാത്രം · അയച്ചിട്ടില്ല'));make(b,'p',text)
+  const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
+ }
+ function send(q){
+  q=q.trim();if(!q)return
+  if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
+  add(q,'user');input.value=''
+  if(prev?.kind==='projects'&&selection.length){
+   if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
+   if(/^(zero|only zero|പൂജ്യം|ചെലവ് പൂജ്യം|which of these.*zero)/i.test(q))return refine('zero')
+   if(/^(largest|highest|കൂടിയ|ഏറ്റവും)/i.test(q))return refine('largest')
+   if(/^(how much( was spent| was spent on these| in total)?|total( spent| spending)?|ആകെ( എത്ര)?|എത്ര ചെലവായി)[?.! ]*$/i.test(q)){
+    const amount=selection.reduce((s,x)=>s+x.spent_INR,0)
+    const b=add(t('Reported spent for the previous ','മുൻ പട്ടികയിലെ ')+selection.length+t(' entries · ',' എൻട്രികളുടെ രേഖപ്പെടുത്തിയ ചെലവ് · ')+money(amount)+t('. This is a sum of matches, not a ward allocation.',' . ഇത് വാർഡ് വിഹിതമല്ല.'));source(b,plan);finish(b);return
+   }
+  }
+  if(prev?.kind==='benefits'&&selection.length===1){
+   if(/^(last date|deadline|when( to apply)?|അവസാന തീയതി|എപ്പോൾ)[?.! ]*$/i.test(q))return refine('deadline')
+   if(/^(which documents|what documents( do I need)?|documents|രേഖകൾ|എന്തൊക്കെ രേഖകൾ)[?.! ]*$/i.test(q))return refine('docs')
+  }
+  if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
+  show(ask(D,q,ml?'ml':'en'))
+ }
+ el('#launch').onclick=()=>{if(!prev)options();panel.showModal();input.focus()}
+ el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(!prev)welcome()}
+ el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()
+ el('#send').onclick=()=>send(input.value)
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
+ document.querySelector('#language').addEventListener('click',()=>{ml=document.documentElement.lang==='ml';labels();if(!prev)welcome()})
+ panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
+ labels();welcome()
+}

@@ -1,3 +1,4 @@
+import {mount} from './assistant.mjs'
 import {ask,names,money,plan,gp,sec} from './engine.mjs'
 const $=s=>document.querySelector(s),top=$('#top'),out=$('#results'),D={},esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let ml=localStorage.getItem('ok-lang')==='ml',t=(a,b)=>ml?b:a,map,rows,question=''
@@ -52,7 +53,7 @@ function page(){
  out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
  if(id==='ask'){
  top.innerHTML='<div class=hero><small>'+t('KODUR, MALAPPURAM　 ·　 INDEPENDENT CIVIC SITE','കോഡൂർ, മലപ്പുറം · സർക്കാർ സൈറ്റല്ല')+'</small><h1>'+t('What’s happening in Kodur?','കോഡൂരിൽ എന്താണ് നടക്കുന്നത്?')+'</h1>'+input()+'<div class=chips>'+example()+'</div></div><p>'+t('Search public records by topic, ward or project number. Leave out personal details.','വിഷയം, വാർഡ്, പദ്ധതി നമ്പർ എന്നിവ ഉപയോഗിച്ച് തിരയാം. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')+'</p>'
- $('form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
+ $('#top form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
  if(question){answer(question);return}
  const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
  out.innerHTML=title('Kodur in 2025–26','കോഡൂർ 2025–26')+'<div class=stats>'+[[t('Plan outlay','പദ്ധതി അടങ്കൽ'),money(sum('outlay_INR'))],[t('Reported spending','രേഖപ്പെടുത്തിയ ചെലവ്'),money(sum('spent_INR'))],[t('Projects reporting zero spend','ചെലവ് പൂജ്യമായ പദ്ധതികൾ'),D.projects.filter(x=>!x.spent_INR).length+' / '+D.projects.length]].map(([a,b],i)=>'<a class=stat href="#projects"><small>'+a+'</small><strong>'+b+'</strong>'+(i===2?'<small>'+t('Work status unknown','പ്രവൃത്തി നില വ്യക്തമല്ല')+'</small>':'')+'</a>').join('')+'</div><p>'+link(plan+'#page=24',t('Annual plan · 13 May 2026','വാർഷിക പദ്ധതി · 13 മേയ് 2026'))+' · '+t('Zero expenditure alone cannot establish whether work started.','ചെലവ് പൂജ്യമായാലും പണി തുടങ്ങിയിട്ടില്ലെന്ന് ഉറപ്പിക്കാനാവില്ല.')+'</p>'+title('Find help for your household','സഹായ പദ്ധതികൾ')+'<a href="#benefits">'+t('View all benefit guides','എല്ലാ ആനുകൂല്യങ്ങളും')+' →</a>'+render('benefits',D.benefits.slice(0,3));return
@@ -84,4 +85,4 @@ function page(){
  $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
 }
 document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page()}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-2025-26.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
-try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json');if(!r.ok)throw Error(k);D[k]=await r.json()}));window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.textContent='Could not load records. Reload the page. രേഖകൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.'}
+try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json');if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.textContent='Could not load records. Reload the page. രേഖകൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.'}
