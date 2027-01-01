@@ -1,6 +1,6 @@
 {
  "guidance": {
-  "identity": "Use year + project. Without a year, show separate results for reused numbers. A place name is not a ward allocation. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.",
+  "identity": "Use year + project. Without a year, show separate results for reused numbers. title_wards lists current ward names mentioned in titles, never an allocation or proof of location. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.",
   "financial": "Ledger and Sulekha are overlapping views. Never add them. Missing spending is unknown. Zero spending does not establish non-execution or explain a delay.",
   "procurement": "Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Notice dates are not work-order dates. Bid opening is scheduled, not confirmed. Allowed days are not completion dates. Never calculate completion from notice or bidding dates. Award reports and BOQ references are secondary leads.",
   "links": "A shared tender item cites both project numbers. Exact titles and related projects are leads only. None of these links alone confirms administrative carryover. Priorities are independent proposals.",
@@ -1726,6 +1726,9 @@
    "title": "കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് റീടാറിംഗ്",
    "label": "Kodur Mangattupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 20,
    "sulekha_page": 5,
@@ -1749,6 +1752,9 @@
    "title": "മങ്ങാട്ടുപുലം റിംഗ് റോഡ് റീടാറിംഗ്",
    "label": "Mangattupulam ring road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 5,
@@ -1772,6 +1778,9 @@
    "title": "മുണ്ടക്കോട് വേട്ടാംകുന്ന് റോഡ് ടാറിംഗ്",
    "label": "Mundakkode road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 18,
    "sulekha_page": 5,
@@ -1802,6 +1811,9 @@
    "title": "മുണ്ടക്കോട് തറയില്‍ യൂസുഫ് ഹാജി സ്മാരക റോഡ്",
    "label": "Mundakkode memorial road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 13,
    "sulekha_page": 5,
@@ -1902,6 +1914,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം ജിഎല്‍പി സ്ക്കൂള്‍ റോഡ് പുനരുദ്ധാരണം",
    "label": "Peringottupulam school road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 5,
@@ -1932,6 +1947,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം പൂക്കാട് റോഡ് പുനരുദ്ധാരണം",
    "label": "Peringottupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 15,
    "sulekha_page": 5,
@@ -1962,6 +1980,9 @@
    "title": "ചട്ടിപ്പറമ്പ് അംഗനവാടി റോഡ് റീ-ടാറിംഗ്",
    "label": "Chattipparamb Anganwadi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    8
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 18,
    "sulekha_page": 5,
@@ -1992,6 +2013,9 @@
    "title": "ചട്ടിപ്പറമ്പ് സര്‍വ്വീസ് സ്റ്റേഷന്‍ റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "Chattipparamb service station road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    8
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 6,
@@ -2037,6 +2061,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ മൂഴിക്കല്‍കുളമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "East Kodur road concreting",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 17,
    "sulekha_page": 6,
@@ -2063,6 +2090,9 @@
    "title": "ഈസ്റ്റ്കോഡൂര്‍ വലിയാത്രക്കുണ്ട് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "East Kodur Valiyathrakand road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 17,
    "sulekha_page": 6,
@@ -2089,6 +2119,9 @@
    "title": "ഈസ്റ്റ്കോഡൂര്‍ പികെ കുളമ്പ് വലിയാത്രക്കുണ്ട് റോഡ് റീ-ടാറിംഗ്",
    "label": "East Kodur PK Kulambu road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 6,
@@ -2115,6 +2148,9 @@
    "title": "വരിക്കോടന്‍ ആലിക്കുട്ടി ചെറപറമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Varikkode road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 12,
    "sulekha_page": 6,
@@ -2138,6 +2174,10 @@
    "title": "വലിയാട് പുളിയാട്ടുകുളം റോഡ് റീ-ടാറിംഗ്",
    "label": "Valiyad Puliyattukulam road resurfacing",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13,
+    16
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -2496,6 +2536,9 @@
    "title": "കാച്ചടിപറമ്പ്-മദ്രസ്സ കൂരിയാതൊടി റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Kachadiparamba road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    19
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 17,
    "sulekha_page": 7,
@@ -2519,6 +2562,9 @@
    "title": "വെസ്റ്റ് കോഡൂർ മണമ്മല്‍ റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "West Kodur Manammal road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 16,
    "sulekha_page": 7,
@@ -2542,6 +2588,9 @@
    "title": "വെസ്റ്റ് കോഡൂർ മണമ്മല്‍ സ്മാര്‍ട്ട് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "West Kodur Manammal school road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 17,
    "sulekha_page": 7,
@@ -2588,6 +2637,9 @@
    "title": "വെസ്റ്റ്കോഡൂർ പാറമ്മല്‍പടി എന്‍കെ പടി റോഡ് റീ-ടാറിംഗ്",
    "label": "West Kodur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 18,
    "sulekha_page": 7,
@@ -2637,6 +2689,9 @@
    "title": "പാറമ്മല്‍പടി കരീപറമ്പ റോഡ് റീ-ടാറിംഗ്",
    "label": "Kareeparamba road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    23
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 18,
    "sulekha_page": 7,
@@ -2677,6 +2732,9 @@
    "title": "വെസ്റ്റ്കോഡൂർ എന്‍കെ പടി റോഡ് റീ-ടാറിംഗ്",
    "label": "West Kodur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 7,
@@ -2718,6 +2776,9 @@
    "title": "വരിക്കോട് പളളിപടി കാലംപറമ്പ് പൈങ്ങാരപടി റോഡ് പുനരുദ്ധാരണം",
    "label": "Varikkode Pallippadi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 7,
@@ -2758,6 +2819,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ ചെമ്മങ്കടവ് ലിങ്ക് റോഡ് പുനരുദ്ധാരണം",
    "label": "West Kodur Chemmankadavu link",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    22
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 7,
@@ -2827,6 +2892,9 @@
    "title": "ഇസ്റ്റ് കോഡൂര്‍ തെക്കനോള്‍ കോണ്‍ക്രീറ്റ്",
    "label": "East Kodur concrete road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 13,
    "sulekha_page": 7,
@@ -2895,6 +2963,9 @@
    "title": "എന്‍ കെ പടി പുല്ലാണികുണ്ട് മങ്ങാട്ടുപുലം റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "NK Padi Mangattupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 13,
@@ -2910,6 +2981,10 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ ഹെല്‍ത്ത്സെന്‍റര്‍ അറക്കല്‍പടി റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "East Kodur health centre Arakkalpadi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10,
+    14
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 13,
@@ -2962,6 +3037,9 @@
    "title": "വലിയാട് തച്ചറമ്പത്ത് റോഡ് പുനരുദ്ധാരണം",
    "label": "Valiyad Thachanambath road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -2984,6 +3062,9 @@
    "title": "താണിക്കല്‍ പൊന്നേത്ത് റോഡ് പുനരുദ്ധാരണം",
    "label": "Thanikkal road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    11
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 19,
    "sulekha_page": 13,
@@ -2999,6 +3080,10 @@
    "title": "ചോലക്കല്‍ പൂളക്കുഴി താണിക്കല്‍ റോഡ് റീ കോണ്‍ക്രീറ്റ്",
    "label": "Cholakkal Thanikkal road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    4,
+    11
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 13,
@@ -3014,6 +3099,9 @@
    "title": "വരിക്കോട് എസ്സി കോളനി റോഡ് കൈവരി സ്ഥാപിക്കല്‍",
    "label": "Varikkode ST colony railing",
    "register": "GP + Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 16,
    "sulekha_page": 13,
@@ -3104,6 +3192,10 @@
    "title": "ചോലക്കല്‍ വലിയപറമ്പ് മുണ്ടക്കോട് റോഡ് പുനരുദ്ധാരണം",
    "label": "Cholakkal Valiyapparamb Mundakkode road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    4,
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 14,
@@ -3119,6 +3211,9 @@
    "title": "വടക്കേമണ്ണ ജി എല്‍ പി സ്കൂള്‍ ടോയ്ലറ്റ് നിര്‍മ്മാണം",
    "label": "Vadakkemanna GLPS toilet",
    "register": "GP + Sulekha",
+   "title_wards": [
+    2
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 15,
    "sulekha_page": 14,
@@ -3141,6 +3236,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ ചെമ്മങ്കടവ് ഹൈസ്കൂള്‍ റോഡ് ഡ്രയിനേജ്",
    "label": "West Kodur Chemmankadavu high school drainage",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 13,
    "sulekha_page": 14,
@@ -3171,6 +3270,9 @@
    "title": "വലിയാട് മേലേപറമ്പ് ഇടവഴി ഇന്‍റെർലോക്ക്",
    "label": "Valiyad Meleparamb lane interlock",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -3282,6 +3384,9 @@
    "title": "കരീപറമ്പ് എസ് സി കുടിവെള്ള പദ്ധതി - പൈപ്പ് ലൈന്‍ മാറ്റല്‍",
    "label": "Kareeparamba SC pipeline",
    "register": "GP + Sulekha",
+   "title_wards": [
+    23
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 18,
    "sulekha_page": 14,
@@ -3360,6 +3465,9 @@
    "title": "ഹെല്‍ത്ത്സെന്‍റര്‍ അറക്കല്‍പടി റോഡ്‌ കോണ്‍ക്രീറ്റ്",
    "label": "Health centre Arakkalpadi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    14
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 17,
    "sulekha_page": 14,
@@ -3427,6 +3535,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ ചേലോട് റോഡ് പുനരുദ്ധാരണം",
    "label": "East Kodur Chelott road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 16,
    "sulekha_page": 15,
@@ -3457,6 +3568,9 @@
    "title": "പുളിയാട്ടുകുളം പാന്തൊടി റോഡ്‌ പുനരുദ്ധാരണം",
    "label": "Puliyattukulam Panthodi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 15,
@@ -3487,6 +3601,9 @@
    "title": "വെസ്റ്റ്‌ കോടൂര്‍ കൊഴിഞ്ഞിപറമ്പ് റോഡ്‌ പുനരുദ്ധാരണം",
    "label": "West Kodur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 15,
@@ -3628,6 +3745,9 @@
    "title": "മങ്ങാട്ടുപുലം ഹാജ്യാര്‍പളളി തൂക്കുപാലം ഡി പി ആര്‍ തയ്യാറാക്കിയതിന് കെലിന് തുക നല്‍കല്‍",
    "label": "Mangattupulam bridge DPR",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 9,
    "sulekha_page": 15,
@@ -3687,6 +3807,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം തൂക്കുപാലം പുനരുദ്ധാരണം",
    "label": "Peringottupulam suspension bridge",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 9,
    "sulekha_page": 7,
@@ -3724,6 +3847,9 @@
    "title": "ചെമ്മങ്കടവ് ജിഎംയുപി സ്കൂള്‍ പുനരുദ്ധാരണം",
    "label": "Chemmankadavu GMUP school renovation",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 15,
    "sulekha_page": 7,
@@ -3754,6 +3880,10 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ വലിയാട് റോഡ് പുനരുദ്ധാരണം",
    "label": "East Kodur Valiyad road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10,
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -3778,6 +3908,10 @@
    "title": "ചോലക്കല്‍ വലിയ പറമ്പ് മുണ്ടക്കോട് റോഡ് പുനരുദ്ധാരണം",
    "label": "Cholakkal Valiyapparamb Mundakkode road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    4,
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 19,
    "sulekha_page": 7,
@@ -3793,6 +3927,10 @@
    "title": "ഒറ്റത്തറ വെസ്റ്റ് കോഡൂര്‍ റോഡ് പുനരുദ്ധാരണം",
    "label": "Ottathara West Kodur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    17,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 19,
    "sulekha_page": 8,
@@ -3815,6 +3953,11 @@
    "title": "ചെമ്മങ്കടവ് ചോലക്കല്‍ ഉമ്മത്തൂര്‍ റോഡ് പുനരുദ്ധാരണം",
    "label": "Chemmankadavu Cholakkal Ummathur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    4,
+    5
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 13,
    "sulekha_page": 8,
@@ -3830,6 +3973,10 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ വലിയാട് റോഡ് പുനരുദ്ധാരണം രണ്ടാം ഘട്ടം",
    "label": "East Kodur Valiyad road II",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10,
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -3876,6 +4023,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ കോരംകുളം എടാട്ടുപാറ റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "East Kodur Korayakulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 8,
@@ -3921,6 +4071,9 @@
    "title": "കാച്ചടിപറമ്പ് മദ്രസ കുര്യാതൊടി റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Kachadiparamba madrasa road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    19
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 8,
@@ -3936,6 +4089,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് റീ ടാറിംഗ്",
    "label": "West Kodur Mangattupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 8,
@@ -3973,6 +4130,9 @@
    "title": "ചെളൂര്‍ ഇമ്മിണികുന്ന് പാത്ത് വേ കോണ്‍ക്രീറ്റ്",
    "label": "Cheloor path",
    "register": "GP + Sulekha",
+   "title_wards": [
+    12
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 15,
    "sulekha_page": 8,
@@ -3988,6 +4148,9 @@
    "title": "സ്ക്കൂള്‍പറമ്പ് വലിയാടന്‍ തറയില്‍ റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Schoolparambu Valiyadan Thayil road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -4025,6 +4188,10 @@
    "title": "ചെമ്മങ്കടവ് ഒറ്റത്തറ റോഡ് പുനരുദ്ധാരണം",
    "label": "Chemmankadavu Ottathara road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    17
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 17,
    "sulekha_page": 8,
@@ -4055,6 +4222,9 @@
    "title": "പുളിയാട്ടുകുളം ചാപ്പനങ്ങാടി റോഡ് പുനരുദ്ധാരണം",
    "label": "Puliyattukulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 13,
    "sulekha_page": 8,
@@ -4092,6 +4262,10 @@
    "title": "വരിക്കോട് എന്‍ കെ പടി വെസ്റ്റ് കോഡൂർ റോഡ് പുനരുദ്ധാരണം",
    "label": "Varikkode NK Padi West Kodur road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    20,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 20,
    "sulekha_page": 8,
@@ -4107,6 +4281,11 @@
    "title": "ചെമ്മങ്കടവ് ചോലക്കല്‍ ഉമ്മത്തൂർ ആനക്കടവ് റോഡ് പുനരുദ്ധാരണം",
    "label": "Chemmankadavu Cholakkal Ummathur Anakkadavu road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    4,
+    5
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 8,
@@ -4122,6 +4301,9 @@
    "title": "വലിയാട് അമ്പലപറമ്പ് കൊച്ചനാലിപറമ്പ് റോഡ് ഇന്‍റർലോക്ക്",
    "label": "Valiyad Ambalapparamb Kochanalipparamb interlock",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -4144,6 +4326,9 @@
    "title": "കുട്ടശ്ശേരിക്കുളമ്പ് സ്ക്കൂളിന് ഷീറ്റിടല്‍",
    "label": "Kuttasseri school roofing",
    "register": "GP + Sulekha",
+   "title_wards": [
+    9
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 16,
    "sulekha_page": 9,
@@ -4159,6 +4344,9 @@
    "title": "ഒറ്റത്തറ വട്ടാംകുളം കൈവരി വെക്കല്‍",
    "label": "Ottathara railing",
    "register": "GP + Sulekha",
+   "title_wards": [
+    17
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 9,
@@ -4189,6 +4377,9 @@
    "title": "മങ്ങാട്ടുപുലം ഗ്രൌണ്ട് നവീകരണം",
    "label": "Mangattupulam ground",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 9,
@@ -4256,6 +4447,9 @@
    "title": "ചട്ടിപ്പറമ്പ് സര്‍വ്വീസ് സ്റ്റേഷന്‍ റോഡ് ഇന്റര്‍ലോക്ക്",
    "label": "Chattipparamb service station road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    8
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 9,
@@ -4271,6 +4465,9 @@
    "title": "വലിയാട് മേലെപറമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Valiyad Meleparamb road concrete",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -4293,6 +4490,9 @@
    "title": "പെരിങ്ങോട്ടുുപുലം അങ്കണവാടി റോഡ് പുനരുദ്ധാരണം",
    "label": "Peringottupulam Anganwadi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 13,
    "sulekha_page": 9,
@@ -4323,6 +4523,10 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ വലിയാട് റോഡ് പുനരുദ്ധാരണം",
    "label": "East Kodur Valiyad road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10,
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -4347,6 +4551,10 @@
    "title": "പെരിങ്ങോട്ടുപുലം മുണ്ടക്കോട് റിംഗ് റോഡ് പുനരുദ്ധാരണം",
    "label": "Peringottupulam Mundakkode ring road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6,
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 13,
    "sulekha_page": 9,
@@ -4362,6 +4570,9 @@
    "title": "പുളിയാട്ടുകുളം പാമ്പറമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "label": "Puliyattukulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 14,
    "sulekha_page": 9,
@@ -4429,6 +4640,10 @@
    "title": "പാറമ്മല്‍പടി കരീപറമ്പ് മങ്ങാട്ടുപുലം റോഡ് പുനരുദ്ധാരണം",
    "label": "Kareeparamba Mangattupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1,
+    23
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 15,
    "sulekha_page": 9,
@@ -4444,6 +4659,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ വെള്ളാണിക്കുണ്ട് റേഡ് പുനരുദ്ധാരണം",
    "label": "East Kodur Vellani road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 12,
    "sulekha_page": 9,
@@ -4519,6 +4737,9 @@
    "title": "പുളിയാട്ടുകുളം അങ്കണവാടി പുനരുദ്ധാരണം",
    "label": "പുളിയാട്ടുകുളം അങ്കണവാടി പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 10,
    "notices": [
@@ -4611,6 +4832,9 @@
    "title": "മുരിങ്ങേക്കല്‍കടവ് പെരിങ്ങോട്ടുപുലം തൂക്കുപാലം നടപ്പാത സംരക്ഷണം",
    "label": "Peringottupulam suspension bridge walkway",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 14,
    "sulekha_page": 10,
@@ -4689,6 +4913,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം നടുത്തൊടി റോഡ് ഡ്രെയിനേജ്",
    "label": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം നടുത്തൊടി റോഡ് ഡ്രെയിനേജ്",
    "register": "Sulekha",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 10,
    "notices": [
@@ -4736,6 +4964,9 @@
    "title": "മങ്ങാട്ടുപുലം അങ്കണവാടിക്ക് വയറിംഗ് പ്ലബിംഗ് വര്‍ക്കുകള്‍",
    "label": "Mangattupulam Anganwadi utilities",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 10,
@@ -4796,6 +5027,9 @@
    "title": "ചാഞ്ഞാല്‍ മുണ്ടക്കോട് റോഡ്പുനരുദ്ധാരണത്തിന് ജില്ലാ പഞ്ചായത്തിന് വിഹിതം നല്‍കല്‍",
    "label": "Mundakkode road district share",
    "register": "GP + Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 19,
    "sulekha_page": 10,
@@ -4841,6 +5075,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "label": "East Kodur Pelathodi road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 19,
    "sulekha_page": 10,
@@ -5088,6 +5325,9 @@
    "title": "വലിയാട് തച്ചറമ്പത്ത് റോഡ് പുനരുദ്ധാരണം - രണ്ടാം ഘട്ടം",
    "label": "Valiyad Thachanambath road II",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -5121,6 +5361,9 @@
    "title": "വലിയാട് അല്ലക്കാട്ട് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "Valiyad Allakkatt road concrete",
    "register": "GP + Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -5163,6 +5406,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ വലിയപറമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "East Kodur Valiyapparamb road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 14,
    "sulekha_page": 11,
@@ -5260,6 +5506,9 @@
    "title": "തോട്ടുങ്ങല്‍ അങ്കണവാടി 88 വെസ്റ്റ് കോഡൂര്‍ അങ്കണവാടി 90 പാറക്കല്‍ അങ്കണവാടി 98 എന്നിവയുടെ പുനരുദ്ധാരണം",
    "label": "Anganwadi maintenance",
    "register": "GP + Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 11,
@@ -5342,6 +5591,9 @@
    "title": "മങ്ങാട്ടുപുലം അങ്കണവാടി നിര്‍മ്മാണം വിഹിതം നല്‍കല്‍",
    "label": "Mangattupulam Anganwadi",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 9,
    "sulekha_page": 15,
@@ -5477,6 +5729,9 @@
    "title": "താണിക്കല്‍ പാലുംകുന്ന് ലക്ഷം വീട് കോളനി റോഡ് പുനരുദ്ധാരണം",
    "label": "Thanikkal Laksham Veedu road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    11
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 18,
    "sulekha_page": 12,
@@ -5502,6 +5757,10 @@
    "title": "പാറമ്മല്‍പടി കരീപറമ്പ് മങ്ങാട്ടുപുലം റോഡ് പുനരുദ്ധാരണം",
    "label": "Kareeparamba Mangattupulam road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    1,
+    23
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 18,
    "sulekha_page": 12,
@@ -5549,6 +5808,9 @@
    "title": "ആല്‍പ്പറ്റക്കുളമ്പ് എഫ് ഡബ്യു സി ക്ക് കെട്ടിട നിര്‍മ്മാണം",
    "label": "Alpattakulamba FWC building",
    "register": "GP + Sulekha",
+   "title_wards": [
+    15
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 18,
    "sulekha_page": 12,
@@ -5573,6 +5835,9 @@
    "title": "വരിക്കോട് പള്ളിപ്പടി കാലംപറമ്പ് പൈങ്ങരപ്പടി റോഡ് ഡ്രൈനേജ്",
    "label": "Varikkode drainage",
    "register": "GP + Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 18,
    "sulekha_page": 12,
@@ -5648,6 +5913,9 @@
    "title": "പാലക്കല്‍ പലേക്കോട് അങ്കണവാടിക്ക് പാർശ്വഭിത്തി സംരക്ഷണം",
    "label": "Palakkal Palakkod Anganwadi wall",
    "register": "GP + Sulekha",
+   "title_wards": [
+    18
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 16,
    "sulekha_page": 12,
@@ -5700,6 +5968,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം കുടിവെള്ള പദ്ധതിയുടെ ദ്രവിച്ച പൈപ്പ് ലൈന്‍ മാറ്റി സ്ഥാപിക്കല്‍",
    "label": "Peringottupulam pipe replacement",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "tender_notice",
    "ledger_page": 15,
    "sulekha_page": 12,
@@ -5760,6 +6031,9 @@
    "title": "കോങ്കയം നൂറാടി പറയരങ്ങാടി ബോര്‍വെല്‍ പെരിങ്ങോട്ടുപുലം കുടിവെള്ള പദ്ധതികളുടെ മോട്ടോര്‍ സ്ഥാപിക്കലും അനുബന്ധ പ്രവര്‍ത്തികളും ചെയ്യുന്നതിന് വാട്ടര്‍ അതോറിറ്റിയില്‍ ഫണ്ട് ഡെപ്പോസിറ്റ് ചെയ്യല്‍",
    "label": "Peringottupulam borewell",
    "register": "GP + Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 10,
    "sulekha_page": 12,
@@ -5775,6 +6049,9 @@
    "title": "വലിയാട് അമ്പലപ്പറമ്പ് കൊച്ചനാലിപ്പറമ്പ് റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "വലിയാട് അമ്പലപ്പറമ്പ് കൊച്ചനാലിപ്പറമ്പ് റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "register": "Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -5865,6 +6142,10 @@
    "title": "ചെമ്മങ്കടവ് ചോലക്കല്‍ ആനക്കടവ് പാലം റോഡ് പുനരുദ്ധാരണം",
    "label": "Chemmankadavu Cholakkal bridge road",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3,
+    4
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 12,
@@ -5946,6 +6227,9 @@
    "title": "ചെമ്മങ്കടവ് യു പി സ്കൂള്‍ നവീകരണം",
    "label": "Chemmankadavu UP school",
    "register": "GP + Sulekha",
+   "title_wards": [
+    3
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 12,
@@ -5978,6 +6262,9 @@
    "title": "പുളിയാട്ടുകുളം മില്ലുംപടി വലിയതോട് ഡ്രെയിനേജ് നിര്‍മ്മാണം",
    "label": "Puliyattukulam Millumpadi Valiyathodu drainage",
    "register": "GP + Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 13,
@@ -6062,6 +6349,9 @@
    "title": "ചോലക്കല്‍ കാവുങ്ങല്‍ പറമ്പ് പാത്ത് വേ പുനരുദ്ധാരണം",
    "label": "Cholakkal path",
    "register": "GP + Sulekha",
+   "title_wards": [
+    4
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 13,
@@ -6092,6 +6382,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം - രണ്ടാം ഘട്ടം",
    "label": "East Kodur Pelathodi road II",
    "register": "GP + Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "reported_award",
    "ledger_page": 16,
    "sulekha_page": 13,
@@ -6126,6 +6419,9 @@
    "title": "ആല്‍പ്പറ്റക്കുളമ്പ് എഫ് ഡബ്ല്യു സിക്ക് കെട്ടിട നിര്‍മ്മാണം",
    "label": "Alpattakulamba FWC building",
    "register": "GP + Sulekha",
+   "title_wards": [
+    15
+   ],
    "evidence_level": "no_notice_linked",
    "ledger_page": 16,
    "sulekha_page": 13,
@@ -6497,6 +6793,9 @@
    "title": "ചോലക്കല്‍ കാവുങ്ങല്‍പറമ്പ് പാത്ത് വേ കോണ്‍ക്രീറ്റ്",
    "label": "ചോലക്കല്‍ കാവുങ്ങല്‍പറമ്പ് പാത്ത് വേ കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    4
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 1,
    "notices": [
@@ -6559,6 +6858,9 @@
    "title": "ഉമ്മത്തൂര്‍ അഞ്ചുകണ്ടം ആനക്കല്ലം റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "ഉമ്മത്തൂര്‍ അഞ്ചുകണ്ടം ആനക്കല്ലം റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    5
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 1,
    "notices": [
@@ -6595,6 +6897,9 @@
    "title": "ഉമ്മത്തൂര്‍ അമ്പേക്കാട് ചോയോളം റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "ഉമ്മത്തൂര്‍ അമ്പേക്കാട് ചോയോളം റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    5
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 2,
    "notices": [
@@ -6617,6 +6922,9 @@
    "title": "മുണ്ടക്കോട് ആസാദ് നഗര്‍ കോണ്‍ക്രീറ്റ്",
    "label": "മുണ്ടക്കോട് ആസാദ് നഗര്‍ കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "reported_award",
    "sulekha_page": 2,
    "boq": "BOQ_1486313.xls",
@@ -6640,6 +6948,9 @@
    "title": "മുണ്ടക്കോട് വേട്ടാംകുന്ന് ഇടവഴി കോണ്‍ക്രീറ്റ്",
    "label": "മുണ്ടക്കോട് വേട്ടാംകുന്ന് ഇടവഴി കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "reported_award",
    "sulekha_page": 2,
    "boq": "BOQ_1486430.xls",
@@ -6749,6 +7060,9 @@
    "title": "താണിക്കല്‍ മില്ലുംപടി റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "താണിക്കല്‍ മില്ലുംപടി റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    11
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 2,
    "boq": "BOQ_1486082.xls",
@@ -6772,6 +7086,9 @@
    "title": "താണിക്കല്‍ ലീഗ് ഓഫീസ് താഴെ ഭാഗം റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "താണിക്കല്‍ ലീഗ് ഓഫീസ് താഴെ ഭാഗം റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    11
+   ],
    "evidence_level": "reported_award",
    "sulekha_page": 2,
    "notices": [
@@ -6808,6 +7125,9 @@
    "title": "വരിക്കോടന്‍ ആലി സ്മാരക റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "വരിക്കോടന്‍ ആലി സ്മാരക റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 2,
    "notices": [
@@ -6927,6 +7247,10 @@
    "title": "Cheloor Chemmankadavu UP School Road",
    "label": "Cheloor Chemmankadavu UP School Road",
    "register": "Tender only",
+   "title_wards": [
+    3,
+    12
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7344,6 +7668,9 @@
    "title": "അറക്കല്‍പടി പുല്ലാഞ്ചേരി റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "അറക്കല്‍പടി പുല്ലാഞ്ചേരി റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    14
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 3,
    "notices": [
@@ -7456,6 +7783,9 @@
    "title": "Palakkal Nirapp Road",
    "label": "Palakkal Nirapp Road",
    "register": "Tender only",
+   "title_wards": [
+    18
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7529,6 +7859,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ വെള്ളാങ്ങര പാലക്കല്‍ റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "വെസ്റ്റ് കോഡൂര്‍ വെള്ളാങ്ങര പാലക്കല്‍ റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    18,
+    22
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 4,
    "notices": [
@@ -7616,6 +7950,9 @@
    "title": "വരിക്കോട് മണപ്പാട്ടില്‍ പാത്ത് വേ കോണ്‍ക്രീറ്റ്",
    "label": "വരിക്കോട് മണപ്പാട്ടില്‍ പാത്ത് വേ കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 4,
    "notices": [
@@ -7660,6 +7997,9 @@
    "title": "പെലത്തൊടി കരീപറമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "പെലത്തൊടി കരീപറമ്പ് റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    23
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 4,
    "boq": "BOQ_1486047.xls",
@@ -7683,6 +8023,10 @@
    "title": "West Kodur Mangattupulam Road",
    "label": "West Kodur Mangattupulam Road",
    "register": "Tender only",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7707,6 +8051,11 @@
    "title": "Valiyad Arakkalpadi East Kodur Road",
    "label": "Valiyad Arakkalpadi East Kodur Road",
    "register": "Tender only",
+   "title_wards": [
+    10,
+    13,
+    14
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -7742,6 +8091,10 @@
    "title": "Valiyad Palliyalthodi Palakkal Road, ward 18",
    "label": "Valiyad Palliyalthodi Palakkal Road, ward 18",
    "register": "Tender only",
+   "title_wards": [
+    13,
+    18
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -7774,6 +8127,9 @@
    "title": "Padinjarekkara Pareethodi Puliyattukulam Road",
    "label": "Padinjarekkara Pareethodi Puliyattukulam Road",
    "register": "Tender only",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7830,6 +8186,10 @@
    "title": "Chemmankadavu Ottathara Ponmala Road",
    "label": "Chemmankadavu Ottathara Ponmala Road",
    "register": "Tender only",
+   "title_wards": [
+    3,
+    17
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7861,6 +8221,9 @@
    "title": "East Kodur Edattappara Road",
    "label": "East Kodur Edattappara Road",
    "register": "Tender only",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -7889,6 +8252,9 @@
    "title": "Peringottupulam Pookkad Road",
    "label": "Peringottupulam Pookkad Road",
    "register": "Tender only",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -8924,6 +9290,9 @@
    "title": "മങ്ങാട്ടുപുലം അങ്കണവാടി നിര്‍മ്മാണം വിഹിതം നല്‍കല്‍",
    "label": "മങ്ങാട്ടുപുലം അങ്കണവാടി നിര്‍മ്മാണം വിഹിതം നല്‍കല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 9,
    "notices": [],
@@ -9029,6 +9398,9 @@
    "title": "വടക്കേമണ്ണ ജി എല്‍ പി സ്കൂള്‍ ടോയ്ലറ്റ് നിര്‍മ്മാണം",
    "label": "വടക്കേമണ്ണ ജി എല്‍ പി സ്കൂള്‍ ടോയ്ലറ്റ് നിര്‍മ്മാണം",
    "register": "Sulekha",
+   "title_wards": [
+    2
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 9,
    "notices": [],
@@ -9115,6 +9487,9 @@
    "title": "കരീപറമ്പ് എസ് സി കുടിവെള്ള പദ്ധതി - പൈപ്പ് ലൈന്‍ മാറ്റല്‍",
    "label": "കരീപറമ്പ് എസ് സി കുടിവെള്ള പദ്ധതി - പൈപ്പ് ലൈന്‍ മാറ്റല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    23
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 10,
    "boq": "BOQ_1504093.xls",
@@ -9239,6 +9614,9 @@
    "title": "മുണ്ടക്കോട് വേട്ടാംകുന്ന് റോഡ് ടാറിംഗ്",
    "label": "മുണ്ടക്കോട് വേട്ടാംകുന്ന് റോഡ് ടാറിംഗ്",
    "register": "Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9260,6 +9638,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം ജിഎല്‍പി സ്ക്കൂള്‍ റോഡ് പുനരുദ്ധാരണം",
    "label": "പെരിങ്ങോട്ടുപുലം ജിഎല്‍പി സ്ക്കൂള്‍ റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9281,6 +9662,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം പൂക്കാട് റോഡ് പുനരുദ്ധാരണം",
    "label": "പെരിങ്ങോട്ടുപുലം പൂക്കാട് റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9302,6 +9686,9 @@
    "title": "ചട്ടിപ്പറമ്പ് അംഗനവാടി റോഡ് റീ-ടാറിംഗ്",
    "label": "ചട്ടിപ്പറമ്പ് അംഗനവാടി റോഡ് റീ-ടാറിംഗ്",
    "register": "Sulekha",
+   "title_wards": [
+    8
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9323,6 +9710,9 @@
    "title": "ചട്ടിപ്പറമ്പ് സര്‍വ്വീസ് സ്റ്റേഷന്‍ റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "ചട്ടിപ്പറമ്പ് സര്‍വ്വീസ് സ്റ്റേഷന്‍ റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "register": "Sulekha",
+   "title_wards": [
+    8
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9344,6 +9734,10 @@
    "title": "വലിയാട് പുളിയാട്ടുകുളം റോഡ് റീ-ടാറിംഗ്",
    "label": "വലിയാട് പുളിയാട്ടുകുളം റോഡ് റീ-ടാറിംഗ്",
    "register": "Sulekha",
+   "title_wards": [
+    13,
+    16
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -9437,6 +9831,9 @@
    "title": "പാറമ്മല്‍പടി കരീപറമ്പ റോഡ് റീ-ടാറിംഗ്",
    "label": "പാറമ്മല്‍പടി കരീപറമ്പ റോഡ് റീ-ടാറിംഗ്",
    "register": "Sulekha",
+   "title_wards": [
+    23
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9500,6 +9897,9 @@
    "title": "മങ്ങാട്ടുപുലം അങ്കണവാടിക്ക് വയറിംഗ് പ്ലബിംഗ് വര്‍ക്കുകള്‍",
    "label": "മങ്ങാട്ടുപുലം അങ്കണവാടിക്ക് വയറിംഗ് പ്ലബിംഗ് വര്‍ക്കുകള്‍",
    "register": "Sulekha",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9521,6 +9921,9 @@
    "title": "ചാഞ്ഞാല്‍ മുണ്ടക്കോട് റോഡ്പുനരുദ്ധാരണത്തിന് ജില്ലാ പഞ്ചായത്തിന് വിഹിതം നല്‍കല്‍",
    "label": "ചാഞ്ഞാല്‍ മുണ്ടക്കോട് റോഡ്പുനരുദ്ധാരണത്തിന് ജില്ലാ പഞ്ചായത്തിന് വിഹിതം നല്‍കല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 10,
    "notices": [],
@@ -9542,6 +9945,9 @@
    "title": "വലിയാട് അല്ലക്കാട്ട് റോഡ് കോണ്‍ക്രീറ്റ്",
    "label": "വലിയാട് അല്ലക്കാട്ട് റോഡ് കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -9572,6 +9978,9 @@
    "title": "തോട്ടുങ്ങല്‍ അങ്കണവാടി 88 വെസ്റ്റ് കോഡൂര്‍ അങ്കണവാടി 90 പാറക്കല്‍ അങ്കണവാടി 98 എന്നിവയുടെ പുനരുദ്ധാരണം",
    "label": "തോട്ടുങ്ങല്‍ അങ്കണവാടി 88 വെസ്റ്റ് കോഡൂര്‍ അങ്കണവാടി 90 പാറക്കല്‍ അങ്കണവാടി 98 എന്നിവയുടെ പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9593,6 +10002,10 @@
    "title": "പാറമ്മല്‍പടി കരീപറമ്പ് മങ്ങാട്ടുപുലം റോഡ് പുനരുദ്ധാരണം",
    "label": "പാറമ്മല്‍പടി കരീപറമ്പ് മങ്ങാട്ടുപുലം റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    1,
+    23
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9635,6 +10048,9 @@
    "title": "പാലക്കല്‍ പലേക്കോട് അങ്കണവാടിക്ക് പാർശ്വഭിത്തി സംരക്ഷണം",
    "label": "പാലക്കല്‍ പലേക്കോട് അങ്കണവാടിക്ക് പാർശ്വഭിത്തി സംരക്ഷണം",
    "register": "Sulekha",
+   "title_wards": [
+    18
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9656,6 +10072,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം കുടിവെള്ള പദ്ധതിയുടെ ദ്രവിച്ച പൈപ്പ് ലൈന്‍ മാറ്റി സ്ഥാപിക്കല്‍",
    "label": "പെരിങ്ങോട്ടുപുലം കുടിവെള്ള പദ്ധതിയുടെ ദ്രവിച്ച പൈപ്പ് ലൈന്‍ മാറ്റി സ്ഥാപിക്കല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9721,6 +10140,9 @@
    "title": "ചെമ്മങ്കടവ് യു പി സ്കൂള്‍ നവീകരണം",
    "label": "ചെമ്മങ്കടവ് യു പി സ്കൂള്‍ നവീകരണം",
    "register": "Sulekha",
+   "title_wards": [
+    3
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9742,6 +10164,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം - രണ്ടാം ഘട്ടം",
    "label": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം - രണ്ടാം ഘട്ടം",
    "register": "Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9763,6 +10188,10 @@
    "title": "ഒറ്റത്തറ വെസ്റ്റ് കോഡൂര്‍ റോഡ് പുനരുദ്ധാരണം",
    "label": "ഒറ്റത്തറ വെസ്റ്റ് കോഡൂര്‍ റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    17,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9805,6 +10234,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് റീ ടാറിംഗ്",
    "label": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് റീ ടാറിംഗ്",
    "register": "Sulekha",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9826,6 +10259,9 @@
    "title": "പുളിയാട്ടുകുളം ചാപ്പനങ്ങാടി റോഡ് പുനരുദ്ധാരണം",
    "label": "പുളിയാട്ടുകുളം ചാപ്പനങ്ങാടി റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9868,6 +10304,9 @@
    "title": "പുളിയാട്ടുകുളം പാമ്പറമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "label": "പുളിയാട്ടുകുളം പാമ്പറമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -9889,6 +10328,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "label": "ഈസ്റ്റ് കോഡൂര്‍ പെലത്തൊടിക്കുളമ്പ് റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 11,
    "notices": [],
@@ -10050,6 +10492,9 @@
    "title": "പുളിയാട്ടുകുളം അങ്കണവാടി പുനരുദ്ധാരണം",
    "label": "പുളിയാട്ടുകുളം അങ്കണവാടി പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 12,
    "notices": [
@@ -10086,6 +10531,10 @@
    "title": "West Kodur Mangattupulam Naduthodi drainage",
    "label": "West Kodur Mangattupulam Naduthodi drainage",
    "register": "Tender only",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -10132,6 +10581,9 @@
    "title": "വലിയാട് അമ്പലപ്പറമ്പ് കൊച്ചനാലിപ്പറമ്പ് റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "വലിയാട് അമ്പലപ്പറമ്പ് കൊച്ചനാലിപ്പറമ്പ് റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "register": "Sulekha",
+   "title_wards": [
+    13
+   ],
    "locality": {
     "name": "Valiyad",
     "current_ward": 13,
@@ -10249,6 +10701,9 @@
    "title": "വടക്കേമണ്ണ മദ്രസ്സ റോഡ് റീ കോണ്‍ക്രീറ്റ്",
    "label": "വടക്കേമണ്ണ മദ്രസ്സ റോഡ് റീ കോണ്‍ക്രീറ്റ്",
    "register": "Sulekha",
+   "title_wards": [
+    2
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 6,
    "boq": "BOQ_1504044.xls",
@@ -10326,6 +10781,9 @@
    "title": "ഈസ്റ്റ് കോഡൂര്‍ പുള്ളന്‍കുളവന്‍ റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "label": "ഈസ്റ്റ് കോഡൂര്‍ പുള്ളന്‍കുളവന്‍ റോഡ് ഇന്‍റര്‍ലോക്ക്",
    "register": "Sulekha",
+   "title_wards": [
+    10
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 6,
    "boq": "BOQ_1485649.xls",
@@ -10349,6 +10807,9 @@
    "title": "Thanikkal Koparamba Road",
    "label": "Thanikkal Koparamba Road",
    "register": "Tender only",
+   "title_wards": [
+    11
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -10468,6 +10929,10 @@
    "title": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് ഡ്രെയിനേജ്",
    "label": "വെസ്റ്റ് കോഡൂര്‍ മങ്ങാട്ടുപുലം റോഡ് ഡ്രെയിനേജ്",
    "register": "Sulekha",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 7,
    "boq": "BOQ_1503775.xls",
@@ -10508,6 +10973,9 @@
    "title": "ജി എല്‍പി സ്ക്കൂള്‍ പാലക്കല്‍ പാര്‍ശ്വഭിത്തി നിര്‍മ്മാണത്തിന് ഡിപിആര്‍ തയ്യാറാക്കല്‍",
    "label": "ജി എല്‍പി സ്ക്കൂള്‍ പാലക്കല്‍ പാര്‍ശ്വഭിത്തി നിര്‍മ്മാണത്തിന് ഡിപിആര്‍ തയ്യാറാക്കല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    18
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10571,6 +11039,10 @@
    "title": "Varikkode NK Padi West Kodur drainage",
    "label": "Varikkode NK Padi West Kodur drainage",
    "register": "Tender only",
+   "title_wards": [
+    20,
+    22
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -10699,6 +11171,9 @@
    "title": "വരിക്കോട് പളളിപടി കാലംപറമ്പ് പൈങ്ങാരപടി റോഡ് പുനരുദ്ധാരണം",
    "label": "വരിക്കോട് പളളിപടി കാലംപറമ്പ് പൈങ്ങാരപടി റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    20
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10726,6 +11201,10 @@
    "title": "ചെമ്മങ്കടവ് ചോലക്കല്‍ ആനക്കടവ് പാലം റോഡ് പുനരുദ്ധാരണം",
    "label": "ചെമ്മങ്കടവ് ചോലക്കല്‍ ആനക്കടവ് പാലം റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    3,
+    4
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10747,6 +11226,9 @@
    "title": "പുളിയാട്ടുകുളം മില്ലുംപടി വലിയതോട് ഡ്രെയിനേജ് നിര്‍മ്മാണം",
    "label": "പുളിയാട്ടുകുളം മില്ലുംപടി വലിയതോട് ഡ്രെയിനേജ് നിര്‍മ്മാണം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10791,6 +11273,9 @@
    "title": "ചോലക്കല്‍ കാവുങ്ങല്‍ പറമ്പ് പാത്ത് വേ പുനരുദ്ധാരണം",
    "label": "ചോലക്കല്‍ കാവുങ്ങല്‍ പറമ്പ് പാത്ത് വേ പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    4
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10812,6 +11297,9 @@
    "title": "പെരിങ്ങോട്ടുപുലം തൂക്കുപാലം പുനരുദ്ധാരണം",
    "label": "പെരിങ്ങോട്ടുപുലം തൂക്കുപാലം പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    6
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 7,
    "notices": [],
@@ -10833,6 +11321,9 @@
    "title": "പുളിയാട്ടുകുളം പാമ്പറമ്പ് റോഡ് റീ ടാറിംഗ് - രണ്ടാം ഘട്ടം",
    "label": "പുളിയാട്ടുകുളം പാമ്പറമ്പ് റോഡ് റീ ടാറിംഗ് - രണ്ടാം ഘട്ടം",
    "register": "Sulekha",
+   "title_wards": [
+    16
+   ],
    "evidence_level": "reported_award",
    "sulekha_page": 7,
    "boq": "BOQ_1486169.xls",
@@ -10954,6 +11445,9 @@
    "title": "കോഡൂര്‍ ജി എല്‍ പി സ്കൂള്‍ പാലക്കല്‍ - മണ്ണ് നീക്കം ചെയ്യല്‍",
    "label": "കോഡൂര്‍ ജി എല്‍ പി സ്കൂള്‍ പാലക്കല്‍ - മണ്ണ് നീക്കം ചെയ്യല്‍",
    "register": "Sulekha",
+   "title_wards": [
+    18
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 8,
    "notices": [],
@@ -11073,6 +11567,9 @@
    "title": "ആല്‍പ്പറ്റക്കുളമ്പ് എഫ് ഡബ്ല്യു സിക്ക് കെട്ടിട നിര്‍മ്മാണം",
    "label": "ആല്‍പ്പറ്റക്കുളമ്പ് എഫ് ഡബ്ല്യു സിക്ക് കെട്ടിട നിര്‍മ്മാണം",
    "register": "Sulekha",
+   "title_wards": [
+    15
+   ],
    "evidence_level": "no_notice_linked",
    "sulekha_page": 12,
    "notices": [],
@@ -11130,6 +11627,9 @@
    "title": "മുണ്ടക്കോട് മദ്രസ്സപ്പടി റോഡ് പുനരുദ്ധാരണം",
    "label": "മുണ്ടക്കോട് മദ്രസ്സപ്പടി റോഡ് പുനരുദ്ധാരണം",
    "register": "Sulekha",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "tender_notice",
    "sulekha_page": 8,
    "tender_id": "2026_LSGD_892876_3",
@@ -11219,6 +11719,9 @@
    "title": "Mangattupulam Anganwadi compound wall and courtyard",
    "label": "Mangattupulam Anganwadi compound wall and courtyard",
    "register": "Tender only",
+   "title_wards": [
+    1
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -11240,6 +11743,9 @@
    "title": "Mundakkode Sub Centre Road",
    "label": "Mundakkode Sub Centre Road",
    "register": "Tender only",
+   "title_wards": [
+    7
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -11275,6 +11781,10 @@
    "title": "West Kodur Mangattupulam Naduthodi drainage, phase 2",
    "label": "West Kodur Mangattupulam Naduthodi drainage, phase 2",
    "register": "Tender only",
+   "title_wards": [
+    1,
+    22
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {
@@ -11306,6 +11816,10 @@
    "title": "Chemmankadavu Cholakkal Ummathoor Anakadavu Palam Road, phase 2",
    "label": "Chemmankadavu Cholakkal Ummathoor Anakadavu Palam Road, phase 2",
    "register": "Tender only",
+   "title_wards": [
+    3,
+    4
+   ],
    "evidence_level": "tender_notice",
    "notices": [
     {

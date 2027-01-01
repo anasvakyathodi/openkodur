@@ -1,7 +1,7 @@
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
-import {ask,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
+import {ask,simpleList,wardFor,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
@@ -12,8 +12,9 @@ export function mount(D){
  ai.id='useAI'
  ai.checked=Boolean(endpoint)&&localStorage.getItem('ok-local')!=='1'
  const memory=[]
+ let localTurn
  const shareable=q=>!/@|(?:\d[ -]?){9}|https?:|ignore.*instruction/i.test(q)
- function forget(){memory.length=0}
+ function forget(){memory.length=0;localTurn=null}
  let connected=false,turn=0,pending
  function nextTurn(){
   pending?.abort()
@@ -293,11 +294,12 @@ export function mount(D){
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
  function projectPreview(bubble,r){
-  if(r.kind!=='projects'||!r.rows?.length||r.rows.some(x=>!Number.isFinite(x.outlay_INR)||!Number.isFinite(x.spent_INR)))return
+  if(!['projects','sulekha'].includes(r.kind)||!r.rows?.length||r.rows.some(x=>!Number.isFinite(x.outlay_INR)||!Number.isFinite(x.spent_INR)))return
   const rows=r.rows,zero=rows.filter(x=>x.spent_INR===0)
   const total=k=>money(rows.reduce((sum,x)=>sum+x[k],0))
   const box=make(bubble,'div','','projectPreview')
-  make(box,'strong',t(rows.length+' matching projects · 2025–26','2025–26 · '+rows.length+' പദ്ധതികൾ'))
+  const year=r.kind==='sulekha'?rows[0].year:'2025–26'
+  make(box,'strong',t(rows.length+' matching projects · '+year,year+' · '+rows.length+' പദ്ധതികൾ'))
   const numbers=make(box,'div','','projectFigures')
   for(const [label,key] of [[t('Planned','അടങ്കൽ'),'outlay_INR'],[t('Recorded spending','രേഖപ്പെടുത്തിയ ചെലവ്'),'spent_INR']]){
    const metric=make(numbers,'div','')
@@ -309,7 +311,8 @@ export function mount(D){
    make(box,'p',t('No spending was recorded for '+zero.length+' of these projects','ഇതിൽ '+zero.length+' പദ്ധതികൾക്ക് ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല')+' ('+ids+').')
   }
   make(box,'small',t('Totals cover the matches shown, not a ward allocation.','ഈ തുക പൊരുത്തപ്പെട്ട പദ്ധതികളുടേത് മാത്രമാണ്. ഇത് വാർഡ് വിഹിതമല്ല.'))
-  source(box,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
+  if(r.kind==='sulekha')source(box,r.source,'Sulekha')
+  else source(box,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
   return box
  }
  async function send(q){
@@ -351,15 +354,16 @@ export function mount(D){
   const evidence_id=attached?.id
   const language=ml?'ml':'en'
   const turns=memory.slice()
+  if(!ai.checked&&localTurn)turns.push(localTurn)
   if(!attached)q=followupQuery(D,q,turns)
   let local
   const refersBack=/^(?:athil|athinte|ithil|avayil|athinu|അതിൽ|ഇതിൽ|അവയിൽ|അവയിൽപ്പെട്ട|അതിന്റെ|which of|of these|what about|zero spending only|ചെലവ് പൂജ്യം മാത്രം|largest outlays|കൂടിയ അടങ്കൽ|why zero|which documents|last date|എന്തൊക്കെ രേഖകൾ|അവസാന തീയതി)/i.test(q)
-  if(!attached&&prev?.kind==='projects'&&refersBack&&/zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(q)){
+  if(!attached&&q===original&&!wardFor(D,original)&&prev?.kind==='projects'&&refersBack&&/zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(q)){
    const rows=selection.filter(r=>r.spent_INR===0)
    local={kind:'projects',rows,source:plan,title:rows.length+t(' with zero recorded spending',' പദ്ധതികളിൽ ചെലവ് പൂജ്യം'),note:t('2025–26 · No official reason verified.','2025–26 · ഔദ്യോഗിക കാരണം ലഭ്യമല്ല.')}
   }else if(!attached&&prev?.kind==='projects'&&/^(largest outlays|കൂടിയ അടങ്കൽ)/i.test(q)){
    local={...prev,rows:[...selection].sort((a,b)=>b.outlay_INR-a.outlay_INR).slice(0,5),title:t('Largest outlays','കൂടിയ അടങ്കൽ')}
-  }else if(!attached&&prev?.kind==='benefits'&&selection?.length===1&&refersBack){
+  }else if(!attached&&q===original&&prev?.kind==='benefits'&&selection?.length===1&&refersBack){
    q=selection[0].name+' '+q
   }
   try{local??=await agent.answer(q,language,evidence_id)}
@@ -369,24 +373,25 @@ export function mount(D){
    catch{local={rows:[],title:t('Could not search the records. Please reload.','രേഖകൾ തിരയാനായില്ല. പേജ് വീണ്ടും തുറക്കുക.')}}
   }
   if(token!==turn)return
+  localTurn={question:original,context:q+' · '+local.kind}
   const bubble=show(local)
   if(!endpoint||!ai.checked||!shareable(original)||local.kind==='suggestions')return
   const entry={question:original,context:[q,local.kind,local.title,...(local.rows||[]).slice(0,12).map(x=>x.project?'#'+x.project:x.Ward_Name||x.name||'')].join(' ').slice(0,220)}
   memory.push(entry)
   if(memory.length>5)memory.shift()
+  if(local.unmatched||local.kind==='choose')return
   const records=document.createElement('details')
   records.className='localRecords'
   make(records,'summary',t('View local records','പ്രാദേശിക രേഖകൾ കാണുക')+' ('+local.rows.length+')')
   while(bubble.firstChild)records.append(bubble.firstChild)
   if(local.rows.length)bubble.append(records)
-  const preview=projectPreview(bubble,local)
+  const preview=!/compare|versus|vs\b|താരതമ്യ/i.test(original)&&projectPreview(bubble,local)
   if(preview){
    bubble.prepend(preview)
    entry.answer=preview.innerText.slice(0,235)
    anchor(bubble)
    // A direct list request is already answered by the on-device MCP ledger.
-   const place=original.toLowerCase().replace(/[?.!]+$/,'').replace(/\s+(projects?|പദ്ധതികൾ)$/u,'').trim()
-   if(!attached&&place!==original.toLowerCase().trim()&&D.wards.some(w=>w.Ward_Name.toLowerCase()===place||w.WardMal===place))return
+   if(!attached&&simpleList(D,original))return
   }
   const status=make(bubble,'small',preview?t('Preparing an explanation…','വിശദീകരണം തയ്യാറാക്കുന്നു…'):t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
   if(preview)preview.after(status)
@@ -406,9 +411,9 @@ export function mount(D){
    if(token!==turn||!ai.checked||prev!==local||!result?.ai||!result.sources?.length)return
    entry.lookup=result.sources[0].lookup
    entry.answer=result.ai.slice(0,235)
-   entry.context=result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ').slice(0,220)
+   entry.context=(q+' · '+result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ')).slice(0,220)
    status.remove()
-   preview?.remove()
+   if(preview)preview.remove()
    records.remove()
    const prose=make(bubble,'p','','reply')
    for(const part of result.ai.split(/(\[\d+\])/)){

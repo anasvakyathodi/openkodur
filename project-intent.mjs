@@ -1,3 +1,4 @@
+import {wardFor} from './docs/engine.mjs'
 // Resolve explicit identifiers before asking a model to infer search terms.
 // Never treat a ward, amount, duration or year as a project number.
 export function projectIntent(question,history){
@@ -11,7 +12,7 @@ export function projectIntent(question,history){
  if(mapping)return {name:'project_mappings',arguments:{query:mapping[0]}}
  const trace=/carry.?forward|spill.?over|തുടർപദ്ധതി|zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(question)
  let args=parse(question)
- if(!args&&/^(?:ath|ith|അത|ഇത|when|how much|what about|was it|is it|did it|and |എത്ര|എപ്പോൾ)/i.test(question)&&!/(?:\d|ward|project|പദ്ധതി|വാർഡ്)/i.test(question.replace(/2026[-–/](?:20)?27/,'').trim())&&(!/2026[-–/](?:20)?27/.test(question)||trace)){
+ if(!args&&!/voter|polling|election|member|pension|സ്കൂൾ|വോട്ട|പെൻഷ/i.test(question)&&/^(?:ath|ith|അത|ഇത|when|how much|what about|was it|is it|did it|and |എത്ര|എപ്പോൾ)/i.test(question)&&!/(?:\d|ward|project|പദ്ധതി|വാർഡ്)/i.test(question.replace(/2026[-–/](?:20)?27/,'').trim())&&(!/2026[-–/](?:20)?27/.test(question)||trace)){
   for(const turn of history.slice().reverse()){
    args=parse(turn.question)
    if(args)break
@@ -42,7 +43,7 @@ export function entityIntent(d,question,history){
  }
  const prior=history.at(-1)
  const refers=/^(?:athil|athinte|athinu|athin|athu|ithil|ithu|avayil|അതിൽ|അതിന്റെ|അതിന്|അത്|അവയിൽ|ഇതിൽ|of these|which of them|does it|for it|when was it|what is its|and how|and what|how many of|phone number|ethra vote margin|kazhinja varsham)/iu
- if(prior&&refers.test(q)&&!/(?:ward|വാർഡ്|project|പദ്ധതി|#\d|202[0-9])/.test(q)){
+ if(prior&&!wardFor(d,question)&&refers.test(q)&&!/voter|polling|school|election|member|pension|വോട്ട|പെൻഷ/.test(q)&&!/(?:ward|വാർഡ്|project|പദ്ധതി|#\d|202[0-9])/.test(q)){
   const previous=prior.lookup
   if(previous&&['wards','places','benefits','programmes','evidence','polling_stations','civic','services','elections','budget','accounts','quality','status','sulekha','priorities','project_mappings','workrecords','project_context','followup','projects'].includes(previous.name))
    return previous
@@ -52,16 +53,11 @@ export function entityIntent(d,question,history){
   const rows=d.evidence.filter(x=>x.area.includes('•')&&x.area.toLowerCase().split('•').every(part=>q.includes(part.trim())))
   if(rows.length===1)return {name:'evidence',arguments:{query:rows[0].id}}
  }
- const ward=Number(q.match(/(?:ward|വാർഡ്)\s*(\d{1,2})\b/)?.[1])||d.wards.slice().sort((a,b)=>b.Ward_Name.length-a.Ward_Name.length).find(w=>q.includes(w.Ward_Name.toLowerCase())||q.includes(w.WardMal))?.WardNumber
- if(ward&&ward<=23){
+ const ward=wardFor(d,question)?.WardNumber
+ if(ward){
   if(/suggest|priority|propos|nirdesh|നിർദേശ|നിർദ്ദേശ/.test(q)){
    const locality=d.wards.find(w=>w.WardNumber===ward)?.Ward_Name
    if(locality&&d.priorities.some(x=>x.scope.toLowerCase()===locality.toLowerCase()))return {name:'priorities',arguments:{query:locality}}
-  }
-  const fy=q.match(/202[56][-–/](?:20)?2[67]/)
-  if(fy&&/sulekha|സുലേഖ/.test(q)&&!/project\s*#?\d+/.test(q)){
-   const w=d.wards.find(w=>w.WardNumber===ward)
-   if(w)return {name:'sulekha',arguments:{year:fy[0].startsWith('2026')?'2026-2027':'2025-2026',query:w.WardMal}}
   }
   const election=q.match(/\b(2020|2025)\b/)
   if(election&&/(?:ward|വാർഡ്)/.test(q)&&/electio|jayich|winner|തിരഞ്ഞെടുപ്പ്|ജയിച്ച/.test(q))return {name:'elections',arguments:{ward,year:+election[1]}}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {ask,quality,names,sec,gp,capabilities,limits,stationURL,plan} from './engine.mjs'
+import {ask,mentionsWard,quality,names,sec,gp,capabilities,limits,stationURL,plan} from './engine.mjs'
 
 
 const base='https://anasvakyathodi.github.io/openkodur/'
@@ -25,7 +25,7 @@ const old='2025-2026',current='2026-2027'
 const key=(year,id)=>year+'#'+id
 const indexes=new WeakMap()
 export const guidance={
- identity:'Use year + project. Without a year, show separate results for reused numbers. A place name is not a ward allocation. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.',
+ identity:'Use year + project. Without a year, show separate results for reused numbers. title_wards lists current ward names mentioned in titles, never an allocation or proof of location. Valiyad was Ward 10 in 2020 and is now Ward 13. The Palliyalthodi notice specifies Ward 18.',
  financial:'Ledger and Sulekha are overlapping views. Never add them. Missing spending is unknown. Zero spending does not establish non-execution or explain a delay.',
  procurement:'Use window plus serial to identify a tender item. Repeated notices and shared references are not additional spending. PAC excludes GST and LS. Notice dates are not work-order dates. Bid opening is scheduled, not confirmed. Allowed days are not completion dates. Never calculate completion from notice or bidding dates. Award reports and BOQ references are secondary leads.',
  links:'A shared tender item cites both project numbers. Exact titles and related projects are leads only. None of these links alone confirms administrative carryover. Priorities are independent proposals.',
@@ -85,7 +85,11 @@ export function projectIndex(d){
  for(const p of d.priorities)for(const n of p.projects_2026_27||[])index.get(key(current,n))?.proposals.push({name:p.name,ml:p.ml,scope:p.scope,sources:p.sources})
  for(const x of index.values()){
   const w=x.work
-  if(/valiyad|വലിയാട/i.test(x.label+' '+x.title)){
+  // Keep every place named by a shared work. These IDs describe title
+  // matches only. The legacy locality field carries documented history.
+  const places=d.wards.filter(ward=>mentionsWard(ward,x.label+' '+x.title))
+  if(places.length)x.title_wards=places.map(w=>w.WardNumber)
+  if(x.title_wards?.includes(13)){
    x.locality={name:'Valiyad',current_ward:13,ward_in_2020:10,basis:'title mention only',directory:sec}
    if(x.id===key(current,109))x.locality.notice_ward=18
   }
@@ -101,7 +105,7 @@ export function projectIndex(d){
  return index
 }
 export function mapping(x){
- return {id:x.id,year:x.year,project:x.project,title:x.title,label:x.label,register:x.work?.register,locality:x.locality,evidence_level:x.evidence_level,
+ return {id:x.id,year:x.year,project:x.project,title:x.title,label:x.label,register:x.work?.register,title_wards:x.title_wards,locality:x.locality,evidence_level:x.evidence_level,
   ledger_page:x.ledger?.page,sulekha_page:x.sulekha?.page,tender_id:x.work?.tender_id,boq:x.work?.boq,
   notices:x.work?.notices.map(n=>({window:n.window,serial:n.serial,source:n.source,notice_date:n.notice_date,bid_close_archive:n.bid_close_archive,bid_close_time:n.bid_close_time,scheduled_opening:n.scheduled_opening,opening_time:n.opening_time})),
   links:x.links.map(({id,basis,source,notice,carryover})=>({id,basis,source,notice,carryover})),
@@ -140,6 +144,7 @@ function references(kind,x){
   if(x.ledger_page)add(plan+'#page='+x.ledger_page)
   if(x.sulekha_page)add('https://plan.lsgkerala.gov.in/formulation/Public.aspx')
   add(base+'data/project-mappings.json')
+  if(x.title_wards)add(sec)
  }
  if(kind==='followup'||kind==='sulekha')add('https://plan.lsgkerala.gov.in/formulation/Public.aspx')
  if(kind==='status')add(base+'data/status.json')
@@ -310,10 +315,11 @@ export async function handle(m,get=load,stream={}){
  }
  const q=(a.query||'').trim().toLowerCase(),r=k==='ask'?ask(d,q,a.language,a.evidence_id):{}
  const joined=contextTools.includes(k),kind=r.kind||k
+ const placeFilter=q&&d.wards.find(w=>[w.Ward_Name.toLowerCase(),w.WardMal,'ward '+w.WardNumber,'വാർഡ് '+w.WardNumber].includes(q))
  const matches=x=>{
   if(a.year&&x.year!==a.year||a.project&&x.project!==a.project)return false
   if(!q)return true
-  if(/^(?:valiya+d[u]?|വലിയാട്)$/.test(q))return Boolean(x.locality)
+  if(placeFilter)return x.title_wards?.includes(placeFilter.WardNumber)
   if(/^20(?:25|26)[–-](?:20)?(?:26|27)#\d+$/.test(q))return x.id===q.replace('–','-').replace(/-(\d{2})#/,'-20$1#')
   if(/^#?\d+$/.test(q))return x.project===Number(q.replace('#',''))
   const w=x.work
@@ -322,7 +328,7 @@ export async function handle(m,get=load,stream={}){
   if(/^(?:g\d+|boq_|20\d\d_lsgd_)/.test(q))return false
   return [x.label,x.title,...x.evidence.map(e=>e.id)].some(v=>v?.normalize().toLowerCase().includes(q.normalize()))
  }
- let rows=k==='quality'?quality(d).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)):k==='capabilities'?capabilities(d).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)):joined?[...projectIndex(d).values()].filter(matches):r.rows??(k==='status'?[d.status]:d[k].filter(x=>(!a.year||a.year===x.year)&&(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!a.ward||(x.WardNumber??x.ward)===a.ward)&&(!a.project||x.project===a.project)&&(!a.zero_only||x.spent_INR===0)&&(!a.radius_m||x.pin_m<=a.radius_m)))
+ let rows=k==='quality'?quality(d).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)):k==='capabilities'?capabilities(d).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)):joined?[...projectIndex(d).values()].filter(matches):r.rows??(k==='status'?[d.status]:d[k].filter(x=>(!a.year||a.year===x.year)&&(!q||(placeFilter&&['projects','sulekha','workrecords','followup'].includes(k)?mentionsWard(placeFilter,[x.title,x.short_label,x.title_ml].join(' ')):JSON.stringify(x).toLowerCase().includes(q)))&&(!a.ward||(x.WardNumber??x.ward)===a.ward)&&(!a.project||x.project===a.project)&&(!a.zero_only||x.spent_INR===0)&&(!a.radius_m||x.pin_m<=a.radius_m)))
  const page=rows.slice(o,o+15)
  const mapped=k==='project_mappings'?page.map(mapping):contextual.includes(kind)?page.map(x=>enrich(d,kind,x)):page
  const refs=mapped.map(x=>references(kind,x))

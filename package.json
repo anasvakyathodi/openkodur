@@ -7,5 +7,5 @@
   "bin": {"openkodur":"./docs/openkodur.mjs"},
   "files":["docs/openkodur.mjs","docs/engine.mjs"],
   "engines":{"node":">=20"},
-  "scripts":{"test":"node scripts/test.mjs && node scripts/protocol-test.mjs && node scripts/agent-test.mjs"}
+  "scripts":{"test":"node scripts/test.mjs && node scripts/protocol-test.mjs && node scripts/agent-test.mjs && node scripts/wards-test.mjs"}
 }

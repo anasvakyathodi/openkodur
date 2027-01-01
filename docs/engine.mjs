@@ -2,6 +2,35 @@ export const names=['projects','wards','places','benefits','programmes','evidenc
 export const sec='https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
+// Both the browser and Worker resolve places against the current directory.
+// Older records use legacy chillu spellings and sometimes split compound names.
+const localityText=s=>norm(String(s||'').replace(/വലിയാട്ട/gu,'വലിയാട')).replace(/([ണനരലളക])്‍/g,(_,c)=>'ൺൻർൽൾൿ'['ണനരലളക'.indexOf(c)]).replace(/[‌‍]/g,'').replace(/\s+/g,' ')
+const aliases=new WeakMap()
+export function mentionsWard(w,text){
+ const s=localityText(text)
+ let test=aliases.get(w)
+ if(!test){
+  const en=localityText(w.Ward_Name).split(/\s+/).join('[- ]*')
+  const latin=new RegExp('(?:^|[^a-z])'+en+'(?:il|ile|inte|inu|le|yil|yile)?(?=$|[^a-z])')
+  const ml=localityText(w.WardMal).replace(/്$/,'')
+  test=v=>latin.test(v)||(!/[a-z]/i.test(ml)&&v.includes(ml))
+  aliases.set(w,test)
+ }
+ return test(s)
+}
+export function wardFor(d,text){
+ const s=localityText(text)
+ const n=s.replace(/20\d\d[-–/](?:20)?\d\d/g,'').match(/(?:ward|വാർഡ(?:്|ു)?)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d+)\b|\b(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/)
+ const named=d.wards.find(w=>mentionsWard(w,s))
+ return named||n&&d.wards.find(w=>w.WardNumber===Number(n[1]||n[2]))
+}
+const projectWords=/projects?|padhathi|paddhathi|പദ്ധതി|പ്രോജക്ട്|പ്രോജക്റ്റ്|road|റോഡ|പണി|works?|spend|spent|chelav|ചെലവ|outlay|zero|പൂജ്യ/
+export function simpleList(d,s){
+ const w=wardFor(d,s)
+ if(!w)return false
+ const rest=localityText(s).replace(/[?.!]+$/,'').replace(localityText(w.Ward_Name),'').replace(localityText(w.WardMal),'').replace(/(?:ward|വാർഡ്)\s*#?\s*\d+/,'').trim()
+ return /^(?:projects?|പദ്ധതികൾ|padhathikal|roads?|റോഡുകൾ)$/.test(rest)
+}
 const topics=[
 ['road','road|റോഡ|റോഡ്|റോഡു|റോഡ്‌','road|lane|path|interlock|resurfacing'],
 ['water','water|വെള്ള|ജലജീവ|കുടിവെള|vellam|jjm','water|pipeline|pipe |tap |tank|ജലജീവ'],
@@ -57,6 +86,10 @@ export const limits=['Ask in English or Malayalam. Try a question below. I use p
 export function ask(D,input,lang='auto',evidenceId){
  let q=norm(input).replace(/\bu\b/g,'you'),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
+ const locality=wardFor(D,input)
+ const here=(...labels)=>!locality||mentionsWard(locality,labels.filter(Boolean).join(' '))
+ const noMatches=(url=plan)=>({...result(t('No matching titles for ','പേരിൽ പൊരുത്തം കണ്ടെത്തിയില്ല · ')+(ml?locality.WardMal:locality.Ward_Name),t('This register may omit place names. Try a road name or project number.','എല്ലാ രേഖകളിലും സ്ഥലനാമം ഉണ്ടാകണമെന്നില്ല. റോഡിന്റെ പേരോ പദ്ധതി നമ്പറോ നൽകുക.'),'',[],/2026[-–/](?:20)?27/.test(q)?'https://plan.lsgkerala.gov.in/formulation/Public.aspx':url),unmatched:true})
+ if(!evidenceId&&/(?:ward|വാർഡ്)\s*(?:no\.?|#)?\s*\d+\b/.test(q)&&!locality&&!/2020|2015/.test(q))return {...result(t('Which ward?','ഏത് വാർഡ്?'),t('Check the current ward name or number.','വാർഡ് പേരോ നമ്പറോ പരിശോധിക്കുക.'),'',[],sec),unmatched:true}
  const unavailable=()=>(!evidenceId&&lookup(D,q,t,result))||result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!evidenceId){
   if(/data quality|coverage gaps|what data is missing|missing records|ഏതൊക്കെ വിവരങ്ങൾ ലഭ്യമല്ല|ഡാറ്റ നിലവാരം/.test(q))
@@ -85,7 +118,8 @@ export function ask(D,input,lang='auto',evidenceId){
   }
   const service=[[/akshaya|അക്ഷയ/,'akshaya'],[/veterinary|മൃഗാശുപത്രി/,'vet'],[/village office|വില്ലേജ് ഓഫീ/,'village'],[/\b(?:phc|fhc)\b|health cent|ആരോഗ്യ കേന്ദ്ര|ആരോഗ്യകേന്ദ്ര/,'health'],[/jal jeevan|jjm|ജലജീവ|kwa progress/,'MLP'],[/school|സ്കൂൾ|വിദ്യാലയ/,'school']].find(([re])=>re.test(q))?.[1]
   if(service&&!/near|സമീപ|അടുത്ത|polling|booth|പോളി|project|പദ്ധതി|complaint|പരാതി/.test(q)){
-   const rows=D.services.filter(x=>x.id.startsWith(service)&&(service!=='school'||(!q.includes('valiyad')||x.id==='school-18458')&&(!/chemmankadavu|ചെമ്മങ്കടവ്/.test(q)||x.name.includes('Chemmankadavu'))))
+   const rows=D.services.filter(x=>x.id.startsWith(service)&&here(x.name,x.ml,x.info,x.info_ml))
+   if(locality&&!rows.length)return noMatches('https://anasvakyathodi.github.io/openkodur/data/services.json')
    return result(t('Kodur public services','കോഡൂർ പൊതുസേവനങ്ങൾ'),t('Selected public records. Verify current availability locally.','തിരഞ്ഞെടുത്ത രേഖകൾ. നിലവിലെ സ്ഥിതി നേരിട്ട് ഉറപ്പാക്കുക.'),'services',rows,rows[0]?.source)
   }
   const office=[
@@ -139,7 +173,7 @@ export function ask(D,input,lang='auto',evidenceId){
   return result(t('Official source checks','ഔദ്യോഗിക ഉറവിടങ്ങൾ'),t('Daily checks scheduled at 6:47 am IST. Figures and notices refresh after validation. Benefits, translations and project links require review.','ദിവസവും രാവിലെ 6:47 ന് പരിശോധന നിശ്ചയിച്ചിട്ടുണ്ട്. തുകയും അറിയിപ്പുകളും പരിശോധിച്ച് പുതുക്കും. ആനുകൂല്യങ്ങൾ, പരിഭാഷ, പദ്ധതി ബന്ധങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക പരിശോധന വേണം.'),'programmes',checks.map(([k,v])=>['',k,k,(v.error?'Check failed. Previous data retained. ':'')+'Last successful check '+(v.checked||'—'),(v.error?'പരിശോധന പരാജയപ്പെട്ടു. ':'')+'അവസാന വിജയകരമായ പരിശോധന '+(v.checked||'—'),v.url]))
  }
  if(/priorit|missing projects|development needs|what.*improve|what.*needed|മുൻഗണന|ആവശ്യമായ പദ്ധത|വികസന ആവശ്യം/.test(q)){
-  const a=D.priorities.filter(x=>/valiyad|വലിയാ|ward 13/.test(q)?x.scope==='Valiyad':/panchayat|പഞ്ചായത്ത/.test(q)?x.scope==='Kodur':true)
+  const a=D.priorities.filter(x=>locality?here(x.scope):/panchayat|പഞ്ചായത്ത/.test(q)?x.scope==='Kodur':true)
   return result(t('Development priorities','വികസന മുൻഗണനകൾ'),t('Independent proposals, 1 Jan 2027. Verify local gaps with residents. Numbers refer to related 2026–27 projects.','സ്വതന്ത്ര നിർദേശങ്ങൾ. ആവശ്യങ്ങൾ നേരിട്ട് പരിശോധിക്കുക. നമ്പറുകൾ ബന്ധപ്പെട്ട 2026–27 പദ്ധതികളുടേതാണ്.'),'priorities',a,'https://anasvakyathodi.github.io/openkodur/#priorities')
  }
  const portal='https://plan.lsgkerala.gov.in/formulation/Public.aspx'
@@ -152,22 +186,22 @@ export function ask(D,input,lang='auto',evidenceId){
  const detail=explicit&&(/what happened|status|context|dates?|തീയതി|details|നില|വിവരം|വിശദാംശ|എന്തായി/.test(q)||year||!D.projects.some(p=>p.project===+explicit[1]))
  if((workIntent||id||detail||year&&number&&/\d\/(?:25|26)[-–]/.test(q))&&D.workrecords){
   const ward=q.match(/(?:ward|വാർഡ്)\s*(\d+)/)
-  if(ward&&!/valiyad/.test(q)&&!explicit&&!id)return result(t('Search by place or project','സ്ഥലമോ പദ്ധതി നമ്പറോ നൽകുക'),t('Tender records do not establish complete ward allocations.','ടെൻഡർ രേഖകൾ മുഴുവൻ വാർഡ് വിഹിതവും വ്യക്തമാക്കുന്നില്ല.'))
-  const a=D.workrecords.filter(x=>(!year||x.year===year)&&(id?[x.tender_id,x.boq?.split('.')[0],...x.notices.map(n=>n.window)].some(s=>s?.toLowerCase()===id):number?x.project===+number[1]:x.notices.length)&&(!/valiyad/.test(q)||norm(x.title+' '+x.title_ml).includes('valiyad')))
-  if(!a.length)return unavailable()
+  if(ward&&!explicit&&!id&&!locality)return result(t('Search by place or project','സ്ഥലമോ പദ്ധതി നമ്പറോ നൽകുക'),t('Tender records do not establish complete ward allocations.','ടെൻഡർ രേഖകൾ മുഴുവൻ വാർഡ് വിഹിതവും വ്യക്തമാക്കുന്നില്ല.'))
+  const a=D.workrecords.filter(x=>(!year||x.year===year)&&(id?[x.tender_id,x.boq?.split('.')[0],...x.notices.map(n=>n.window)].some(s=>s?.toLowerCase()===id):number?x.project===+number[1]:x.notices.length)&&here(x.title,x.title_ml))
+  if(!a.length)return locality?noMatches('https://anasvakyathodi.github.io/openkodur/data/workrecords.json'):unavailable()
   if(number&&!id&&!year&&a.length>1)return result(t('Choose the financial year','സാമ്പത്തിക വർഷം തിരഞ്ഞെടുക്കുക'),t('This project number occurs in both years. Check the titles before comparing.','രണ്ടു വർഷത്തിലും ഈ നമ്പറുണ്ട്. പേരുകൾ പരിശോധിക്കുക.'),'workrecords',a)
-  return result(t('Work records','പ്രവൃത്തി രേഖകൾ')+' · '+a.length,t('Reviewed 1 Jan 2027. No signed order, sanctioned itemised estimate or actual completion date verified. Tender periods and reported awards do not prove completion. Filter by year, project number, tender ID or Valiyad.','പരിശോധന 1 ജനുവരി 2027. ഒപ്പിട്ട ഉത്തരവ്, വിശദമായ അംഗീകൃത എസ്റ്റിമേറ്റ്, പൂർത്തിയായ തീയതി എന്നിവ സ്ഥിരീകരിച്ചിട്ടില്ല. ടെൻഡർ കാലാവധിയും കരാർ വിവരവും പൂർത്തീകരണത്തിന് തെളിവല്ല. വർഷം, പദ്ധതി നമ്പർ, ടെൻഡർ നമ്പർ, വലിയാട് എന്നിവ ഉപയോഗിച്ച് തിരയാം.'),'workrecords',a,a[0].notices[0]?.source||a[0].source)
+  return result(t('Work records','പ്രവൃത്തി രേഖകൾ')+' · '+a.length,t('Reviewed 1 Jan 2027. No signed order, sanctioned itemised estimate or actual completion date verified. Tender periods and reported awards do not prove completion. Location matches use titles only, not ward allocations.','പരിശോധന 1 ജനുവരി 2027. ഒപ്പിട്ട ഉത്തരവ്, വിശദമായ അംഗീകൃത എസ്റ്റിമേറ്റ്, പൂർത്തിയായ തീയതി എന്നിവ സ്ഥിരീകരിച്ചിട്ടില്ല. ടെൻഡർ കാലാവധിയും കരാർ വിവരവും പൂർത്തീകരണത്തിന് തെളിവല്ല. പേരിലെ പൊരുത്തം മാത്രം. വാർഡ് വിഹിതമല്ല.'),'workrecords',a,a[0].notices[0]?.source||a[0].source)
  }
  const track=/carry|carried|follow.?up|spill.?over.*2026|തുടർപദ്ധതി|തുടർ പദ്ധതി|സ്പിൽ.*2026/.test(q)
  if(track||(/why|എന്തുകൊണ്ട്|കാരണം/.test(q)&&/zero|പൂജ്യ|ചെലവ|spen|expense|₹0/.test(q))){
-  const a=D.followup.filter(x=>number?x.project===+number[1]:/valiyad|വലിയാ/.test(q)?/Valiyad/i.test(x.short_label):true)
+  const a=D.followup.filter(x=>(!number||x.project===+number[1])&&here(x.short_label,x.title))
   if(!a.length)return unavailable()
   return result(t('Zero spending · '+a.length+' reviewed','ചെലവ് പൂജ്യം · '+a.length+' പരിശോധനകൾ'),t('2025–26 → 2026–27. Matching names alone cannot confirm carryover. No official reason verified. Ask for the revised ID, work order and bill dates.','പേര് മാത്രം കൊണ്ട് തുടർച്ച ഉറപ്പിക്കാനാവില്ല. ഔദ്യോഗിക കാരണം ലഭിച്ചിട്ടില്ല. പുതിയ നമ്പറും പ്രവൃത്തി ഉത്തരവും ബിൽ തീയതികളും ചോദിക്കുക.'),'followup',a,portal)
  }
  if(/2026[-–/](?:20)?27/.test(q)&&!/(budget|ബജറ്റ്|audit)/.test(q)){
-  let a=D.sulekha.filter(x=>x.year==='2026-2027'&&(!number||x.project===+number[1])&&(!/valiyad|വലിയാ/.test(q)||x.title.includes('വലിയാട'))&&(!/zero|പൂജ്യ/.test(q)||!x.spent_INR)&&(!/road|റോഡ/.test(q)||x.title.includes('റോഡ')))
-  if(!a.length)return unavailable()
-  return result('2026–27 · '+a.length+t(' approved projects',' അംഗീകൃത പദ്ധതികൾ'),t('Sulekha · Malayalam titles. Filters cover ID, Valiyad, roads and zero spending only.','സുലേഖ · നമ്പർ, വലിയാട്, റോഡ്, പൂജ്യം ചെലവ് എന്നിവ മാത്രം തിരയാം.'),'sulekha',a,portal)
+  let a=D.sulekha.filter(x=>x.year==='2026-2027'&&(!number||x.project===+number[1])&&here(x.title)&&(!/zero|പൂജ്യ/.test(q)||!x.spent_INR)&&(!/road|റോഡ/.test(q)||x.title.includes('റോഡ')))
+  if(!a.length)return locality?noMatches():unavailable()
+  return result('2026–27 · '+a.length+t(' approved projects',' അംഗീകൃത പദ്ധതികൾ'),t('Sulekha · Malayalam titles. Place names are title matches, not ward allocations.','സുലേഖ · പേരിലെ പൊരുത്തം മാത്രം. വാർഡ് വിഹിതമല്ല.'),'sulekha',a,portal)
  }
  if(/vaya+s|vayass|vayasa|vayodha|vayoja|muthirn|muthass|elderly|older (?:adults|people|residents)|old people|senior|വയോജന|പ്രായമായ|വയസ്സായ|മുതിർന്ന/.test(q)&&!/pension|പെൻഷ/.test(q)){
   const rows=D.benefits.filter(x=>/old age|mandahasam/i.test(x.name))
@@ -197,9 +231,9 @@ export function ask(D,input,lang='auto',evidenceId){
   return result(t('Benefit guide','ആനുകൂല്യങ്ങൾ'),t('Check eligibility and intake with Kodur before applying. Never send documents here.','അപേക്ഷിക്കുന്നതിന് മുമ്പ് പഞ്ചായത്തിൽ ഉറപ്പാക്കുക. ഇവിടെ രേഖകൾ അയക്കരുത്.'),'benefits',a)
  }
  const old=/2020|2015|former|old ward|മുൻ വാർഡ്|പഴയ/.test(q);
- const wn=q.replace(/\b20\d{2}\b/g,'').match(/(?:ward|വാർഡ(?:്|ു)?|വാർഡ്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,2})\b|(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/);
+ const wn=q.replace(/20\d\d[-–/](?:20)?\d\d/g,'').replace(/\b20\d{2}\b/g,'').match(/(?:ward|വാർഡ(?:്|ു)?|വാർഡ്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,2})\b|(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/);
  const no=Number(wn?.[1]||wn?.[2]);
- let w=D.wards.find(x=>q.includes(norm(x.Ward_Name))||q.includes(norm(x.WardMal))||q.includes(norm(x.WardMal).replace(/്$/,'')));
+ let w=D.wards.find(x=>mentionsWard(x,input));
  if(!w&&/valiyad|വലിയാ[ടട്ട]|വലിയാ[ട]്/.test(q))w=D.wards[12];
  if(!w&&/ചേളൂ|ചെളൂ/.test(q))w=D.wards[11];
  if(!w&&/east kodoor|ഈസ്റ്റ് കോഡൂ/.test(q))w=D.wards[9];
@@ -212,7 +246,7 @@ export function ask(D,input,lang='auto',evidenceId){
   return result(year+t(' · Kodur election',' · കോഡൂർ തിരഞ്ഞെടുപ്പ്'),year===2020?t('Historical wards. Sum of candidate votes, not registered electors or turnout.','പഴയ വാർഡുകൾ. സ്ഥാനാർഥികൾക്ക് ലഭിച്ച വോട്ടുകളുടെ ആകെ എണ്ണം. വോട്ടർ പട്ടികയിലെ എണ്ണമോ പോളിങ് ശതമാനമോ അല്ല.'):t('Elected members only. Vote totals and turnout are unavailable here.','തിരഞ്ഞെടുക്കപ്പെട്ട അംഗങ്ങൾ മാത്രം. വോട്ടുകളുടെ എണ്ണവും പോളിങ് ശതമാനവും ലഭ്യമല്ല.'),'elections',rows,rows[0].source)
  }
  if(old&&/electors?|voters?|വോട്ടർ/.test(q))return result(t('Historical roll counts unavailable','പഴയ വോട്ടർ കണക്ക് ലഭ്യമല്ല'),t('The 2020 file gives candidate votes only.','2020 രേഖയിൽ സ്ഥാനാർഥികൾക്ക് ലഭിച്ച വോട്ടുകൾ മാത്രം.'),'',[],D.elections.find(x=>x.year===2020).source)
- if(no===10&&!w&&!old&&!/current|now|ഇപ്പോ|നിലവ/.test(q))return result(t('Which Ward 10?','ഏത് പത്താം വാർഡ്?'),t('Today it is East Kodur. In 2020 it was Valiyad, now Ward 13. Choose a name.','ഇപ്പോൾ ഈസ്റ്റ് കോഡൂർ. 2020ൽ വലിയാട് ആയിരുന്നു. വലിയാട് ഇപ്പോൾ വാർഡ് 13. പേര് തിരഞ്ഞെടുക്കുക.'),'choose',[D.wards[9],D.wards[12]],sec);
+ if(no===10&&!w&&!old&&/^(?:ward|വാർഡ്)\s*10[ ?.]*$/.test(q)&&!/current|now|ഇപ്പോ|നിലവ/.test(q))return result(t('Which Ward 10?','ഏത് പത്താം വാർഡ്?'),t('Today it is East Kodur. In 2020 it was Valiyad, now Ward 13. Choose a name.','ഇപ്പോൾ ഈസ്റ്റ് കോഡൂർ. 2020ൽ വലിയാട് ആയിരുന്നു. വലിയാട് ഇപ്പോൾ വാർഡ് 13. പേര് തിരഞ്ഞെടുക്കുക.'),'choose',[D.wards[9],D.wards[12]],sec);
  if(no&&!w)w=old?(no===10?D.wards[12]:no===8?D.wards[9]:null):D.wards[no-1];
  if(wn&&!w)return unavailable();
  if(w&&no&&no!==w.WardNumber&&!(no===10&&w.WardNumber===13)&&!(no===8&&w.WardNumber===10))return unavailable();
@@ -228,7 +262,7 @@ export function ask(D,input,lang='auto',evidenceId){
  const zero=/zero|no (?:booked )?(?:spend|expend)|unspent|not spent|പൂജ്യ|ചെലവില്ല|ചെലവാകാത്ത|ചെലവഴിക്കാത്ത|ചെലവഴിച്ചിട്ടില്ല|ചെലവ് (?:രേഖപ്പെടുത്താത്ത|ഇല്ല|പൂജ്യം|വരാത്ത|ചെയ്യാത്ത|0)|chelavil|chelavilla/.test(q);
  const num=q.match(/(?:project|പദ്ധതി|പ്രോജക്റ്റ്|പ്രോജക്ട്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,3})(?!\d)|^#?(\d{1,3})$/);
  const ev=/complaint|issue|news|audit|പരാതി|ഓഡിറ്റ്|വാർത്ത|പ്രശ്ന|evidence|tender|ടെൻഡ|jjm|ജലജീവ|flood|പ്രളയ|വെള്ളപ്പൊക്ക|ക്ഷാമ/.test(q);
- const spending=/project|പദ്ധതി|പദ്ധതിക|ചെലവ|ഫണ്ട്|പണം|പണി|വികസന|spen|fund|allocat|budget|ബജറ്റ്|works|plan|chelav|padhathi/.test(q);
+ const spending=projectWords.test(q)||/project|പദ്ധതി|പദ്ധതിക|ചെലവ|ഫണ്ട്|പണം|പണി|വികസന|spen|fund|allocat|budget|ബജറ്റ്|works|plan|chelav|padhathi/.test(q);
  if(/population|ജനസംഖ്യ/.test(q))return w?result(t('Current ward population unavailable','നിലവിലെ വാർഡ് ജനസംഖ്യ ലഭ്യമല്ല'),t('Voters do not represent all residents.','വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയ്ക്ക് തുല്യമല്ല.')):result(t('45,472 residents in 2011','2011ൽ 45,472 പേർ'),t('Kodur panchayat · historical population','കോഡൂർ പഞ്ചായത്ത് · പഴയ ജനസംഖ്യ'),'',[],gp);
  if(/my ward|എന്റെ വാർഡ/.test(q)&&!w)return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));
  if(/2026[-–/]27|2026[-–/]2027|2024[-–/]25|2023[-–/]24/.test(q)&&!ev){
@@ -245,14 +279,15 @@ export function ask(D,input,lang='auto',evidenceId){
  const near=w?.WardNumber===13&&/near|അടുത്ത|സമീപ/.test(q)
  const a=D.places.filter(x=>(near?x.pin_m<=1000:!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name))).sort((a,b)=>a.pin_m-b.pin_m);
  return result(a.length+t(' mapped places',' സ്ഥലങ്ങൾ'),(near?t('Within 1 km, including nearby wards. ','ഒരു കിലോമീറ്ററിനുള്ളിൽ, സമീപ വാർഡുകൾ ഉൾപ്പെടെ. '):'')+t('Straight-line metres from the Valiyad pin. Coverage is incomplete.','വലിയാട് പിൻ മുതൽ നേർരേഖാ ദൂരം. പട്ടിക അപൂർണം.'),'places',a,'https://www.openstreetmap.org/copyright')}
- let match=x=>!w||new RegExp('\\b'+w.Ward_Name+'\\b','i').test(x);
+ let match=x=>!w||mentionsWard(w,x);
  if(ev){let a=D.evidence.filter(x=>match(x.area)&&(!rx||rx.test(x.finding+' '+x.ml)));return result(a.length+t(' dated records',' രേഖകൾ'),t('Check dates and current status. These are selected reports.','തീയതിയും ഇപ്പോഴത്തെ സ്ഥിതിയും പരിശോധിക്കുക. തിരഞ്ഞെടുത്ത റിപ്പോർട്ടുകൾ മാത്രം.'),'evidence',a)}
  if(!topic&&!spending&&!zero&&!num&&!w)return unavailable();
  if(/budget|ബജറ്റ്/.test(q)&&!w&&!num&&!/2025/.test(q))return result(t('2026–27 budget','2026–27 ബജറ്റ്'),t('Estimates only.','പ്രതീക്ഷിത തുക മാത്രം.'),'evidence',D.evidence.filter(x=>x.date==='2026–27'));
  if(!w&&!num&&!zero&&spending&&!topic&&!/kodur|കോഡൂ|panchayat|മൊത്ത|എത്ര|total|all projects|^projects?$|plan expenditure|2025|എല്ലാ/.test(q))return unavailable();
  if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|\bpending|stolen/.test(q))return unavailable();
  let a=D.projects.filter(p=>num?p.project===Number(num[1]||num[2]):match(p.short_label)&&(!rx||rx.test(p.short_label))&&(!zero||!p.spent_INR));
- if(!a.length)return unavailable();
+ if(!a.length&&locality&&zero&&!num&&D.projects.some(p=>match(p.short_label)&&(!rx||rx.test(p.short_label))))return {...result(t('No matching zero-spending entries','പൊരുത്തപ്പെട്ട പദ്ധതികളിൽ പൂജ്യം ചെലവുള്ളവ ഇല്ല'),t('2025–26 · Place-name matches only.','2025–26 · പേരിലെ പൊരുത്തം മാത്രം.'),'projects',[],plan),unmatched:true}
+ if(!a.length)return locality&&!num?noMatches():unavailable();
  let spent=a.reduce((s,p)=>s+p.spent_INR,0),planned=a.reduce((s,p)=>s+p.outlay_INR,0);
  const title=num?'#'+a[0].project+' · '+money(spent)+t(' spent',' ചെലവ്'):a.length+t(zero?' projects with zero booked expenditure':' matching projects',zero?' പദ്ധതികളിൽ ചെലവ് പൂജ്യം':' പദ്ധതികൾ');
  let note='2025–26 · '+hint+(w&&!num?t('Place-name matches only. The report gives no ward total. ','പേരുള്ള പദ്ധതികൾ മാത്രം. വാർഡിന്റെ മൊത്തം തുക റിപ്പോർട്ടിലില്ല. '):t('Planned ','അടങ്കൽ ')+money(planned)+t(' · spent ',' · ചെലവ് ')+money(spent)+'. ')+(zero||!spent?t('A zero entry does not prove work never started.','പൂജ്യം ചെലവ് എന്നത് പണി തുടങ്ങിയില്ല എന്നതിന് തെളിവല്ല.'):'');
@@ -334,27 +369,56 @@ export function quality(d){
 // Only the lookup is carried forward. Answers always come from a fresh read.
 export function followupQuery(d,input,turns){
  if(!turns?.length)return input
- const q=norm(input)
- const wards=[...d.wards].sort((a,b)=>b.Ward_Name.length-a.Ward_Name.length)
- const place=s=>wards.find(w=>s.includes(norm(w.Ward_Name))||s.includes(norm(w.WardMal).replace(/്$/,''))||new RegExp('(?:ward|വാർഡ്)\\s*'+w.WardNumber+'\\b').test(s))
- if(place(q)||/panchayat|all wards|പഞ്ചായത്ത്|എല്ലാ വാർഡ/.test(q))return input
- const prior=turns.slice(-5).reverse().map(t=>norm((t.question||'')+' '+(t.context||'')))
- const recent=prior[0]
- const subject=prior.find(s=>place(s))
- const ward=subject&&place(subject)
- const year=s=>/2026[-–/](?:20)?27/.test(s)?'2026-27':/2025[-–/](?:20)?26/.test(s)?'2025-26':''
- const fy=year(q)||year(prior.find(s=>year(s))||'')
- const project=/project|പദ്ധതി|road|പണി|ചെലവ്|spend|#\d+|zero|പ്രവൃത്തി|റോഡ/
- if(project.test(recent)){
-  const number=q.match(/(?:^|\s|#)(\d{1,3})(?=\s|$|[?.,])/)
-  if(number&&!/ward|വാർഡ/.test(q))return (fy||'2025-26')+' project '+number[1]
-  if(ward&&/zero|chelavilla|poojy|പൂജ്യ|ചെലവില്ല|no (?:spending|expense)|unspent/.test(q))
-   return ward.Ward_Name+' zero spending'+(fy==='2026-27'?' '+fy:'')
-  if(ward&&/^(?:and |what about |പിന്നെ )?202[56][-–/]/.test(q))return ward.Ward_Name+' projects '+fy
+ const q=norm(input),latest=turns.at(-1)
+ const current=wardFor(d,input)
+ const last=norm([latest.question,latest.lookup?.arguments?.query,latest.context].filter(Boolean).join(' '))
+ // Read the question and lookup, never a generated answer or a list of
+ // possible wards. A new subject terminates the previous ward scope.
+ const contextual=/^(?:ath|ith|avide|avayil|അത|ഇത|അവി|അവയിൽ|and |of these|which |what about|how much|how many|total|എത്ര|ആകെ|zero|largest|women|men\b|202[56][-–/])/
+ let previous
+ for(const turn of turns.slice(-5).reverse()){
+  const text=norm(turn.question||'')
+  if(/panchayat|all wards|പഞ്ചായത്ത്|എല്ലാ വാർഡ/.test(text))break
+  previous=wardFor(d,turn.question)||d.wards.find(w=>w.WardNumber===turn.lookup?.arguments?.ward)||wardFor(d,turn.lookup?.arguments?.query||'')||wardFor(d,(turn.context||'').split(' · ')[0])
+  if(previous||!contextual.test(text))break
  }
- if(ward&&/vot|elector|വോട്ട/.test(recent)&&/women|female|male|men\b|gender|സ്ത്രീ|പുരുഷ|പെൺ|penn|aanungal|വനിത/.test(q))return ward.Ward_Name+' voters'
+ const ward=current||previous
+ const year=s=>/2026[-–/](?:20)?27/.test(s)?'2026-27':/2025[-–/](?:20)?26/.test(s)?'2025-26':''
+ const fy=year(q)||year(last)
+ if(/panchayat|all wards|പഞ്ചായത്ത്|എല്ലാ വാർഡ|2020|2015/.test(q))return input
+ const projects=projectWords.test(last)||/sulekha|#\d+/.test(last)
+ const voters=/vot|elector|വോട്ട/.test(last)
+ const pointer=contextual.test(q)||/^(?:athil|athinte|ithil|athinu|athu|അതിൽ|അതിന്റെ|ഇതിൽ|അവയിൽ|and |of these|which of|what about|how much|total|എത്ര|ആകെ|അതോ|പിന്നെ|zero|largest|women|men\b)/.test(q)
+ if(!current&&projects&&!/voters?|polling|election|member|pension|budget|school code|വോട്ട|പെൻഷ/.test(q)){
+  const number=q.match(/(?:^|\s|#)(\d{1,3})(?=\s|$|[?.,])/)
+  if(number&&!/ward|വാർഡ|top |first |days|lakhs?|%/.test(q)&&(pointer||/^#?\d+[?.!]*$/.test(q)))
+   return (fy||'2025-26')+' project '+number[1]
+ }
+ if(ward){
+  const place=ward.Ward_Name
+  if(!current&&!/2020|register|voter id|enrol|election/.test(q)){
+   if(/voters?|electors?|വോട്ടർമാർ|വോട്ടർ എണ്ണം/.test(q))return place+' voters'
+   if(/polling|booths?|പോളി|ബൂത്ത്/.test(q))return place+' polling stations'
+   if(/ward member|member aara|മെമ്പർ|പ്രതിനിധി/.test(q))return place+' member'
+  }
+  const topic=topics.find(t=>new RegExp(t[1]).test(q))||topics.find(t=>new RegExp(t[1]).test(norm(latest.question)))
+  const zero=/zero|chelavilla|poojy|പൂജ്യ|ചെലവില്ല|no (?:spending|expense)|unspent/
+  const list=[place,topic?.[0],zero.test(q)||(!year(q)&&zero.test(last))?'zero':'','projects',fy].filter(Boolean).join(' ')
+  const changing=current&&(/^(?:what about|how about|and |pinne |പിന്നെ|അപ്പൊ)/.test(q)||q===norm(place)||q===norm(ward.WardMal)||/^(?:ward|വാർഡ്)\s*\d+[?.! ]*$/.test(q))
+  if(changing&&!projectWords.test(q)&&!/voters?|member|polling|school|election|benefit|pension/.test(q)){
+   if(voters)return place+' voters'
+   if(/booth|polling|ബൂത്ത്/.test(last))return place+' polling stations'
+   if(projects)return list
+  }
+  if(!current&&voters&&/women|female|male|men\b|gender|സ്ത്രീ|പുരുഷ|പെൺ|penn|aanungal|വനിത/.test(q))return place+' voters'
+  if(!current&&projects&&(pointer||year(q)||zero.test(q))&&!/why|reason|കാരണം|pension|scheme|benefit|election/.test(q)){
+   if(zero.test(q)||year(q)||/paisa|kooduthal|ettavum|highest|amount|budgeted|ഏറ്റവും|roads?|റോഡ|total|spent|chelav|ചെലവ|ആകെ|largest|കൂടിയ/.test(q))return list
+  }
+  if(!current&&/^(?:and |what about |athil |avide |അവിടെ |അതിൽ )?(?:voters?|electors?|member|booths?|polling stations?|projects?|roads?|വോട്ടർമാർ|മെമ്പർ|പദ്ധതികൾ|റോഡുകൾ)[?.! ]*$/.test(q))
+   return place+' '+q
+ }
  if(/document|deadline|apply|last date|രേഖകൾ|അപേക്ഷ|avasana|rekha|എങ്ങനെ/.test(q)){
-  const scheme=d.benefits.find(b=>recent.includes(norm(b.name))||recent.includes(norm(b.ml)))
+  const scheme=d.benefits.find(b=>last.includes(norm(b.name))||last.includes(norm(b.ml)))
   if(scheme&&!/pension|പെൻഷ|scheme/.test(q))return scheme.name+' '+q
  }
  return input
