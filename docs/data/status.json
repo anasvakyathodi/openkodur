@@ -2,66 +2,6 @@
  "snapshot": "2027-01-01",
  "documents": [
   {
-   "name": "Annual plans • Report.pdf",
-   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
-   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • Kodur-gp-24-25.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-23-24.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • Kodur-GP-22-23.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-21-22.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-20-21.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-19-20.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-18-19.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • kodur-17-18.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • Kodur16-17.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
-   "name": "Audits • Kodur15-16.pdf",
-   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
-   "status": "Source document · verify dates"
-  },
-  {
    "name": "Kodur tender · G290977/2026 · AE_public Work",
    "url": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf",
    "status": "Tender notice · verify award and completion separately"
@@ -160,154 +100,102 @@
    "name": "Kodur tender · G270609/2026 · Waste Bin Supply_AS_Kodur",
    "url": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=270609&lbid=949&filename=G270609_2026.pdf",
    "status": "Tender notice · verify award and completion separately"
+  },
+  {
+   "name": "Annual plans • Report.pdf",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur-gp-24-25.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-23-24.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur-GP-22-23.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-21-22.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-20-21.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-19-20.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-18-19.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-17-18.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur16-17.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur15-16.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Annual financial statements • Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Annual financial statements • RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Annual financial statements • Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Annual financial statements • Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+   "status": "Source document · verify dates"
   }
  ],
  "checks": {
-  "Ward roll": {
-   "url": "https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
-   "attempt": "2027-01-01T17:08+05:30",
-   "changed": "2027-01-01T16:43+05:30",
-   "hash": "3f7d9cfce79fa5828d5bca0207898ec9f1eaa811b17f556791ba6cbd95fb4d9d",
-   "checked": "2027-01-01T17:08+05:30",
-   "documents": []
-  },
-  "Plan ledger": {
-   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:43+05:30",
-   "hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
-  },
-  "Annual plans": {
-   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/annual-plan",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "e02996a19582fd6e13dfc71dea8b6ab2e2b17803038ceb08e8916e8362c8cc94",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": [
-    {
-     "name": "Annual plans • Report.pdf",
-     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
-     "status": "Source document · verify dates"
-    }
-   ]
-  },
-  "Budgets": {
-   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/budget-report",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "3f7e6a9df95d14fd723298c1363935b33a395b3bdbd0bc70b50516b67f0bad88",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": [
-    {
-     "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
-     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
-     "status": "Source document · verify dates"
-    }
-   ]
-  },
-  "Audits": {
-   "url": "https://ksad.kerala.gov.in/en/3726-2/",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "79234ee6296b4f79a83d396eb33da082ca6bb90540f6434c8f0cc1c853018373",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": [
-    {
-     "name": "Audits • Kodur-gp-24-25.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-23-24.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • Kodur-GP-22-23.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-21-22.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-20-21.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-19-20.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-18-19.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • kodur-17-18.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • Kodur16-17.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
-     "status": "Source document · verify dates"
-    },
-    {
-     "name": "Audits • Kodur15-16.pdf",
-     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
-     "status": "Source document · verify dates"
-    }
-   ]
-  },
-  "District notices": {
-   "url": "https://malappuram.nic.in/en/notice_category/announcements/",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
-  },
-  "District jobs": {
-   "url": "https://malappuram.nic.in/en/notice_category/recruitment/",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
-  },
-  "Benefits guide": {
-   "url": "https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "6f6a00073906f4a16d02481ae0c79df5fd415db5f5a22b00bba278217d2f2906",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
-  },
-  "District benefits": {
-   "url": "https://malappuram.nic.in/en/social-justice-department/",
-   "attempt": "2027-01-01T17:05+05:30",
-   "changed": "2027-01-01T16:42+05:30",
-   "hash": "c2338cb0b3a6ef5cefc115bff6ad481defc25cf5135a2cafb153bab98eaccb01",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
-  },
-  "Sulekha 2026–27": {
-   "url": "https://plan.lsgkerala.gov.in/formulation/Public.aspx",
-   "attempt": "2027-01-01T17:05+05:30",
-   "checked": "2027-01-01T17:05+05:30",
-   "documents": []
+  "Polling stations": {
+   "url": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+   "attempt": "2027-01-01T18:26+05:30",
+   "checked": "2027-01-01T18:16+05:30",
+   "changed": "2027-01-01T18:16+05:30",
+   "hash": "3fede9698688d80d6ef295bfd1e1397016da7e1047b560f47658cd2f03c6909e",
+   "documents": [],
+   "error": "Check failed • URLError"
   },
   "Kodur tenders": {
    "url": "https://tender.lsgkerala.gov.in/pages/displayTender.php?a=0&nameDist=10.0&namelbtype=5.0&namelocalbody=949&Start=1&Index=0",
-   "attempt": "2027-01-01T17:51+05:30",
-   "checked": "2027-01-01T17:51+05:30",
+   "attempt": "2027-01-01T18:26+05:30",
+   "checked": "2027-01-01T18:26+05:30",
    "changed": "2027-01-01T17:51+05:30",
    "hash": "bb18656d8c6299fca800cb36a46f8449f8b31162cee231de5196cb817b69ee3b",
    "documents": [
@@ -413,18 +301,256 @@
     }
    ]
   },
-  "Polling stations": {
-   "url": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
-   "attempt": "2027-01-01T18:16+05:30",
-   "checked": "2027-01-01T18:16+05:30",
-   "changed": "2027-01-01T18:16+05:30",
-   "hash": "3fede9698688d80d6ef295bfd1e1397016da7e1047b560f47658cd2f03c6909e",
+  "Ward roll": {
+   "url": "https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:43+05:30",
+   "hash": "3f7d9cfce79fa5828d5bca0207898ec9f1eaa811b17f556791ba6cbd95fb4d9d",
+   "checked": "2027-01-01T17:08+05:30",
+   "documents": [],
+   "error": "Check failed • URLError"
+  },
+  "Plan ledger": {
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:43+05:30",
+   "hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Annual plans": {
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/annual-plan",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "e02996a19582fd6e13dfc71dea8b6ab2e2b17803038ceb08e8916e8362c8cc94",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": [
+    {
+     "name": "Annual plans • Report.pdf",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "Budgets": {
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/budget-report",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "3f7e6a9df95d14fd723298c1363935b33a395b3bdbd0bc70b50516b67f0bad88",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": [
+    {
+     "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "Audits": {
+   "url": "https://ksad.kerala.gov.in/en/3726-2/",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "79234ee6296b4f79a83d396eb33da082ca6bb90540f6434c8f0cc1c853018373",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": [
+    {
+     "name": "Audits • Kodur-gp-24-25.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-23-24.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur-GP-22-23.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-21-22.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-20-21.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-19-20.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-18-19.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-17-18.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur16-17.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur15-16.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "District notices": {
+   "url": "https://malappuram.nic.in/en/notice_category/announcements/",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "District jobs": {
+   "url": "https://malappuram.nic.in/en/notice_category/recruitment/",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Benefits guide": {
+   "url": "https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "6f6a00073906f4a16d02481ae0c79df5fd415db5f5a22b00bba278217d2f2906",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "District benefits": {
+   "url": "https://malappuram.nic.in/en/social-justice-department/",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "c2338cb0b3a6ef5cefc115bff6ad481defc25cf5135a2cafb153bab98eaccb01",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Annual financial statements": {
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/annual-financial-statement",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T18:26+05:30",
+   "hash": "dfc87378fdca0e5e230b3d6cebbb45345d74bb8f8329081d834d925ab70e9458",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": [
+    {
+     "name": "Annual financial statements • Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Annual financial statements • RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Annual financial statements • Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Annual financial statements • Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "Profile school-18458": {
+   "url": "https://sametham.kite.kerala.gov.in/18458",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T18:26+05:30",
+   "hash": "4a304dc461c74e5a3c056f1dcf94ec123d907efb6c7d616ef47ed5b5ee818e3e",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Profile school-18435": {
+   "url": "https://sametham.kite.kerala.gov.in/18435",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T18:26+05:30",
+   "hash": "9aa43293abc48955fe90abd8160598413b53ffdaa3f8531a5637e11d41aada54",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Profile school-18471": {
+   "url": "https://sametham.kite.kerala.gov.in/18471",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T18:26+05:30",
+   "hash": "656aacc99748c1257697a6d0868752b218b029e1998d1d318406f6884605bc6f",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Profile school-18080": {
+   "url": "https://sametham.kite.kerala.gov.in/18080",
+   "attempt": "2027-01-01T18:26+05:30",
+   "changed": "2027-01-01T18:26+05:30",
+   "hash": "17568c4a59ab1b94a2cfda6c16ce9df35190539c724436e181a0e3fd87ec32d4",
+   "checked": "2027-01-01T18:26+05:30",
+   "documents": []
+  },
+  "Profile MLPJJM09219072P1": {
+   "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/3b5f657f49a25ad6dae77d4e048d1003hYiJeYY",
+   "attempt": "2027-01-01T18:26+05:30",
+   "error": "Check failed • URLError"
+  },
+  "Profile MLPJJM09219072P2": {
+   "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/30875cf3491d376f2b9815c231b3e1a5hoeEe4M",
+   "attempt": "2027-01-01T18:26+05:30",
+   "error": "Check failed • URLError"
+  },
+  "Profile MLPJJM09219072P3": {
+   "url": "https://pask.kwa.kerala.gov.in/project/profile/reference/ad01564d8f0f4da5627726cc96f717d6hoeEe4c",
+   "attempt": "2027-01-01T18:26+05:30",
+   "error": "Check failed • URLError"
+  },
+  "Sulekha 2026–27": {
+   "url": "https://plan.lsgkerala.gov.in/formulation/Public.aspx",
+   "attempt": "2027-01-01T18:26+05:30",
+   "checked": "2027-01-01T18:26+05:30",
    "documents": []
   }
  },
  "plan_hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
- "checked": "2027-01-01T17:05+05:30",
+ "checked": "2027-01-01T18:26+05:30",
  "history": [
+  {
+   "name": "Annual financial statements • Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Trial_Balance_2024-25_boad_24-06-2025-0.5326840741032074%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a795e9a7d1597d54ac07f9abf8a2389821c81a66bf34ee1fa394e444cc25fd4e",
+   "status": "Source document · verify dates",
+   "first": "2027-01-01T18:26+05:30",
+   "baseline": false
+  },
+  {
+   "name": "Annual financial statements • RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/RP_2024-2025_1115%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22RP_2024-2025_1115%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2752ac94bba3b927158a950c5f6865e13a4b05f2822af0b41e2822e243967595",
+   "status": "Source document · verify dates",
+   "first": "2027-01-01T18:26+05:30",
+   "baseline": false
+  },
+  {
+   "name": "Annual financial statements • Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf?response-content-disposition=attachment%3B%20filename%3D%22Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=fe079db77cae389dae1c353920c98c19ec52905233d7d14accb0bef0637cae45",
+   "status": "Source document · verify dates",
+   "first": "2027-01-01T18:26+05:30",
+   "baseline": false
+  },
+  {
+   "name": "Annual financial statements • Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf?response-content-disposition=attachment%3B%20filename%3D%22Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf%22&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATAVABAZ2LSOBMROL%2F20261221%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T212037Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=395ac7e5c799af466a33f5e2db8465a341a5de08912317b0509120c13df60c14",
+   "status": "Source document · verify dates",
+   "first": "2027-01-01T18:26+05:30",
+   "baseline": false
+  },
   {
    "name": "Kodur tender · G290977/2026 · AE_public Work",
    "url": "https://tender.lsgkerala.gov.in/pages/fileopen.php?id=290977&lbid=949&filename=G290977_2026.pdf",
