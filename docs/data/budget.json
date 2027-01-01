@@ -1,0 +1,3047 @@
+[
+ {
+  "name": "Budget summary",
+  "ml": "ബജറ്റ് സംഗ്രഹം",
+  "year": "2026-2027",
+  "opening_INR": 54915718,
+  "receipts_INR": 249007500,
+  "plan_INR": 156984800,
+  "non_plan_INR": 128987500,
+  "expenditure_INR": 285972300,
+  "closing_INR": 17950918,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 1,
+  "section": "revenue receipts",
+  "account_code": "1100101",
+  "name": "Property Tax (General)",
+  "budget_2025_26_INR": 8000000,
+  "budget_2026_27_INR": 8500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 2,
+  "section": "revenue receipts",
+  "account_code": "1101001",
+  "name": "Profession Tax – Employees",
+  "budget_2025_26_INR": 1600000,
+  "budget_2026_27_INR": 1700000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 3,
+  "section": "revenue receipts",
+  "account_code": "1101002",
+  "name": "Profession Tax - Traders/ Institutions",
+  "budget_2025_26_INR": 800000,
+  "budget_2026_27_INR": 1000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 4,
+  "section": "revenue receipts",
+  "account_code": "1108003",
+  "name": "Cess on Entertainment tax",
+  "budget_2025_26_INR": 1200000,
+  "budget_2026_27_INR": 1300000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 5,
+  "section": "revenue receipts",
+  "account_code": "1401001",
+  "name": "Private Hospital & Paramedical Institutions Registration Fee",
+  "budget_2025_26_INR": 2200,
+  "budget_2026_27_INR": 2500,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 6,
+  "section": "revenue receipts",
+  "account_code": "1401101",
+  "name": "License Fees for IFTEOS",
+  "budget_2025_26_INR": 425000,
+  "budget_2026_27_INR": 520000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 7,
+  "section": "revenue receipts",
+  "account_code": "1401201",
+  "name": "Fees for Construction of Buildings",
+  "budget_2025_26_INR": 2200000,
+  "budget_2026_27_INR": 2300000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 8,
+  "section": "revenue receipts",
+  "account_code": "1401203",
+  "name": "Permit Application fee",
+  "budget_2025_26_INR": 200000,
+  "budget_2026_27_INR": 250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 9,
+  "section": "revenue receipts",
+  "account_code": "1401399",
+  "name": "Fees for Other Certificates or Extracts",
+  "budget_2025_26_INR": 40000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 10,
+  "section": "revenue receipts",
+  "account_code": "1401701",
+  "name": "Regularization Fees",
+  "budget_2025_26_INR": 1500000,
+  "budget_2026_27_INR": 1600000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 11,
+  "section": "revenue receipts",
+  "account_code": "1402001",
+  "name": "Penal Interest",
+  "budget_2025_26_INR": 70000,
+  "budget_2026_27_INR": 80000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 12,
+  "section": "revenue receipts",
+  "account_code": "1402003",
+  "name": "Other Penalities and Fines",
+  "budget_2025_26_INR": 60000,
+  "budget_2026_27_INR": 75000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 13,
+  "section": "revenue receipts",
+  "account_code": "1402005",
+  "name": "Fine for Dumping Waste",
+  "budget_2025_26_INR": 30000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 14,
+  "section": "revenue receipts",
+  "account_code": "1404099",
+  "name": "Other Fees",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 550000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 15,
+  "section": "revenue receipts",
+  "account_code": "1405099",
+  "name": "Other User Charges",
+  "budget_2025_26_INR": 600000,
+  "budget_2026_27_INR": 700000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 16,
+  "section": "revenue receipts",
+  "account_code": "1501102",
+  "name": "Receipts from Sale of Tender Forms",
+  "budget_2025_26_INR": 200000,
+  "budget_2026_27_INR": 250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 17,
+  "section": "revenue receipts",
+  "account_code": "1501202",
+  "name": "Receipts from Sale of Scrap",
+  "budget_2025_26_INR": 10000,
+  "budget_2026_27_INR": 10000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 18,
+  "section": "revenue receipts",
+  "account_code": "1501203",
+  "name": "Receipts from auction of obsolete assets",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 10000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 19,
+  "section": "revenue receipts",
+  "account_code": "1601010",
+  "name": "Fund for Transferred Functions/ Schemes - Pension for Agricultural Workers/ Labourers",
+  "budget_2025_26_INR": 1728400,
+  "budget_2026_27_INR": 1800000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 20,
+  "section": "revenue receipts",
+  "account_code": "1601012",
+  "name": "Fund for Transferred Functions/ Schemes - Widow Pension",
+  "budget_2025_26_INR": 18126200,
+  "budget_2026_27_INR": 19000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 21,
+  "section": "revenue receipts",
+  "account_code": "1601013",
+  "name": "Fund for Transferred Functions/ Schemes - Pension for Unmarried women aged above 50",
+  "budget_2025_26_INR": 630000,
+  "budget_2026_27_INR": 650000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 22,
+  "section": "revenue receipts",
+  "account_code": "1601014",
+  "name": "Fund for Transferred Functions/ Schemes - Pension for Differentially Abled",
+  "budget_2025_26_INR": 7626800,
+  "budget_2026_27_INR": 7800000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 23,
+  "section": "revenue receipts",
+  "account_code": "1601016",
+  "name": "Fund for Transferred Functions/ Schemes - Financial Help for Widow's Daughters Marriage",
+  "budget_2025_26_INR": 60000,
+  "budget_2026_27_INR": 60000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 24,
+  "section": "revenue receipts",
+  "account_code": "1601018",
+  "name": "Fund for Transferred Functions/ Schemes - Old Age Pension",
+  "budget_2025_26_INR": 35479300,
+  "budget_2026_27_INR": 38000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 25,
+  "section": "revenue receipts",
+  "account_code": "1601023",
+  "name": "General Purpose Fund",
+  "budget_2025_26_INR": 26727000,
+  "budget_2026_27_INR": 31985000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=25",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 26,
+  "section": "revenue receipts",
+  "account_code": "1701001",
+  "name": "Interest on Investments",
+  "budget_2025_26_INR": 1500000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 27,
+  "section": "revenue receipts",
+  "account_code": "1701002",
+  "name": "Interest on Fixed Deposits",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 750000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 28,
+  "section": "revenue receipts",
+  "account_code": "1711001",
+  "name": "Interest from Bank Accounts",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 1100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 29,
+  "section": "revenue receipts",
+  "account_code": "1808099",
+  "name": "Miscellaneous Receipts",
+  "budget_2025_26_INR": 10000,
+  "budget_2026_27_INR": 15000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 30,
+  "section": "capital receipts",
+  "account_code": "3201004",
+  "name": "Central Finance Commission Grant - Tied",
+  "budget_2025_26_INR": 7257417,
+  "budget_2026_27_INR": 7500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 31,
+  "section": "capital receipts",
+  "account_code": "3201005",
+  "name": "Central Finance Commission Grant - Untied",
+  "budget_2025_26_INR": 4749000,
+  "budget_2026_27_INR": 4749000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 32,
+  "section": "capital receipts",
+  "account_code": "3201020",
+  "name": "Intergrated Child Development Service",
+  "budget_2025_26_INR": 6450000,
+  "budget_2026_27_INR": 7000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 33,
+  "section": "capital receipts",
+  "account_code": "3201023",
+  "name": "Member Of Parliament Local And Development Scheme",
+  "budget_2025_26_INR": 1000000,
+  "budget_2026_27_INR": 1500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 34,
+  "section": "capital receipts",
+  "account_code": "3201026",
+  "name": "Sarva Siksha Abhiyan",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 35,
+  "section": "capital receipts",
+  "account_code": "3201027",
+  "name": "Swaccha Bharat Mission - Grameen",
+  "budget_2025_26_INR": 2632800,
+  "budget_2026_27_INR": 3000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 36,
+  "section": "capital receipts",
+  "account_code": "3201044",
+  "name": "Mahatma Gandhi National Rural Employment Scheme (MGNREGS)",
+  "budget_2025_26_INR": 12500000,
+  "budget_2026_27_INR": 13000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 37,
+  "section": "capital receipts",
+  "account_code": "3201057",
+  "name": "National Rural Livelihood Mission",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 38,
+  "section": "capital receipts",
+  "account_code": "3202001",
+  "name": "Development Fund - General",
+  "budget_2025_26_INR": 34601640,
+  "budget_2026_27_INR": 40898000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 39,
+  "section": "capital receipts",
+  "account_code": "3202002",
+  "name": "Development Fund - Special Component Plan",
+  "budget_2025_26_INR": 2883000,
+  "budget_2026_27_INR": 3157000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 40,
+  "section": "capital receipts",
+  "account_code": "3202009",
+  "name": "Maintenance Fund - Road Assets",
+  "budget_2025_26_INR": 17669677,
+  "budget_2026_27_INR": 16335000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 41,
+  "section": "capital receipts",
+  "account_code": "3202010",
+  "name": "Maintenance Fund - Non-Road Assets",
+  "budget_2025_26_INR": 8938000,
+  "budget_2026_27_INR": 8816000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 42,
+  "section": "capital receipts",
+  "account_code": "3202017",
+  "name": "Grants, Funds & Contributions For Specific Purposes - Other Than Development Fund And State Sponsored Scheme Funds - Local Area Development Fund For Members Of Legislative Assembly",
+  "budget_2025_26_INR": 1500000,
+  "budget_2026_27_INR": 1700000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 43,
+  "section": "capital receipts",
+  "account_code": "3202021",
+  "name": "Grants, Funds & Contributions For Specific Purposes - Other Than Development Fund And State Sponsored Scheme Funds - Life Mission",
+  "budget_2025_26_INR": 13800000,
+  "budget_2026_27_INR": 6000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 44,
+  "section": "capital receipts",
+  "account_code": "3203001",
+  "name": "Grant from Other Government Agencies",
+  "budget_2025_26_INR": 550000,
+  "budget_2026_27_INR": 600000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 45,
+  "section": "capital receipts",
+  "account_code": "3208010",
+  "name": "Beneficiary Contribution",
+  "budget_2025_26_INR": 1468995,
+  "budget_2026_27_INR": 1500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 46,
+  "section": "capital receipts",
+  "account_code": "3209001",
+  "name": "Contribution to Joint Venture Projects from District Panchayat",
+  "budget_2025_26_INR": 2500000,
+  "budget_2026_27_INR": 3000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 47,
+  "section": "capital receipts",
+  "account_code": "3209002",
+  "name": "Contribution to Joint Venture Projects from Block Panchayat",
+  "budget_2025_26_INR": 6185828,
+  "budget_2026_27_INR": 4000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 48,
+  "section": "capital receipts",
+  "account_code": "3305004",
+  "name": "Loan from HUDCO",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 3000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 49,
+  "section": "capital receipts",
+  "account_code": "3502025",
+  "name": "Recoveries Payable - Income Tax Deducted at Source",
+  "budget_2025_26_INR": 360,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 50,
+  "section": "capital receipts",
+  "account_code": "3503005",
+  "name": "Government and Other Dues Payable-TDS - CGST",
+  "budget_2025_26_INR": 16557,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=26",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 51,
+  "section": "capital receipts",
+  "account_code": "3503006",
+  "name": "Government and Other Dues Payable-TDS - SGST",
+  "budget_2025_26_INR": 16557,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 52,
+  "section": "capital receipts",
+  "account_code": "4315002",
+  "name": "Receivables from Government (redemption amount)",
+  "budget_2025_26_INR": 4883419,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 53,
+  "section": "capital receipts",
+  "account_code": "4601001",
+  "name": "Festival Advance to Employees",
+  "budget_2025_26_INR": 90000,
+  "budget_2026_27_INR": 120000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 54,
+  "section": "capital receipts",
+  "account_code": "4605005",
+  "name": "Advance to Mahatma Gandhi NREGS/ AUEGS",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 1250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 55,
+  "section": "capital receipts",
+  "account_code": "4606001",
+  "name": "Electricity Deposits",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 1700000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 56,
+  "section": "capital receipts",
+  "account_code": "4606002",
+  "name": "Telephone Deposits",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 75000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 57,
+  "section": "revenue expenditure",
+  "account_code": "2101001",
+  "name": "Salaries -Secretary",
+  "budget_2025_26_INR": 4168221,
+  "budget_2026_27_INR": 1700000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 58,
+  "section": "revenue expenditure",
+  "account_code": "2101003",
+  "name": "Salaries - Permanent Staff",
+  "budget_2025_26_INR": 11637893,
+  "budget_2026_27_INR": 15500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 59,
+  "section": "revenue expenditure",
+  "account_code": "2101004",
+  "name": "Salaries - Contract Staff",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 900000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 60,
+  "section": "revenue expenditure",
+  "account_code": "2101007",
+  "name": "Salaries - Part time Contingent Staff",
+  "budget_2025_26_INR": 350000,
+  "budget_2026_27_INR": 500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 61,
+  "section": "revenue expenditure",
+  "account_code": "2101101",
+  "name": "Wages",
+  "budget_2025_26_INR": 2362191,
+  "budget_2026_27_INR": 2500000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 62,
+  "section": "revenue expenditure",
+  "account_code": "2101201",
+  "name": "Bonus",
+  "budget_2025_26_INR": 31500,
+  "budget_2026_27_INR": 30000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 63,
+  "section": "revenue expenditure",
+  "account_code": "2102001",
+  "name": "Travelling Allowances - Secretary",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 40000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 64,
+  "section": "revenue expenditure",
+  "account_code": "2102003",
+  "name": "Travelling Allowances - Permanent Staff",
+  "budget_2025_26_INR": 160000,
+  "budget_2026_27_INR": 300000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 65,
+  "section": "revenue expenditure",
+  "account_code": "2102004",
+  "name": "Travelling Allowances - Temporary Staff",
+  "budget_2025_26_INR": 5000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 66,
+  "section": "revenue expenditure",
+  "account_code": "2102005",
+  "name": "Travelling Allowances - Contingent Staff",
+  "budget_2025_26_INR": 5000,
+  "budget_2026_27_INR": 5000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 67,
+  "section": "revenue expenditure",
+  "account_code": "2102014",
+  "name": "Monthly Honorarium and Sitting Allowance - Councillors/ Members",
+  "budget_2025_26_INR": 2500000,
+  "budget_2026_27_INR": 3000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 68,
+  "section": "revenue expenditure",
+  "account_code": "2102015",
+  "name": "Uniforms",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 3000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 69,
+  "section": "revenue expenditure",
+  "account_code": "2102016",
+  "name": "Other Benefits and Allowances",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 70,
+  "section": "revenue expenditure",
+  "account_code": "2102017",
+  "name": "Festival Allowance",
+  "budget_2025_26_INR": 25000,
+  "budget_2026_27_INR": 60000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 71,
+  "section": "revenue expenditure",
+  "account_code": "2102018",
+  "name": "Spectacle Allowance",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 4500,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 72,
+  "section": "revenue expenditure",
+  "account_code": "2102019",
+  "name": "Travelling Expense of Chairperson/ President, Deputy Chairperson/ Vice President, Chairperson and Councillors/ members",
+  "budget_2025_26_INR": 250000,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 73,
+  "section": "revenue expenditure",
+  "account_code": "2102024",
+  "name": "Shoe Allowance",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 5000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 74,
+  "section": "revenue expenditure",
+  "account_code": "2102026",
+  "name": "Leave Travel Concession",
+  "budget_2025_26_INR": 10000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 75,
+  "section": "revenue expenditure",
+  "account_code": "2104001",
+  "name": "Terminal Leave Surrender",
+  "budget_2025_26_INR": 2500000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 76,
+  "section": "revenue expenditure",
+  "account_code": "2201001",
+  "name": "Rent of Buildings",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 77,
+  "section": "revenue expenditure",
+  "account_code": "2201003",
+  "name": "Other Taxes/ Duties",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 78,
+  "section": "revenue expenditure",
+  "account_code": "2201101",
+  "name": "Office Electricity Expenses",
+  "budget_2025_26_INR": 1500000,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 79,
+  "section": "revenue expenditure",
+  "account_code": "2201102",
+  "name": "Water Charges - Office",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 10000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 80,
+  "section": "revenue expenditure",
+  "account_code": "2201199",
+  "name": "Other Office Maintenance Expenses",
+  "budget_2025_26_INR": 400000,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 81,
+  "section": "revenue expenditure",
+  "account_code": "2201201",
+  "name": "Telephone Expenses/ Internet Charges",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 82,
+  "section": "revenue expenditure",
+  "account_code": "2201202",
+  "name": "Postage Expenses",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 20000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 83,
+  "section": "revenue expenditure",
+  "account_code": "2201301",
+  "name": "Electricity Charges - Allied Institutions",
+  "budget_2025_26_INR": 10000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=27",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 84,
+  "section": "revenue expenditure",
+  "account_code": "2201302",
+  "name": "Water Charges - Allied Institutions",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 85,
+  "section": "revenue expenditure",
+  "account_code": "2202001",
+  "name": "Books & Periodicals",
+  "budget_2025_26_INR": 25000,
+  "budget_2026_27_INR": 30000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 86,
+  "section": "revenue expenditure",
+  "account_code": "2202101",
+  "name": "Printing & Stationery",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 400000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 87,
+  "section": "revenue expenditure",
+  "account_code": "2204001",
+  "name": "Insurance",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 88,
+  "section": "revenue expenditure",
+  "account_code": "2204002",
+  "name": "Insurance - Vehicles",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 89,
+  "section": "revenue expenditure",
+  "account_code": "2205101",
+  "name": "Miscellaneous Legal Expenses",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 15000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 90,
+  "section": "revenue expenditure",
+  "account_code": "2205201",
+  "name": "Professional & Other Fees",
+  "budget_2025_26_INR": 300000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 91,
+  "section": "revenue expenditure",
+  "account_code": "2206001",
+  "name": "Newspaper Advertisement Charges",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 92,
+  "section": "revenue expenditure",
+  "account_code": "2206099",
+  "name": "Other Advertisement & Publicity Charges",
+  "budget_2025_26_INR": 200000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 93,
+  "section": "revenue expenditure",
+  "account_code": "2206101",
+  "name": "Membership & Subscriptions",
+  "budget_2025_26_INR": 30000,
+  "budget_2026_27_INR": 20000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 94,
+  "section": "revenue expenditure",
+  "account_code": "2208003",
+  "name": "Grama Sabha/ Ward Sabha Expenses",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 95,
+  "section": "revenue expenditure",
+  "account_code": "2208005",
+  "name": "Donations And Contributions As Per Government Order",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 96,
+  "section": "revenue expenditure",
+  "account_code": "2208006",
+  "name": "Expenses towards removal of unauthorised hoardings, Boards, Banners etc..",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 97,
+  "section": "revenue expenditure",
+  "account_code": "2208099",
+  "name": "Miscellaneous Administration Expenses",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 98,
+  "section": "revenue expenditure",
+  "account_code": "2302001",
+  "name": "Water Charges - Street Tap",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 99,
+  "section": "revenue expenditure",
+  "account_code": "2301001",
+  "name": "Electricity Charges for Street Lights",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 3000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 100,
+  "section": "revenue expenditure",
+  "account_code": "2301002",
+  "name": "Fuel Charges",
+  "budget_2025_26_INR": 200000,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 101,
+  "section": "revenue expenditure",
+  "account_code": "2304099",
+  "name": "Other Hire Charges",
+  "budget_2025_26_INR": 25000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 102,
+  "section": "revenue expenditure",
+  "account_code": "2304201",
+  "name": "Reward for Reporting Waste Dumping",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 25000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 103,
+  "section": "revenue expenditure",
+  "account_code": "2305001",
+  "name": "Repairs & Maintenance - Roads and Pavements",
+  "budget_2025_26_INR": 250000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 104,
+  "section": "revenue expenditure",
+  "account_code": "2305201",
+  "name": "Repairs & Maintenance - Buildings",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 105,
+  "section": "revenue expenditure",
+  "account_code": "2305301",
+  "name": "Repairs & Maintenance - Vehicles",
+  "budget_2025_26_INR": 300000,
+  "budget_2026_27_INR": 300000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 106,
+  "section": "revenue expenditure",
+  "account_code": "2305902",
+  "name": "Repairs & Maintenance - Office Equipments",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 10000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 107,
+  "section": "revenue expenditure",
+  "account_code": "2305909",
+  "name": "Other Repairs & Maintenance",
+  "budget_2025_26_INR": 60000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 108,
+  "section": "revenue expenditure",
+  "account_code": "2308003",
+  "name": "Expenses for Burying Unclaimed Dead bodies",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 25000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 109,
+  "section": "revenue expenditure",
+  "account_code": "2308004",
+  "name": "Expenses for Burying Carcases",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 25000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 110,
+  "section": "revenue expenditure",
+  "account_code": "2308005",
+  "name": "Expenses relating to collection of Taxes",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 111,
+  "section": "revenue expenditure",
+  "account_code": "2308008",
+  "name": "Expenses Related to Pandemic/Epidemic Control",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 10000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 112,
+  "section": "revenue expenditure",
+  "account_code": "2308010",
+  "name": "Extra - ordinary Expenses",
+  "budget_2025_26_INR": 75000,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 113,
+  "section": "revenue expenditure",
+  "account_code": "2308013",
+  "name": "Sanitation Expenses",
+  "budget_2025_26_INR": 600000,
+  "budget_2026_27_INR": 250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 114,
+  "section": "revenue expenditure",
+  "account_code": "2308014",
+  "name": "Expenses related to Inaugurations and Ceremonies",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 115,
+  "section": "revenue expenditure",
+  "account_code": "2308015",
+  "name": "Expenses for the destruction of Wild Boar etc",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 20000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 116,
+  "section": "revenue expenditure",
+  "account_code": "2308099",
+  "name": "Other Operating & Maintenance Expenses",
+  "budget_2025_26_INR": 1000000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 117,
+  "section": "revenue expenditure",
+  "account_code": "2308201",
+  "name": "Refreshment Charges",
+  "budget_2025_26_INR": 250000,
+  "budget_2026_27_INR": 300000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 118,
+  "section": "revenue expenditure",
+  "account_code": "2407001",
+  "name": "Bank Charges",
+  "budget_2025_26_INR": 10500,
+  "budget_2026_27_INR": 5000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 119,
+  "section": "revenue expenditure",
+  "account_code": "2408001",
+  "name": "Other Finance Expenses",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 120,
+  "section": "revenue expenditure",
+  "account_code": "2501001",
+  "name": "Election Expenses",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 121,
+  "section": "revenue expenditure",
+  "account_code": "2502001",
+  "name": "Expenditure on Poverty Eradication Program",
+  "budget_2025_26_INR": 13100000,
+  "budget_2026_27_INR": 13000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=28",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 122,
+  "section": "revenue expenditure",
+  "account_code": "2510101",
+  "name": "Agriculture - Paddy",
+  "budget_2025_26_INR": 350000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 123,
+  "section": "revenue expenditure",
+  "account_code": "2510102",
+  "name": "Agriculture - Coconut",
+  "budget_2025_26_INR": 1974000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 124,
+  "section": "revenue expenditure",
+  "account_code": "2510104",
+  "name": "Agriculture - Vegetables",
+  "budget_2025_26_INR": 416000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 125,
+  "section": "revenue expenditure",
+  "account_code": "2510105",
+  "name": "Agriculture - Plaintane",
+  "budget_2025_26_INR": 372000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 126,
+  "section": "revenue expenditure",
+  "account_code": "2510106",
+  "name": "Agriculture - Tubercrops",
+  "budget_2025_26_INR": 301500,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 127,
+  "section": "revenue expenditure",
+  "account_code": "2510107",
+  "name": "Agriculture - Fruits and Fruit Trees",
+  "budget_2025_26_INR": 230000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 128,
+  "section": "revenue expenditure",
+  "account_code": "2510131",
+  "name": "Agriculture Development - Infrastructure Facilities",
+  "budget_2025_26_INR": 20000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 129,
+  "section": "revenue expenditure",
+  "account_code": "2510132",
+  "name": "Agriculture Related Facilities",
+  "budget_2025_26_INR": 116000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 130,
+  "section": "revenue expenditure",
+  "account_code": "2510136",
+  "name": "Agrarian Disease",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 131,
+  "section": "revenue expenditure",
+  "account_code": "2510201",
+  "name": "Animal Husbandry - Cow",
+  "budget_2025_26_INR": 3517600,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 132,
+  "section": "revenue expenditure",
+  "account_code": "2510205",
+  "name": "Animal Husbandry - Poultry",
+  "budget_2025_26_INR": 1300000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 133,
+  "section": "revenue expenditure",
+  "account_code": "2510209",
+  "name": "Animal Husbandry - Infrastructure",
+  "budget_2025_26_INR": 430000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 134,
+  "section": "revenue expenditure",
+  "account_code": "2510210",
+  "name": "Animal Husbandry - Disease Control",
+  "budget_2025_26_INR": 135000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 135,
+  "section": "revenue expenditure",
+  "account_code": "2510215",
+  "name": "Protection of Animals",
+  "budget_2025_26_INR": 180000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 136,
+  "section": "revenue expenditure",
+  "account_code": "2510305",
+  "name": "Dairy Development - Milk Incentives",
+  "budget_2025_26_INR": 700000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 137,
+  "section": "revenue expenditure",
+  "account_code": "2510803",
+  "name": "Flood Relief Activities",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 138,
+  "section": "revenue expenditure",
+  "account_code": "2511301",
+  "name": "Self Employment and Marketing Promotion",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 139,
+  "section": "revenue expenditure",
+  "account_code": "2520107",
+  "name": "Education-Related Activities",
+  "budget_2025_26_INR": 1745769,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 140,
+  "section": "revenue expenditure",
+  "account_code": "2520109",
+  "name": "Encourage Excellence of SC/ ST",
+  "budget_2025_26_INR": 850000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 141,
+  "section": "revenue expenditure",
+  "account_code": "2520111",
+  "name": "Contribution towards SSA",
+  "budget_2025_26_INR": 400000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 142,
+  "section": "revenue expenditure",
+  "account_code": "2520201",
+  "name": "Continuing Education",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 143,
+  "section": "revenue expenditure",
+  "account_code": "2520202",
+  "name": "Literacy Equivalance Examination",
+  "budget_2025_26_INR": 307650,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 144,
+  "section": "revenue expenditure",
+  "account_code": "2520503",
+  "name": "Arts,Culture,Sports and Youth Welfare-Promotion",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 145,
+  "section": "revenue expenditure",
+  "account_code": "2520602",
+  "name": "Health related Programs",
+  "budget_2025_26_INR": 1970000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 146,
+  "section": "revenue expenditure",
+  "account_code": "2520604",
+  "name": "Community Health Sub centers",
+  "budget_2025_26_INR": 50000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 147,
+  "section": "revenue expenditure",
+  "account_code": "2520618",
+  "name": "Medical Institution - Allopathy",
+  "budget_2025_26_INR": 5063337,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 148,
+  "section": "revenue expenditure",
+  "account_code": "2520619",
+  "name": "Medical Institution - Ayurvedic",
+  "budget_2025_26_INR": 1000000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 149,
+  "section": "revenue expenditure",
+  "account_code": "2520620",
+  "name": "Medical Institution - Homoeo",
+  "budget_2025_26_INR": 400000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 150,
+  "section": "revenue expenditure",
+  "account_code": "2520702",
+  "name": "Drinking Water - Public",
+  "budget_2025_26_INR": 4744289,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 151,
+  "section": "revenue expenditure",
+  "account_code": "2520801",
+  "name": "Housing & House Electrification - Individual",
+  "budget_2025_26_INR": 34520000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 152,
+  "section": "revenue expenditure",
+  "account_code": "2520901",
+  "name": "Special Child Welfare Program",
+  "budget_2025_26_INR": 2184360,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 153,
+  "section": "revenue expenditure",
+  "account_code": "2520902",
+  "name": "Child Welfare Program",
+  "budget_2025_26_INR": 20000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 154,
+  "section": "revenue expenditure",
+  "account_code": "2520903",
+  "name": "Women Welfare",
+  "budget_2025_26_INR": 915000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 155,
+  "section": "revenue expenditure",
+  "account_code": "2520904",
+  "name": "Welfare of the Aged",
+  "budget_2025_26_INR": 961830,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 156,
+  "section": "revenue expenditure",
+  "account_code": "2520905",
+  "name": "Welfare Programs for the Destitute",
+  "budget_2025_26_INR": 74500,
+  "budget_2026_27_INR": 25000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 157,
+  "section": "revenue expenditure",
+  "account_code": "2520906",
+  "name": "Welfare Programs for Physically/ Mentally Challenged",
+  "budget_2025_26_INR": 3850000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 158,
+  "section": "revenue expenditure",
+  "account_code": "2520908",
+  "name": "Social Security Programme",
+  "budget_2025_26_INR": 285000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 159,
+  "section": "revenue expenditure",
+  "account_code": "2521001",
+  "name": "Anganwadi Nutrition",
+  "budget_2025_26_INR": 6000000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 160,
+  "section": "revenue expenditure",
+  "account_code": "2521101",
+  "name": "Anganwadi Infrastructure",
+  "budget_2025_26_INR": 400000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 161,
+  "section": "revenue expenditure",
+  "account_code": "2521102",
+  "name": "Anganwadi Related Services",
+  "budget_2025_26_INR": 100000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 162,
+  "section": "revenue expenditure",
+  "account_code": "2521203",
+  "name": "Vocational Capacity Building - Related Activities",
+  "budget_2025_26_INR": 30000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 163,
+  "section": "revenue expenditure",
+  "account_code": "2521601",
+  "name": "Local Government Service Delivery Improvement",
+  "budget_2025_26_INR": 1115600,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=29",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 164,
+  "section": "revenue expenditure",
+  "account_code": "2521602",
+  "name": "Payments to IKM",
+  "budget_2025_26_INR": 120393,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 165,
+  "section": "revenue expenditure",
+  "account_code": "2521701",
+  "name": "Allied Institution Service Delivery Improvement",
+  "budget_2025_26_INR": 1270000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 166,
+  "section": "revenue expenditure",
+  "account_code": "2521903",
+  "name": "Public Sanitation - Related Activities",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 167,
+  "section": "revenue expenditure",
+  "account_code": "2521904",
+  "name": "Toilet (Individual)",
+  "budget_2025_26_INR": 480000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 168,
+  "section": "revenue expenditure",
+  "account_code": "2522001",
+  "name": "Plan Formulation, Implementation and Monitoring",
+  "budget_2025_26_INR": 930920,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 169,
+  "section": "revenue expenditure",
+  "account_code": "2522305",
+  "name": "Solid Waste Management - Collection and Transportation",
+  "budget_2025_26_INR": 640000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 170,
+  "section": "revenue expenditure",
+  "account_code": "2522310",
+  "name": "Solid Waste Management - Disposal",
+  "budget_2025_26_INR": 3027900,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 171,
+  "section": "revenue expenditure",
+  "account_code": "2522311",
+  "name": "Solid Waste Management - Integrated Projects",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 172,
+  "section": "revenue expenditure",
+  "account_code": "2522312",
+  "name": "Solid Waste Management - Monitoring",
+  "budget_2025_26_INR": 633311,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 173,
+  "section": "revenue expenditure",
+  "account_code": "2522314",
+  "name": "Solid Waste Management - Processing Individual",
+  "budget_2025_26_INR": 1784216,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 174,
+  "section": "revenue expenditure",
+  "account_code": "2523101",
+  "name": "Menstruel Hygiene",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 175,
+  "section": "revenue expenditure",
+  "account_code": "2530101",
+  "name": "Street Lights",
+  "budget_2025_26_INR": 1710242,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 176,
+  "section": "revenue expenditure",
+  "account_code": "2530102",
+  "name": "Office Electrification",
+  "budget_2025_26_INR": 500000,
+  "budget_2026_27_INR": 50000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 177,
+  "section": "revenue expenditure",
+  "account_code": "2530201",
+  "name": "Roads",
+  "budget_2025_26_INR": 1555033,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 178,
+  "section": "revenue expenditure",
+  "account_code": "2530202",
+  "name": "Lanes",
+  "budget_2025_26_INR": 250000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 179,
+  "section": "revenue expenditure",
+  "account_code": "2530302",
+  "name": "Public Buildings - Other Buildings",
+  "budget_2025_26_INR": 404920,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 180,
+  "section": "revenue expenditure",
+  "account_code": "2530502",
+  "name": "Hiring of vehicles for office purposes",
+  "budget_2025_26_INR": 752125,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 181,
+  "section": "revenue expenditure",
+  "account_code": "2540103",
+  "name": "Financial help to widows towards marriage expenses of daughters",
+  "budget_2025_26_INR": 60000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 182,
+  "section": "revenue expenditure",
+  "account_code": "2540109",
+  "name": "Housing grant",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 6000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 183,
+  "section": "revenue expenditure",
+  "account_code": "2540111",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Pension for Agricultural Workers/ Labour",
+  "budget_2025_26_INR": 1728400,
+  "budget_2026_27_INR": 1800000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 184,
+  "section": "revenue expenditure",
+  "account_code": "2540113",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Widow Pension",
+  "budget_2025_26_INR": 18126200,
+  "budget_2026_27_INR": 19000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 185,
+  "section": "revenue expenditure",
+  "account_code": "2540114",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Pension for Unmarried women aged above 50",
+  "budget_2025_26_INR": 630000,
+  "budget_2026_27_INR": 650000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 186,
+  "section": "revenue expenditure",
+  "account_code": "2540115",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Pension for Differentially Abled",
+  "budget_2025_26_INR": 7626800,
+  "budget_2026_27_INR": 7800000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 187,
+  "section": "revenue expenditure",
+  "account_code": "2540117",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Financial Help for Widow's Daughters Marriage",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 60000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 188,
+  "section": "revenue expenditure",
+  "account_code": "2540118",
+  "name": "Programmes/ Expenditures of Transferred Functions/ Schemes - Old Age Pension",
+  "budget_2025_26_INR": 35479300,
+  "budget_2026_27_INR": 38000000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 189,
+  "section": "revenue expenditure",
+  "account_code": "2602003",
+  "name": "Contribution to CMDRF",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 100000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 190,
+  "section": "revenue expenditure",
+  "account_code": "2808001",
+  "name": "Prior Period Expenses",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=30",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 191,
+  "section": "capital expenditure",
+  "account_code": "3408099",
+  "name": "Other deposits received",
+  "budget_2025_26_INR": 300,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 192,
+  "section": "capital expenditure",
+  "account_code": "3501102",
+  "name": "Net Salary Payable",
+  "budget_2025_26_INR": 481169,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 193,
+  "section": "capital expenditure",
+  "account_code": "3501116",
+  "name": "Pension Contribution Payable",
+  "budget_2025_26_INR": 63734,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 194,
+  "section": "capital expenditure",
+  "account_code": "3501301",
+  "name": "Employers Liabilities - Pension Contribution (NPS)",
+  "budget_2025_26_INR": 15187,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 195,
+  "section": "capital expenditure",
+  "account_code": "3501302",
+  "name": "Employers Liabilities - EPF",
+  "budget_2025_26_INR": 75000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 196,
+  "section": "capital expenditure",
+  "account_code": "3502001",
+  "name": "Recoveries Payable - General Provident Fund",
+  "budget_2025_26_INR": 52960,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 197,
+  "section": "capital expenditure",
+  "account_code": "3502002",
+  "name": "Recoveries Payable - Kerala Panchayat Employees Provident Fund",
+  "budget_2025_26_INR": 47956,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 198,
+  "section": "capital expenditure",
+  "account_code": "3502006",
+  "name": "Recoveries Payable - Insurance Premium",
+  "budget_2025_26_INR": 12145,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 199,
+  "section": "capital expenditure",
+  "account_code": "3502010",
+  "name": "Recoveries Payable - Dues to other LSGIs",
+  "budget_2025_26_INR": 9000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 200,
+  "section": "capital expenditure",
+  "account_code": "3502012",
+  "name": "Recoveries Payable - State Life Insurance",
+  "budget_2025_26_INR": 15300,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 201,
+  "section": "capital expenditure",
+  "account_code": "3502014",
+  "name": "Recoveries Payable - Group Insurance",
+  "budget_2025_26_INR": 10000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 202,
+  "section": "capital expenditure",
+  "account_code": "3502020",
+  "name": "Recoveries Payable - Employee Share NPS",
+  "budget_2025_26_INR": 15187,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 203,
+  "section": "capital expenditure",
+  "account_code": "3502021",
+  "name": "Recoveries Payable - EPF",
+  "budget_2025_26_INR": 65000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 204,
+  "section": "capital expenditure",
+  "account_code": "3502022",
+  "name": "Recoveries Payable -Medisep -Regular",
+  "budget_2025_26_INR": 8000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 205,
+  "section": "capital expenditure",
+  "account_code": "3502025",
+  "name": "Recoveries Payable - Income Tax Deducted at Source",
+  "budget_2025_26_INR": 360,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 206,
+  "section": "capital expenditure",
+  "account_code": "3502030",
+  "name": "Recoveries Payable - House Building Advance",
+  "budget_2025_26_INR": 5500,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 207,
+  "section": "capital expenditure",
+  "account_code": "3503001",
+  "name": "Government and Other Dues Payable - Library Cess Payable",
+  "budget_2025_26_INR": 305497,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 208,
+  "section": "capital expenditure",
+  "account_code": "3503005",
+  "name": "Government and Other Dues Payable-TDS - CGST",
+  "budget_2025_26_INR": 16557,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 209,
+  "section": "capital expenditure",
+  "account_code": "3503006",
+  "name": "Government and Other Dues Payable-TDS - SGST",
+  "budget_2025_26_INR": 16557,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 210,
+  "section": "capital expenditure",
+  "account_code": "3508001",
+  "name": "Liability in respect of Stale Cheque",
+  "budget_2025_26_INR": 27292,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 211,
+  "section": "capital expenditure",
+  "account_code": "4101001",
+  "name": "Land",
+  "budget_2025_26_INR": 130000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 212,
+  "section": "capital expenditure",
+  "account_code": "4101002",
+  "name": "Grounds",
+  "budget_2025_26_INR": 200000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 213,
+  "section": "capital expenditure",
+  "account_code": "4101009",
+  "name": "Public pond",
+  "budget_2025_26_INR": 173190,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 214,
+  "section": "capital expenditure",
+  "account_code": "4102002",
+  "name": "Administrative Buildings",
+  "budget_2025_26_INR": 358204,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 215,
+  "section": "capital expenditure",
+  "account_code": "4102008",
+  "name": "School Buildings",
+  "budget_2025_26_INR": 1062349,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 216,
+  "section": "capital expenditure",
+  "account_code": "4102011",
+  "name": "Public Comfort Stations",
+  "budget_2025_26_INR": 620000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 217,
+  "section": "capital expenditure",
+  "account_code": "4102016",
+  "name": "Other Buildings",
+  "budget_2025_26_INR": 2707000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 218,
+  "section": "capital expenditure",
+  "account_code": "4102017",
+  "name": "Compound Wall",
+  "budget_2025_26_INR": 1583800,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 219,
+  "section": "capital expenditure",
+  "account_code": "4103001",
+  "name": "Concrete Roads",
+  "budget_2025_26_INR": 12925035,
+  "budget_2026_27_INR": 3200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 220,
+  "section": "capital expenditure",
+  "account_code": "4103002",
+  "name": "Black Topped Roads",
+  "budget_2025_26_INR": 15207524,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 221,
+  "section": "capital expenditure",
+  "account_code": "4103003",
+  "name": "Interlocked Roads",
+  "budget_2025_26_INR": 1787744,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 222,
+  "section": "capital expenditure",
+  "account_code": "4103004",
+  "name": "Footpath",
+  "budget_2025_26_INR": 1011592,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 223,
+  "section": "capital expenditure",
+  "account_code": "4103008",
+  "name": "Bridges",
+  "budget_2025_26_INR": 610812,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 224,
+  "section": "capital expenditure",
+  "account_code": "4103099",
+  "name": "Other Constructions",
+  "budget_2025_26_INR": 855000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 225,
+  "section": "capital expenditure",
+  "account_code": "4103102",
+  "name": "Drainage",
+  "budget_2025_26_INR": 675000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 226,
+  "section": "capital expenditure",
+  "account_code": "4105001",
+  "name": "Vehicles",
+  "budget_2025_26_INR": 150000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 227,
+  "section": "capital expenditure",
+  "account_code": "4106002",
+  "name": "Computers, Printers & Peripherals",
+  "budget_2025_26_INR": 780000,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=31",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 228,
+  "section": "capital expenditure",
+  "account_code": "4107001",
+  "name": "Furniture, Fixtures, Fittings & Electrical Appliances",
+  "budget_2025_26_INR": 1346231,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 229,
+  "section": "capital expenditure",
+  "account_code": "4108001",
+  "name": "Other Fixed Assets",
+  "budget_2025_26_INR": 3374418,
+  "budget_2026_27_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 230,
+  "section": "capital expenditure",
+  "account_code": "4601001",
+  "name": "Festival Advance to Employees",
+  "budget_2025_26_INR": 90000,
+  "budget_2026_27_INR": 120000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 231,
+  "section": "capital expenditure",
+  "account_code": "4605005",
+  "name": "Advance to Mahatma Gandhi NREGS/ AUEGS",
+  "budget_2025_26_INR": 1053520,
+  "budget_2026_27_INR": 1250000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 232,
+  "section": "capital expenditure",
+  "account_code": "4606001",
+  "name": "Electricity Deposits",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 200000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ },
+ {
+  "serial": 233,
+  "section": "capital expenditure",
+  "account_code": "4606002",
+  "name": "Telephone Deposits",
+  "budget_2025_26_INR": 0,
+  "budget_2026_27_INR": 75000,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=32",
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf#page=24"
+  ],
+  "checked": "2027-01-01"
+ }
+]

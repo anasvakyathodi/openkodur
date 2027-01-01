@@ -71,3 +71,13 @@ Call `capabilities` with `{}` or ask “What information can you give me?” or 
 | civic | `{"query":"engineer"}` | Office contacts, local profile and official service links |
 
 The daily job checks polling stations and current roll totals. Election summaries and civic links were reviewed on 1 January 2027. The historical ward number is valid only in that election. Voter search and personal station assignment remain on the SEC website. OpenKodur does not host individual voter records.
+
+### Chat and Browse
+
+Use [Chat](https://anasvakyathodi.github.io/openkodur/#ask) for sourced questions or [Browse](https://anasvakyathodi.github.io/openkodur/#browse) for a searchable topic directory. Keep personal details out of questions. The 21 MCP tools include these reviewed datasets.
+
+* `budget` returns the 2026–27 summary and 233 comparative estimates. Search by head or account code. Opening balance is separate from annual receipts. The numbered expenditure heads total ₹122,842,500. The summary reports ₹128,987,500 non-plan and ₹156,984,800 plan. The ₹6,145,000 difference from the non-plan amount needs clarification from the GP. Avoid treating the detailed lines as a complete expenditure breakdown.
+* `accounts` covers 53 schedule entries from the 2024–25 income and expenditure statement and balance sheet. The period printed on the statement takes precedence over the filename. Cash and bank balances may be restricted.
+* `services` includes selected public offices, four KITE school profiles and the KWA JJM parent and three packages. Use each row's checked and reported dates. Aggregate progress and commissioning cannot be inferred from package percentages.
+
+Daily and manual refreshes check the financial statement index and validate the four schools and three package progress reports by identifier. Failed checks retain prior rows. New PDFs need review. To reproduce the finance extract, save the three source files named in scripts/finance.py under their short keys in a directory and run `python scripts/finance.py DIRECTORY` with PyMuPDF installed. The parser rejects changed PDFs. Pushes republish without scraping. The Worker loads published JSON on demand with a five-minute memory cache. Client installs need an updated server for new tool definitions.

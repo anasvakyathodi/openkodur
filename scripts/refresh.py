@@ -106,6 +106,11 @@ def main():
  gp='https://kodurpanchayat.lsgkerala.gov.in/en/report/'
  dist='https://malappuram.nic.in/en/notice_category/'
  sources={'Polling stations':STATIONS,'Kodur tenders':TENDERS,'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
+ import services
+ sources['Annual financial statements']=gp+'annual-financial-statement'
+ profiles=read('services')
+ monitored={'Profile '+x['id']:i for i,x in enumerate(profiles) if 'school_code' in x or 'parent' in x}
+ sources.update({k:profiles[i]['source'] for k,i in monitored.items()})
  def task(pair):
   k,u=pair;v=st['checks'].get(k,{});v.update(url=u,attempt=stamp)
   try:
@@ -116,7 +121,14 @@ def main():
     raw=fetch(u)
     v['url']=u
    data=raw;docs=[]
-   if k=='Ward roll':data=str(roll(raw)).encode()
+   if k in monitored:
+    i=monitored[k]
+    x=services.parse(profiles[i],' '.join(html(raw).stripped_strings),stamp)
+    data=json.dumps({a:b for a,b in x.items() if a!='checked'},sort_keys=True).encode()
+    if v.get('hash') and v['hash']!=digest(data):
+     docs=[dict(name=x['name']+' • '+stamp,url=u,status='Updated profile')]
+    profiles[i]=x
+   elif k=='Ward roll':data=str(roll(raw)).encode()
    elif k=='Polling stations':
     rows=station_rows(raw,stamp)
     data=json.dumps([(x['ward_code'],x['station_code'],x['station']) for x in rows]).encode()
@@ -131,7 +143,7 @@ def main():
      end=datetime.strptime(cells[3],'%d/%m/%Y').date();start=datetime.strptime(cells[2],'%d/%m/%Y').date()
      if start<=now.date()<=end:lst.append(dict(name=cells[0][:180],url=u,status='Listed until '+end.isoformat(),expires=end.isoformat()))
     docs=lst;data=str(lst).encode()
-   elif k in ['Annual plans','Budgets','Audits']:
+   elif k in ['Annual plans','Budgets','Audits','Annual financial statements']:
     links=set()
     for a in html(raw).select('a[href]'):
      l=urljoin(u,a['href']).replace('http://ksad.','https://ksad.')
@@ -160,5 +172,6 @@ def main():
  sulekha.refresh(base,st,stamp,read)
  st['documents']=[x for v in st['checks'].values() for x in v.get('documents',[]) if x.get('expires','9999')>=now.date().isoformat()]
  record_documents(st,stamp)
+ save('services',profiles)
  save('status',st);print('Successful checks',sum('error' not in v for v in st['checks'].values()))
 if __name__=='__main__':main()

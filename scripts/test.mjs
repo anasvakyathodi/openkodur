@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,18)
+assert.equal((await agent.ready).length,21)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -130,7 +130,7 @@ assert.equal((await project(251,'2026-2027'))[0].work.notices[0].opening_time,nu
 
 const scope=await agent.call('capabilities',{})
 assert.deepEqual(scope.available_tools,await agent.ready)
-assert.equal(scope.rows.length,12)
+assert.equal(scope.rows.length,15)
 for(const entry of scope.rows){
  for(const q of [entry.info,entry.info_ml]){
   const r=await agent.answer(q,'auto')
@@ -157,3 +157,13 @@ assert.equal((await agent.call('elections',{year:2020})).rows.length,19)
 assert.equal((await agent.call('elections',{year:2025})).rows.length,23)
 assert.equal((await agent.call('wards',{})).elector_totals.electors,D.wards.reduce((a,x)=>a+x.electors,0))
 console.log('All tool results have references. Bilingual capability examples and electoral records passed.')
+
+const budgetRows=(await agent.call('budget',{})).rows
+assert.equal(budgetRows.length,234)
+for(const [section,sum] of Object.entries({'revenue receipts':120107500,'capital receipts':128900000,'revenue expenditure':117997500,'capital expenditure':4845000})){
+ assert.equal(budgetRows.filter(x=>x.section===section).reduce((n,x)=>n+x.budget_2026_27_INR,0),sum)
+}
+assert.equal((await agent.answer('വസ്തുനികുതി ബജറ്റ്','ml')).rows[0].budget_2026_27_INR,8500000)
+assert.equal((await agent.answer('Valiyad school facilities','en')).rows[0].udise,'32051400516')
+assert.equal((await agent.answer('JJM progress','en')).rows.length,4)
+assert.equal((await agent.call('accounts',{query:'Cash and Bank'})).rows[0].amount_INR,63821188)

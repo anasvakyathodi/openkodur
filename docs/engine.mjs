@@ -1,4 +1,4 @@
-export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities','workrecords','civic','polling_stations','elections'];
+export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities','workrecords','civic','polling_stations','elections','budget','accounts','services'];
 export const sec='https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
@@ -18,6 +18,13 @@ const topics=[
 ['flood','flood|വെള്ളപ്പൊക്ക|പ്രളയ','flood'],
 ['scholarship','scholarship|സ്കോളർ','scholarship']];
 export function civicView(kind,x,t){
+ if(kind==='services'){
+  const f=x.reported_facilities
+  const fields=f?['Library','Play Ground','First Aid Room','Computer Lab'].map((k,i)=>t(k,['ലൈബ്രറി','കളിസ്ഥലം','പ്രഥമ ശുശ്രൂഷാ മുറി','കമ്പ്യൂട്ടർ ലാബ്'][i])+' '+(f[k]==='Yes'?t('yes','ഉണ്ട്'):t('no','ഇല്ല'))):[]
+  return [t('Record checked ','പരിശോധിച്ചത് ')+x.checked,t(x.name,x.ml),[t(x.info,x.info_ml),x.email,...fields].filter(Boolean).join(' · ')]
+ }
+ if(kind==='accounts')return ['2024–25 · '+x.statement+' · '+x.schedule,x.name,money(x.amount_INR)]
+ if(kind==='budget')return x.serial?[x.section+' · '+x.account_code,x.name,'2025–26 '+money(x.budget_2025_26_INR)+' → 2026–27 '+money(x.budget_2026_27_INR)]:['2026–27',t(x.name,x.ml),t('Receipts ','വരവ് ')+money(x.receipts_INR)+t(' · Expenditure ',' · ചെലവ് ')+money(x.expenditure_INR)+t(' · Estimated closing balance ',' · പ്രതീക്ഷിക്കുന്ന നീക്കിയിരിപ്പ് ')+money(x.closing_INR)]
  if(kind==='polling_stations')return [t('Ward ','വാർഡ് ')+x.ward+' · '+t(x.name,x.ml),x.station,t('Station code ','കേന്ദ്ര നമ്പർ ')+x.station_code]
  if(kind==='elections')return [x.year+' · '+t('Ward ','വാർഡ് ')+x.ward,t(x.name,x.ml||x.name),x.elected_member||t('Candidate votes ','സ്ഥാനാർഥികളുടെ ആകെ വോട്ട് ')+x.candidate_vote_sum+' · '+t('Margin ','ഭൂരിപക്ഷം ')+x.margin+' · '+t('Candidates ','സ്ഥാനാർഥികൾ ')+x.candidates]
  if(kind==='capabilities'||kind==='civic')return [kind==='capabilities'?t('Try asking','ചോദിക്കാം'):t('Public service','പൊതുസേവനം'),t(x.name,x.ml),t(x.info,x.info_ml)]
@@ -37,6 +44,9 @@ export function capabilities(d){
   ['Mapped places and distances','ഭൂപടത്തിലെ സ്ഥലങ്ങളും ദൂരവും',['places'],'Schools near Valiyad','വലിയാടിന് സമീപം സ്കൂൾ',url+'data/Places.geojson'],
   ['Issues, audits and proposed improvements','പ്രശ്നങ്ങളും ഓഡിറ്റും നിർദേശങ്ങളും',['evidence','priorities'],'Valiyad development priorities','വലിയാട് മുൻഗണനകൾ',url+'data/priorities.json'],
   ['New documents and source checks','പുതിയ രേഖകളും പരിശോധനകളും',['status'],'New documents','പുതിയ രേഖകൾ',url+'#updates'],
+  ['Budget estimates','ബജറ്റ് കണക്കുകൾ',['budget'],'Property tax budget','വസ്തുനികുതി ബജറ്റ്',d.budget[0].source],
+  ['Annual accounts','വാർഷിക കണക്കുകൾ',['accounts'],'Balance sheet','ബാലൻസ് ഷീറ്റ്',d.accounts.at(-1).source],
+  ['Water works, schools and offices','ജലവിതരണം, സ്കൂളുകൾ, ഓഫീസുകൾ',['services'],'Valiyad school facilities','വലിയാട് സ്കൂൾ സൗകര്യങ്ങൾ',d.services.find(x=>x.id==='school-18458').source],
   ['How to use OpenKodur','ഓപ്പൺകോഡൂർ ഉപയോഗിക്കാൻ',['capabilities','ask'],'What information can you give me?','എന്തൊക്കെ വിവരങ്ങൾ ലഭിക്കും?',url+'#data']
  ].map(([name,ml,tools,info,info_ml,source])=>({name,ml,tools,info,info_ml,source}))
 }
@@ -48,6 +58,23 @@ export function ask(D,input,lang='auto',evidenceId){
  if(/^(?:help|menu|hi|hello|options|capabilities|സഹായം|ഹലോ|നമസ്കാരം)[?.! ]*$|what (?:all )?(?:can|do|could) (?:you|openkodur|this (?:site|mcp|server|assistant)) (?:do|know|tell|offer|provide|help|answer|give|show)|what (?:all )?(?:info(?:rmation)?|data|topics|tools|questions|things|details|services|resources|records)(?: .*?)(?:you|available|ask|support|access|here|provide|mcp|can it give|can i get|can i find|do you have)|what can i ask|what (?:all )?(?:info|information|data|details) (?:is there|can be given|can it give)|what are your (?:tools|features)|how (?:can you help|to use openkodur)|your (?:capabilities|features)|എന്തൊക്കെ.*(?:വിവര|ചോദി|ചെയ്യ|സഹായ|അറിയ)|എങ്ങനെ സഹായിക്ക|എന്തെല്ലാം.*(?:വിവര|ചോദി|ചെയ്യ)|enthokke.*(?:ariyam|vivara|chodik|data|info)/.test(q)&&!evidenceId)
   return result(t('What you can ask OpenKodur','ഓപ്പൺകോഡൂറിനോട് ചോദിക്കാം'),t(...limits),'capabilities',capabilities(D),'https://anasvakyathodi.github.io/openkodur/#data')
  if(!evidenceId){
+  const code=q.match(/\b(?:\d{7}|\d{9})\b/)?.[0]
+  const topic=[[/property tax|വസ്തുനികുതി|കെട്ടിട നികുതി/,'property tax'],[/pension|പെൻഷ/,'pension'],[/housing|ഭവന/,'housing'],[/electricity|വൈദ്യുത/,'electricity'],[/tax|നികുതി/,'tax'],[/cash|പണം/,'cash'],[/grant|ഗ്രാന്റ്/,'grant']].find(([re])=>re.test(q))?.[1]
+  if(/budget|ബജറ്റ്/.test(q)||code?.length===7){
+   const rows=D.budget.filter(x=>code?x.account_code===code:topic?x.name.toLowerCase().includes(topic):!x.serial)
+   if(!rows.length)return unavailable()
+   return result(t('Kodur budget estimates','കോഡൂർ ബജറ്റ് കണക്കുകൾ'),t('Estimates only. Zero on one line cannot establish that a scheme stopped. The summary lists plan spending separately.','ബജറ്റ് തുകകൾ മാത്രം. പൂജ്യം എന്നത് പദ്ധതി നിർത്തിയതിന് തെളിവല്ല. പദ്ധതി ചെലവ് സംഗ്രഹത്തിൽ വേറെയുണ്ട്.'),'budget',rows,rows[0].source)
+  }
+  if(/annual accounts|balance sheet|income and expenditure|ബാലൻസ് ഷീറ്റ്|വാർഷിക കണക്ക/.test(q)||code?.length===9){
+   const rows=D.accounts.filter(x=>code?x.account_code===code:(!topic||x.name.toLowerCase().includes(topic))&&(/balance sheet|ബാലൻസ്/.test(q)?x.schedule.startsWith('B'):!/income and expenditure/.test(q)||x.schedule.startsWith('I')))
+   if(!rows.length)return unavailable()
+   return result(t('Accounts · 2024–25','വാർഷിക കണക്കുകൾ · 2024–25'),t('Keep income, expenses and balances separate. Cash may be restricted.','വരവും ചെലവും ആസ്തിയും പ്രത്യേകം കാണുക. തുക വിനിയോഗിക്കുന്നതിന് നിയന്ത്രണങ്ങൾ ഉണ്ടാകാം.'),'accounts',rows,rows[0].source)
+  }
+  const service=[[/akshaya|അക്ഷയ/,'akshaya'],[/veterinary|മൃഗാശുപത്രി/,'vet'],[/village office|വില്ലേജ് ഓഫീ/,'village'],[/\b(?:phc|fhc)\b|health cent|ആരോഗ്യ കേന്ദ്ര|ആരോഗ്യകേന്ദ്ര/,'health'],[/jal jeevan|jjm|ജലജീവ|kwa progress/,'MLP'],[/school|സ്കൂൾ|വിദ്യാലയ/,'school']].find(([re])=>re.test(q))?.[1]
+  if(service&&!/near|സമീപ|അടുത്ത|polling|booth|പോളി|project|പദ്ധതി|complaint|പരാതി/.test(q)){
+   const rows=D.services.filter(x=>x.id.startsWith(service)&&(service!=='school'||(!q.includes('valiyad')||x.id==='school-18458')&&(!/chemmankadavu|ചെമ്മങ്കടവ്/.test(q)||x.name.includes('Chemmankadavu'))))
+   return result(t('Kodur public services','കോഡൂർ പൊതുസേവനങ്ങൾ'),t('Selected public records. Verify current availability locally.','തിരഞ്ഞെടുത്ത രേഖകൾ. നിലവിലെ സ്ഥിതി നേരിട്ട് ഉറപ്പാക്കുക.'),'services',rows,rows[0]?.source)
+  }
   const office=[
    ['engineer',/assistant engineer|engineer.*(?:phone|contact|number)|അസിസ്റ്റന്റ് എൻജിനീയ|എഞ്ചിനീയർ/],
    ['agriculture',/agricultur(?:e|al) office|krishi bhavan|കൃഷി ഓഫീ|കൃഷിഭവ/],

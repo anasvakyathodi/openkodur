@@ -1,0 +1,199 @@
+[
+ {
+  "id": "health",
+  "name": "Kodur Family Health Centre",
+  "ml": "കോഡൂർ കുടുംബാരോഗ്യ കേന്ദ്രം",
+  "info": "DHS entry 594 lists PHC Kodur under FHC. Call to check OP hours.",
+  "info_ml": "ആരോഗ്യ വകുപ്പ് പട്ടികയിലെ നമ്പർ 594. ഒപി സമയം വിളിച്ച് ഉറപ്പാക്കുക.",
+  "source": "https://dhs.kerala.gov.in/wp-content/uploads/2025/10/FHC.pdf#page=35",
+  "checked": "2027-01-01",
+  "phone": "0483-2800200",
+  "email": "phckodur@gmail.com"
+ },
+ {
+  "id": "village",
+  "name": "Kodur Village Office",
+  "ml": "കോഡൂർ വില്ലേജ് ഓഫീസ്",
+  "info": "Chemmankadavu, near Ottathara, 676504. Revenue Department.",
+  "info_ml": "ചെമ്മങ്കടവ്, ഒറ്റത്തറയ്ക്ക് സമീപം, 676504. റവന്യൂ വകുപ്പ്.",
+  "source": "https://landrevenue.kerala.gov.in/core/Office_websites/contactus.php?nm=13751375Kodurvillageoffice",
+  "checked": "2027-01-01",
+  "phone": "0483-2800180",
+  "email": "vo-kodur.rev@kerala.gov.in"
+ },
+ {
+  "id": "akshaya",
+  "name": "Valiyad Akshaya Centre",
+  "ml": "വലിയാട് അക്ഷയ കേന്ദ്രം",
+  "info": "Amina Tower, Valiyad, Kodur PO 676504. Check services and fees before visiting.",
+  "info_ml": "അമീന ടവർ, വലിയാട്, കോഡൂർ പി.ഒ. 676504. സേവനങ്ങളും നിരക്കും ഉറപ്പാക്കുക.",
+  "source": "https://www.akshaya.kerala.gov.in/centerstest/2975/akshaya-centre-valiyad-valiyad-malappuram",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "vet",
+  "name": "Kodur Veterinary Dispensary",
+  "ml": "കോഡൂർ മൃഗാശുപത്രി",
+  "info": "Chattipparamba Post, 676504. Animal Husbandry directory entry 68.",
+  "info_ml": "ചട്ടിപ്പറമ്പ പോസ്റ്റ്, 676504. മൃഗസംരക്ഷണ വകുപ്പ് പട്ടികയിലെ നമ്പർ 68.",
+  "source": "https://ahd.kerala.gov.in/en/malappuram/",
+  "checked": "2027-01-01",
+  "email": "vskodur.ahm@kerala.gov.in"
+ },
+ {
+  "id": "school-18458",
+  "name": "U.A.H.M.L.P.S. Valiyad",
+  "ml": "യു.എച്ച്.എം.എൽ.പി.എസ്. വലിയാട്",
+  "info": "KITE lists 24 classrooms, 1 smart. Confirm facilities with school.",
+  "info_ml": "കൈറ്റ് പട്ടികയിൽ 24 ക്ലാസ് മുറികൾ, 1 സ്മാർട്ട്. സൗകര്യങ്ങൾ സ്കൂളിൽ ഉറപ്പാക്കുക.",
+  "source": "https://sametham.kite.kerala.gov.in/18458",
+  "checked": "2027-01-01",
+  "school_code": "18458",
+  "udise": "32051400516",
+  "management": "Aided",
+  "reported_facilities": {
+   "Total Class Room": "24",
+   "Total Smart Class Room": "1",
+   "Computer Lab": "Yes",
+   "Library": "Yes",
+   "Play Ground": "No",
+   "First Aid Room": "No",
+   "Solar Power": "No",
+   "Kitchen": "Yes",
+   "Rainwater Harvesting": "No",
+   "Waste Management System": "No"
+  }
+ },
+ {
+  "id": "school-18435",
+  "name": "G.L.P.S. Kodur",
+  "ml": "ജി.എൽ.പി.എസ്. കോഡൂർ",
+  "info": "KITE lists 4 classrooms, 0 smart. Confirm facilities with school.",
+  "info_ml": "കൈറ്റ് പട്ടികയിൽ 4 ക്ലാസ് മുറികൾ, 0 സ്മാർട്ട്. സൗകര്യങ്ങൾ സ്കൂളിൽ ഉറപ്പാക്കുക.",
+  "source": "https://sametham.kite.kerala.gov.in/18435",
+  "checked": "2027-01-01",
+  "school_code": "18435",
+  "udise": "32051400502",
+  "management": "Government",
+  "reported_facilities": {
+   "Total Class Room": "4",
+   "Total Smart Class Room": "0",
+   "Computer Lab": "No",
+   "Library": "No",
+   "Play Ground": "No",
+   "First Aid Room": "No",
+   "Solar Power": "No",
+   "Kitchen": "Yes",
+   "Rainwater Harvesting": "No",
+   "Waste Management System": "No"
+  }
+ },
+ {
+  "id": "school-18471",
+  "name": "G.M.U.P.S. Chemmankadavu",
+  "ml": "ജി.എം.യു.പി.എസ്. ചെമ്മങ്കടവ്",
+  "info": "KITE lists 32 classrooms, 10 smart. Confirm facilities with school.",
+  "info_ml": "കൈറ്റ് പട്ടികയിൽ 32 ക്ലാസ് മുറികൾ, 10 സ്മാർട്ട്. സൗകര്യങ്ങൾ സ്കൂളിൽ ഉറപ്പാക്കുക.",
+  "source": "https://sametham.kite.kerala.gov.in/18471",
+  "checked": "2027-01-01",
+  "school_code": "18471",
+  "udise": "32051400501",
+  "management": "Government",
+  "reported_facilities": {
+   "Total Class Room": "32",
+   "Total Smart Class Room": "10",
+   "Computer Lab": "No",
+   "Library": "Yes",
+   "Play Ground": "No",
+   "First Aid Room": "No",
+   "Solar Power": "No",
+   "Kitchen": "Yes",
+   "Rainwater Harvesting": "No",
+   "Waste Management System": "No"
+  }
+ },
+ {
+  "id": "school-18080",
+  "name": "P.M.S.A.M.H.S.S. Chemmankadavu",
+  "ml": "പി.എം.എസ്.എ.എം.എച്ച്.എസ്.എസ്. ചെമ്മങ്കടവ്",
+  "info": "KITE lists 37 classrooms, 23 smart. Confirm facilities with school.",
+  "info_ml": "കൈറ്റ് പട്ടികയിൽ 37 ക്ലാസ് മുറികൾ, 23 സ്മാർട്ട്. സൗകര്യങ്ങൾ സ്കൂളിൽ ഉറപ്പാക്കുക.",
+  "source": "https://sametham.kite.kerala.gov.in/18080",
+  "checked": "2027-01-01",
+  "school_code": "18080",
+  "udise": "32051400518",
+  "management": "Aided",
+  "reported_facilities": {
+   "Total Class Room": "37",
+   "Total Smart Class Room": "23",
+   "Computer Lab": "Yes",
+   "Library": "Yes",
+   "Play Ground": "Yes",
+   "First Aid Room": "No",
+   "Solar Power": "No",
+   "Kitchen": "Yes",
+   "Rainwater Harvesting": "No",
+   "Waste Management System": "No"
+  }
+ },
+ {
+  "id": "MLPJJM09219072",
+  "name": "Jal Jeevan Mission · Kodur",
+  "ml": "ജലജീവൻ മിഷൻ · കോഡൂർ",
+  "info": "8 MLD. KWA shows ongoing work despite a completion field dated 31 March 2023. Commissioning remains unverified.",
+  "info_ml": "ദിവസം 80 ലക്ഷം ലിറ്റർ ശേഷി. 2023 മാർച്ച് 31 എന്ന തീയതിക്കു ശേഷവും പണി തുടരുന്നതായി രേഖയുണ്ട്. പ്രവർത്തനം തുടങ്ങിയതായി ഉറപ്പില്ല.",
+  "source": "https://pask.kwa.kerala.gov.in/project/profile/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU",
+  "checked": "2027-01-01",
+  "administrative_sanction_INR": 644525000,
+  "technical_sanction_INR": 617800000,
+  "order": "G.O.(Rt)No.489/2021/WRD",
+  "commissioning_date": null
+ },
+ {
+  "id": "MLPJJM09219072P1",
+  "name": "KWA 1 · Pumps, distribution and tap connections",
+  "ml": "ജല അതോറിറ്റി 1 · പമ്പുകളും വിതരണവും ടാപ്പ് കണക്ഷനുകളും",
+  "info": "2026-11-09 · 46% progress reported for this package only.",
+  "info_ml": "2026-11-09 · ഈ ഭാഗത്ത് 46% പുരോഗതി രേഖപ്പെടുത്തി.",
+  "source": "https://pask.kwa.kerala.gov.in/project/profile/reference/3b5f657f49a25ad6dae77d4e048d1003hYiJeYY",
+  "checked": "2027-01-01",
+  "parent": "MLPJJM09219072",
+  "reported": "2026-11-09",
+  "progress_percent": 46,
+  "sources": [
+   "https://pask.kwa.kerala.gov.in/project/profile/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU"
+  ],
+  "start": "2022-11-04",
+  "scheduled_completion": "2024-05-03"
+ },
+ {
+  "id": "MLPJJM09219072P2",
+  "name": "KWA 2 · Intake and elevated tanks",
+  "ml": "ജല അതോറിറ്റി 2 · കിണറും ജലസംഭരണികളും",
+  "info": "2026-04-21 · 65% progress reported for this package only.",
+  "info_ml": "2026-04-21 · ഈ ഭാഗത്ത് 65% പുരോഗതി രേഖപ്പെടുത്തി.",
+  "source": "https://pask.kwa.kerala.gov.in/project/profile/reference/30875cf3491d376f2b9815c231b3e1a5hoeEe4M",
+  "checked": "2027-01-01",
+  "parent": "MLPJJM09219072",
+  "reported": "2026-04-21",
+  "progress_percent": 65,
+  "sources": [
+   "https://pask.kwa.kerala.gov.in/project/profile/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU"
+  ]
+ },
+ {
+  "id": "MLPJJM09219072P3",
+  "name": "KWA 3 · Water treatment plant",
+  "ml": "ജല അതോറിറ്റി 3 · ജലശുദ്ധീകരണ പ്ലാന്റ്",
+  "info": "2026-04-21 · 88% progress reported for this package only.",
+  "info_ml": "2026-04-21 · ഈ ഭാഗത്ത് 88% പുരോഗതി രേഖപ്പെടുത്തി.",
+  "source": "https://pask.kwa.kerala.gov.in/project/profile/reference/ad01564d8f0f4da5627726cc96f717d6hoeEe4c",
+  "checked": "2027-01-01",
+  "parent": "MLPJJM09219072",
+  "reported": "2026-04-21",
+  "progress_percent": 88,
+  "sources": [
+   "https://pask.kwa.kerala.gov.in/project/profile/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU"
+  ]
+ }
+]

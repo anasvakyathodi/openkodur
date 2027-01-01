@@ -70,7 +70,7 @@ export function mount(D){
   input.placeholder=t('Ask a question…','ചോദ്യം എഴുതുക…');input.setAttribute('aria-label',input.placeholder)
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
   caption.textContent=t('Use NVIDIA AI · Sends your question to NVIDIA','NVIDIA AI ഉപയോഗിക്കുക · ചോദ്യം NVIDIA യിലേക്ക് അയയ്ക്കും')
-  el('#privacy').textContent=ai.checked?t('AI may make mistakes. Check sources. No personal details.','AI മറുപടി പരിശോധിക്കുക. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.'):connected?t('Agent + MCP connected · On-device · No personal details','ഏജന്റ് + MCP ബന്ധിപ്പിച്ചു · വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
+  el('#privacy').textContent=ai.checked?t('AI may make mistakes. Check sources. No personal details.','AI മറുപടി പരിശോധിക്കുക. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.'):connected?t('Local search · Leave out personal details','വ്യക്തിവിവരങ്ങൾ നൽകരുത്'):t('Record search runs on this device. No personal details.','ഈ ഉപകരണത്തിൽ മാത്രം തിരയുന്നു. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')
  }
  function options(){
   suggest.replaceChildren()
@@ -108,7 +108,14 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){stopVoice();turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';make(history,'div',t('I can search Kodur records, compare project spending, explain benefits or draft a request for records. Try a question below.','പദ്ധതികൾ, ചെലവ്, ആനുകൂല്യങ്ങൾ എന്നിവ തിരയാം. രേഖകൾ ചോദിക്കാനുള്ള അപേക്ഷയും തയ്യാറാക്കാം. താഴെ ഒരു ചോദ്യം തിരഞ്ഞെടുക്കാം.'),'answer');options()}
+ function welcome(){stopVoice();turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';const intro=make(history,'div','','intro')
+  make(intro,'h1',t('Ask about Kodur','കോഡൂരിനെക്കുറിച്ച് ചോദിക്കാം'))
+  make(intro,'p',t('Ask in English or Malayalam. Check the sources in each answer.','മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം. മറുപടിക്കൊപ്പം ഉറവിടവും കാണാം.'))
+  const tasks=make(intro,'div','','tasks')
+  for(const [title,url] of [[t('Benefits','ആനുകൂല്യങ്ങൾ'),'#benefits'],[t('Ward map','വാർഡ് ഭൂപടം'),'#wards'],[t('Complaint PDF','പരാതി PDF'),'']]){
+   if(url)make(tasks,'a',title).href=url
+   else make(tasks,'button',title).dataset.complaint=''
+  };options()}
  const add=(text,cls='answer')=>make(history,'div',text,cls)
  function finish(n){options();history.scrollTop=n.offsetTop-12;input.focus({preventScroll:true})}
  function guide(c,x){
@@ -128,6 +135,7 @@ export function mount(D){
    make(c,'small',view[0]);make(c,'strong',view[1])
    if(kind==='capabilities')action(c,view[2],()=>send(view[2]))
    else make(c,'div',view[2])
+   if(x.phone)make(c,'a',x.phone).href='tel:'+x.phone
    if(x.service_url)source(c,x.service_url,t('Open service','സേവനം തുറക്കുക'))
    for(const [i,url] of [...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).entries())source(c,url,t('Source ','രേഖ ')+(i+1))
   }else if(kind==='workrecords'){
@@ -258,6 +266,7 @@ export function mount(D){
  async function send(q){
   q=q.trim();if(!q||input.readOnly)return
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
+  history.querySelector('.intro')?.remove()
   add(q,'user');input.value=''
   if(attached){
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))

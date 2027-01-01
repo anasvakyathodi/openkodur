@@ -27,7 +27,7 @@ function render(kind,a){
  if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
  return grid(a.map(x=>{
  const view=civicView(kind,x,t)
- if(view)return card(view[0],view[1],(kind==='capabilities'?btn(view[2]):'<p>'+esc(view[2])+'</p>')+'<p>'+[...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).map((u,i)=>link(u,t('Source ','രേഖ ')+(i+1))).join(' · ')+'</p>'+(x.service_url?link(x.service_url,t('Open service','സേവനം തുറക്കുക')):''))
+ if(view)return card(view[0],view[1],(x.phone?'<a href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a>':'')+(kind==='capabilities'?btn(view[2]):'<p>'+esc(view[2])+'</p>')+'<p>'+[...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).map((u,i)=>link(u,t('Source ','രേഖ ')+(i+1))).join(' · ')+'</p>'+(x.service_url?link(x.service_url,t('Open service','സേവനം തുറക്കുക')):''))
  if(kind==='priorities')return card(t(x.scope,x.scope==='Kodur'?'കോഡൂർ':'വലിയാട്')+' · '+x.reviewed,t(x.name,x.ml),'<p>'+esc(t(x.analysis,x.analysis_ml))+'</p>'+x.sources.map((url,i)=>link(url,t('Source ','രേഖ ')+(i+1))).join(' · ')+(x.projects_2026_27.length?'<details><summary>'+t('Related 2026–27 projects','ബന്ധപ്പെട്ട 2026–27 പദ്ധതികൾ')+'</summary>'+x.projects_2026_27.map(id=>D.sulekha.find(m=>m.year==='2026-2027'&&m.project===id)).filter(Boolean).map(m=>'<p>'+link(m.source,'#'+m.project+' · '+m.title)+'<br>'+totals(m,t)+'</p>').join('')+'</details>':''))
  if(kind==='followup')return card('2025–26 #'+x.project+' · '+label(x,t),x.short_label,lines(x,t).map(line=>'<p>'+esc(line)+'</p>').join('')+link(x.source,'PDF · '+x.page)+' · '+link(portal,'Sulekha · 2025–26 p. '+x.old_page)+x.links.map((url,i)=>' · '+link(url,t('Tender ','ടെൻഡർ ')+(i+1))).join(''))
  if(kind==='sulekha')return card(x.year+' #'+x.project,x.title,'<p>'+totals(x,t)+'</p>'+link(x.source,'Sulekha · '+x.page))
@@ -55,7 +55,7 @@ function page(){
 function renderPage(){
  dispose?.(); dispose=null
  if(map){map.remove();map=null}
- const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),updates:t('New documents','പുതിയ രേഖകൾ'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ const tabs={ask:t('Chat','ചാറ്റ്'),browse:t('Browse','തിരയാം'),services:t('Local services','പ്രാദേശിക സേവനങ്ങൾ'),finance:t('Budget & accounts','ബജറ്റും കണക്കുകളും'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),updates:t('New documents','പുതിയ രേഖകൾ'),data:t('Open data','തുറന്ന ഡാറ്റ')}
  let id=location.hash.slice(1).split('?')[0];if(!Object.hasOwn(tabs,id))id='ask'
  document.body.dataset.page=id
  document.body.classList.toggle('tracking',id==='followup'||id==='priorities')
@@ -63,10 +63,7 @@ function renderPage(){
  $('#language').innerHTML=icon('M2 5h12M8 2v3M4 9q2 4 7 6M12 5q-1 8-10 12M12 21l5-13 5 13M14 17h6')+t('മലയാളം','English')
  $('#launch').setAttribute('aria-label',t('Ask OpenKodur','ചോദിക്കാം'))
  $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
- const nav=['ask','benefits','projects','wards','priorities','followup','evidence','programmes','updates','data'].map(k=>[k,tabs[k]]).map(([k,v])=>'<a href="#'+k+'" '+(k===id?'aria-current=page':'')+'>'+v+'</a>')
- $('nav').innerHTML=nav.slice(0,4).join('')+'<button id=more aria-expanded=false>'+t('More','കൂടുതൽ')+' ▾</button><div class=extra>'+'<span class=mobileProjects>'+nav[2]+'</span><span class=mobileWard>'+nav[3]+'</span>'+nav.slice(4).join('')+'</div>'
- $('#more').onclick=e=>{let on=$('nav').classList.toggle('expanded');e.currentTarget.setAttribute('aria-expanded',on)}
- $('nav').classList.remove('expanded')
+ $('nav').innerHTML=['ask','browse'].map(k=>'<a href="#'+k+'" '+((k==='ask')===(id==='ask')?'aria-current="'+(id===k?'page':'location')+'"':'')+'>'+icon(k==='ask'?'M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM7 9h9M7 13h5':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')+tabs[k]+'</a>').join('')
  const checkList=Object.values(D.status.checks)
  const failures=Object.values(D.status.checks).filter(x=>x.error).length
  $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. Search runs locally. Optional AI sends questions to NVIDIA.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. AI തിരഞ്ഞെടുത്താൽ ചോദ്യം NVIDIA യിലേക്ക് അയയ്ക്കും.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
@@ -90,10 +87,33 @@ function renderPage(){
   $('#filter').oninput=$('#match').onchange=update;update();return
  }
  if(id==='ask'){
- top.innerHTML='<div class="start"><div><h1>'+t('How can we help?','എങ്ങനെ സഹായിക്കാം?')+'</h1><p>'+t('Ask about Kodur in English or Malayalam.','കോഡൂരിനെക്കുറിച്ച് മലയാളത്തിൽ ചോദിക്കാം.')+'</p></div></div><div class="shortcuts"><a href="#benefits">'+t('Find benefits','ആനുകൂല്യങ്ങൾ')+'</a><button data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF')+'</button><a href="#wards">'+t('Find my ward','എന്റെ വാർഡ്')+'</a></div><div id="chatHome"></div>'
- top.insertAdjacentHTML('beforeend','<div class="quicklinks"><a href="#evidence">'+t('Local issues','പ്രാദേശിക പ്രശ്നങ്ങൾ')+'</a><a href="#priorities">'+t('Development priorities','വികസന മുൻഗണനകൾ')+'</a><a href="#followup">'+t('80 zero-spending projects','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ')+'</a><a href="#updates">'+t('New documents','പുതിയ രേഖകൾ')+'</a></div>')
- const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
- out.innerHTML=title('Kodur in 2025–26','കോഡൂർ 2025–26')+'<div class=stats>'+[[t('Plan outlay','പദ്ധതി അടങ്കൽ'),money(sum('outlay_INR'))],[t('Reported spending','രേഖപ്പെടുത്തിയ ചെലവ്'),money(sum('spent_INR'))],[t('Projects reporting zero spend','ചെലവ് പൂജ്യമായ പദ്ധതികൾ'),D.projects.filter(x=>!x.spent_INR).length+' / '+D.projects.length]].map(([a,b],i)=>'<a class=stat href="#'+(i===2?'followup':'projects')+'"><small>'+a+'</small><strong>'+b+'</strong>'+(i===2?'<small>'+t('Work status unknown','പ്രവൃത്തി നില വ്യക്തമല്ല')+'</small>':'')+'</a>').join('')+'</div><p>'+link(plan+'#page=24',t('Annual plan · 13 May 2026','വാർഷിക പദ്ധതി · 13 മേയ് 2026'))+' · '+t('Zero expenditure alone cannot establish whether work started.','ചെലവ് പൂജ്യമായാലും പണി തുടങ്ങിയിട്ടില്ലെന്ന് ഉറപ്പിക്കാനാവില്ല.')+'</p>'+title('Find help for your household','സഹായ പദ്ധതികൾ')+'<a href="#benefits">'+t('View all benefit guides','എല്ലാ ആനുകൂല്യങ്ങളും')+' →</a>'+grid(D.benefits.slice(0,3).map((x,i)=>'<a class="stat homeBenefit" href="#benefits?scheme='+i+'"><h3>'+esc(t(x.name,x.ml))+' →</h3><p>'+esc(t(x.who,x.who_ml))+'</p></a>').join(''));return
+  top.innerHTML='<div id="chatHome"></div>'
+  return
+ }
+ if(id==='browse'){
+  const groups=[[t('Everyday help','ദൈനംദിന സഹായം'),['benefits','services','complaint','programmes']],[t('My neighbourhood','എന്റെ നാട്'),['wards','evidence','priorities']],[t('Public money','പൊതുപണം'),['projects','finance','followup']],[t('Sources','ഉറവിടങ്ങൾ'),['updates','data']]]
+  top.innerHTML='<h1>'+t('Explore Kodur','കോഡൂരിനെ അറിയാം')+'</h1><input id="findTopic" type="search" placeholder="'+t('Find a topic','വിഷയം തിരയുക')+'" aria-label="'+tabs.browse+'">'
+  const draw=()=>{
+   const term=$('#findTopic').value.trim().toLowerCase()
+   out.innerHTML=groups.map(([heading,keys])=>{
+    const items=keys.filter(k=>[heading,tabs[k],k,({services:'water schools health akshaya ജലം സ്കൂൾ അക്ഷയ',benefits:'pension പെൻഷൻ',complaint:'pdf പരാതി',finance:'budget accounts ബജറ്റ്',wards:'voters വോട്ടർമാർ'})[k]].join(' ').toLowerCase().includes(term))
+    return items.length?'<section><h2>'+heading+'</h2>'+items.map(k=>k==='complaint'?'<button data-complaint="">'+t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക')+' <span>→</span></button>':'<a href="#'+k+'">'+tabs[k]+' <span>→</span></a>').join('')+'</section>':''
+   }).join('')||'<p>'+t('No topic found.','വിഷയം കണ്ടെത്തിയില്ല.')+' <a href="#ask">'+tabs.ask+' →</a></p>'
+  }
+  $('#findTopic').oninput=draw;draw();return
+ }
+ if(id==='finance'||id==='services'){
+  const finance=id==='finance'
+  top.innerHTML+=(finance?'<p>'+t('Budget figures are estimates. Accounts reflect a different year. A zero estimate alone cannot establish cancellation.','ബജറ്റ് തുകകൾ പ്രതീക്ഷിതമാണ്. വാർഷിക കണക്കുകൾ മറ്റൊരു വർഷത്തേതാണ്. പൂജ്യം എന്നത് പദ്ധതി റദ്ദാക്കിയതിന് തെളിവല്ല.')+'</p><select id="book" aria-label="'+tabs.finance+'"><option value="budget">'+t('Budget','ബജറ്റ്')+' · 2025–27</option><option value="accounts">'+t('Accounts','കണക്കുകൾ')+' · 2024–25</option></select>':'<p>'+t('Selected offices, schools and water works. Confirm current details with the office.','തിരഞ്ഞെടുത്ത ഓഫീസുകൾ, സ്കൂളുകൾ, ജലവിതരണ പ്രവൃത്തികൾ. നിലവിലെ സ്ഥിതി ഓഫീസിൽ ഉറപ്പാക്കുക.')+'</p>')+' <input type="search" id="findRow" aria-label="'+tabs[id]+'" placeholder="'+(finance?t('English title or code','ഇംഗ്ലീഷ് പേര് / കോഡ്'):t('Find a service','സേവനം തിരയുക'))+'">'
+  function draw(limit=12){
+   const kind=finance?$('#book').value:'services',term=$('#findRow').value.toLowerCase().trim()
+   const matches=D[kind].filter(x=>JSON.stringify(x).toLowerCase().includes(term))
+   out.innerHTML='<p>'+matches.length+t(' records',' രേഖകൾ')+'</p>'+render(kind,matches.slice(0,limit))+(matches.length>limit?'<button id="nextRows">'+t('Show more','കൂടുതൽ കാണുക')+'</button>':'')
+   if($('#nextRows'))$('#nextRows').onclick=()=>draw(limit+12)
+  }
+  $('#findRow').oninput=()=>draw()
+  if(finance)$('#book').onchange=()=>{ $('#findRow').value='';draw() }
+  draw();return
  }
  if(id==='updates'){
   const items=D.status.history||[]
@@ -168,6 +188,5 @@ function renderPage(){
  function filter(){let q=$('#filter').value.trim().toLowerCase(),a=D[id].filter(x=>(id==='projects'?(!$('#zero').checked||!x.spent_INR)&&(x.short_label.toLowerCase().includes(q.replace('വലിയാട്','valiyad'))||String(x.project)===q):Object.values(x).join(' ').toLowerCase().includes(q)));out.innerHTML=a.length?render(id,a):'<p>'+t('No matches in this list.','ഈ പട്ടികയിൽ ഫലങ്ങൾ ലഭ്യമല്ല.')+'</p>'}
  $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('expanded')){$('#more').click();$('#more').focus()}})
-document.onclick=e=>{if(!e.target.closest('nav')&&$('nav').classList.contains('expanded'))$('#more').click();const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-'+(rows[0]?.year||'2025-26')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-'+(rows[0]?.year||'2025-26')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
 try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);complaints(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.innerHTML='<p>Could not load records. രേഖകൾ ലഭിച്ചില്ല.</p><button id=retry>Retry · വീണ്ടും ശ്രമിക്കുക</button>';$('#retry').onclick=()=>location.reload()}

@@ -367,3 +367,55 @@ body[data-page=ask] main,body[data-page=ask] footer{max-width:940px}
 .workPanel{border-block:1px solid var(--edge);padding:16px 0;margin:12px 0}
 .workPanel summary{min-height:44px;cursor:pointer}
 #workNote{font-size:15px}
+
+/* Two primary destinations */
+body header nav.wrap,html[lang=ml] body header nav.wrap{display:flex;gap:6px;justify-content:center}
+body header nav.wrap a{justify-content:center;gap:8px;padding:8px 18px;font-size:15px}
+body header nav.wrap svg{width:18px}
+body[data-page=ask] main.wrap{max-width:800px;padding:18px 0 0;margin:0 auto}
+#chatHome #agent[open]{background:transparent;box-shadow:none;border:0;border-radius:0;height:clamp(500px,calc(100dvh - 116px),810px);display:flex}
+#chatHome #agent .head{background:none;color:var(--ink);padding:0 8px}
+#chatHome #agent .head button{color:var(--pine);border-color:var(--edge)}
+#chatHome #alanguage,#chatHome #agent:has(.intro) .head{display:none}
+#chatHome .history:has(.intro){display:flex;padding:0}
+.intro{text-align:center;margin:auto;width:100%;padding:14px}
+.intro:before{content:'';display:block;background:url(kodur.svg) center/cover;width:min(100%,370px);aspect-ratio:3/1;border-radius:80px;margin:0 auto 20px}
+.intro h1,html[lang=ml] .intro h1{font-size:clamp(24px,4vw,38px);margin:0;line-height:1.45}
+.intro p{max-width:440px;margin:8px auto 22px}
+.tasks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tasks a,.tasks button{display:inline-flex;align-items:center;background:#e6f1e9;padding:9px 14px;min-height:44px;font-size:14px;font-weight:600;color:var(--pine);border:0;border-radius:12px;text-decoration:none}
+#chatHome .suggest{padding:8px 2px}
+#chatHome .mode{order:4;background:transparent;padding:6px 4px;font-size:13px}
+#chatHome #composer{margin:3px 1px 6px;padding:10px;box-shadow:0 5px 22px #1347350c;border-radius:18px}
+#chatHome #composer:focus-within{outline:2px solid #147458}
+#chatHome #message:focus{outline:0}
+#chatHome #dictation{margin:3px 4px}
+#chatHome #privacy{order:5;display:block;margin:0 4px 6px}
+body[data-page=browse] main{max-width:870px}
+#findTopic{width:100%;max-width:none;margin-bottom:18px}
+body[data-page=browse] #results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px;align-items:start}
+body[data-page=browse] #results section{background:white;border:1px solid var(--edge);border-radius:18px;padding:18px 20px}
+body[data-page=browse] #results h2{font-size:18px;margin:0 0 10px}
+body[data-page=browse] #results :is(a,button){display:flex;justify-content:space-between;text-align:left;align-items:center;min-height:52px;width:100%;font-size:16px;color:var(--pine);font-weight:550;border:0;border-top:1px solid var(--edge);padding:8px 0;background:none;text-decoration:none;border-radius:0}
+body[data-page=browse] #results :is(a,button):hover,.tasks :is(a,button):hover{background:#eff8f2}
+#nextRows{margin:20px 0}
+#book,#findRow{max-width:100%;margin:6px 0}
+@media(max-width:760px){
+ body header nav.wrap a{flex:1}
+ body[data-page=ask] main.wrap{padding:0}
+ #chatHome #agent[open]{height:max(455px,calc(100dvh - 127px))}
+ .intro{padding:10px 0}
+ .intro:before{width:min(78%,290px);margin-bottom:14px}
+ .intro p{font-size:15px;margin:6px auto 14px}
+ .tasks{gap:5px}
+ .tasks a,.tasks button{font-size:13px;padding:6px 9px}
+ #chatHome #agent .suggest button{font-size:13px}
+ #chatHome #agent .suggest{padding:4px 1px}
+ #chatHome #composer{padding:6px;margin:4px}
+ #chatHome .mode{font-size:12px}
+}
+@media(max-height:700px){.intro:before{display:none}.intro p{font-size:14px;margin:4px auto}.intro{padding:0}}
+#chatHome #agent:has(.intro) .suggest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+#chatHome #agent:has(.intro) .suggest button{white-space:normal;line-height:1.35;padding:5px;min-width:0}
+@media(min-width:761px){#chatHome #agent:has(.intro) .suggest{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:660px){#chatHome #agent:has(.intro) .suggest button:nth-child(n+3){display:none}}

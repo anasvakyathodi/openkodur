@@ -39,3 +39,10 @@ SEC 2020 candidate vote columns, pages 1026–1027 https://www.sec.kerala.gov.in
 SEC 2025 elected members, p.335 https://www.sec.kerala.gov.in/public/elercd/download/23cc3170-ceef-4030-a4a2-322f1648a4aa#page=335
 Malappuram result gazette, 19 December 2025, pp.77–78 https://www.sec.kerala.gov.in/public/elercd/download/f4b20c56-eefe-459a-b178-8cc63d7b6ac8#page=77
 Only public aggregate counts were extracted from the historical candidate vote columns. The margin is the highest vote count minus the second highest. Valiyad in 2020 is split across two PDF pages. Candidate sums cannot establish turnout. The 2025 directory does not state vote totals. Historical boundaries and numbers differ from current ones.
+
+Budget and accounts
+https://kodurpanchayat.lsgkerala.gov.in/en/report/budget-report
+https://kodurpanchayat.lsgkerala.gov.in/en/report/annual-financial-statement
+Budget summary p.24, English comparative lines pp.25–32. Estimates only. Accounts use the printed period ending 31 March 2025. Each JSON row links to its page.
+Selected public services
+See services.json for exact DHS, Revenue, Akshaya, Animal Husbandry, KITE Sametham and Kerala Water Authority profile links and dates. Schools and individual packages have automated checks. Other entries are manually reviewed snapshots. Facility fields are self-reported. No claim of exhaustive coverage or commissioning.

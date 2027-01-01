@@ -1,0 +1,532 @@
+[
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "110000000",
+  "name": "Tax Revenue",
+  "schedule": "I-1",
+  "amount_INR": 11148236,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "120000000",
+  "name": "Assigned Revenue & Compensation",
+  "schedule": "I-2",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "130000000",
+  "name": "Rental Income from Panchayat Properties",
+  "schedule": "I-3",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "140000000",
+  "name": "Fees & User Charges",
+  "schedule": "I-4",
+  "amount_INR": 6450712,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "150000000",
+  "name": "Sales & Hire Charges",
+  "schedule": "I-5",
+  "amount_INR": 134730,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "160000000",
+  "name": "Revenue Grants, Contributions & Compensation",
+  "schedule": "I-6",
+  "amount_INR": 166007456,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "170000000",
+  "name": "Income from Investments",
+  "schedule": "I-7",
+  "amount_INR": 534241,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "171000000",
+  "name": "Interest Earned",
+  "schedule": "I-8",
+  "amount_INR": 987504,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "180000000",
+  "name": "Other Income",
+  "schedule": "I-9",
+  "amount_INR": 162526,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "210000000",
+  "name": "Establishment Expenses",
+  "schedule": "I-10",
+  "amount_INR": 13880855,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "220000000",
+  "name": "Administrative Expenses",
+  "schedule": "I-11",
+  "amount_INR": 1787466,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "230000000",
+  "name": "Operations & Maintenance",
+  "schedule": "I-12",
+  "amount_INR": 2048144,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "240000000",
+  "name": "Interest & Finance Charges",
+  "schedule": "I-13",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "250000000",
+  "name": "Decentralised Plan Programme - Productive Sector",
+  "schedule": "I-14",
+  "amount_INR": 9411102,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "251000000",
+  "name": "Decentralised Plan Programme - Service Sector",
+  "schedule": "I-14(A)",
+  "amount_INR": 48207973,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "252000000",
+  "name": "Decentralised Plan Programme - Infrastructure Sector",
+  "schedule": "I-14(B)",
+  "amount_INR": 14417081,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "253000000",
+  "name": "Decentralised Plan Programme - Projects not included in Sector Division",
+  "schedule": "I-14(C)",
+  "amount_INR": 10686056,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "254000000",
+  "name": "Expenditure of Transferred Institutions and State Sponsored Schemes",
+  "schedule": "I-14(D)",
+  "amount_INR": 63650700,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "255000000",
+  "name": "Maintenance Projects",
+  "schedule": "I-14(E)",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "256000000",
+  "name": "Other Revenue Grants and Funds - Revenue Expenses",
+  "schedule": "I-14(F)",
+  "amount_INR": 1115579,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "260000000",
+  "name": "Grants, Contributions and Compensations from Own Fund",
+  "schedule": "I-15",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "270000000",
+  "name": "Provisions & Write off",
+  "schedule": "I-16",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "271000000",
+  "name": "Miscellaneous Expenses on Disposal of Assets and Invenstments",
+  "schedule": "I-17",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "272000000",
+  "name": "Depreciation",
+  "schedule": "I-17(A)",
+  "amount_INR": 7682697,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "190000000",
+  "name": "Prior Period Income",
+  "schedule": "I-19",
+  "amount_INR": -100274,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Income and expenditure",
+  "account_code": "290000000",
+  "name": "Prior period Expenses",
+  "schedule": "I-18",
+  "amount_INR": 1880432,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Income_Expenditure_2025-26_board24-06-25-0.5089217526172437.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "310000000",
+  "name": "Panchayat (General) Fund",
+  "schedule": "B-1",
+  "amount_INR": 33278759,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "311000000",
+  "name": "Earmarked Funds",
+  "schedule": "B-2",
+  "amount_INR": 47980,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "312000000",
+  "name": "Reserves",
+  "schedule": "B-3",
+  "amount_INR": 103517903,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "320000000",
+  "name": "Grants, Funds and Contributions for specific purposes",
+  "schedule": "B-4",
+  "amount_INR": 27206787,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "330000000",
+  "name": "Secured Loans",
+  "schedule": "B-5",
+  "amount_INR": 7434898,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "331000000",
+  "name": "Unsecured Loans",
+  "schedule": "B-6",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "340000000",
+  "name": "Deposits Received",
+  "schedule": "B-7",
+  "amount_INR": 159919,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "341000000",
+  "name": "Deposit works",
+  "schedule": "B-8",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "350000000",
+  "name": "Other Liabilities",
+  "schedule": "B-9",
+  "amount_INR": 2215513,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "360000000",
+  "name": "Provisions",
+  "schedule": "B-10",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "410000000",
+  "name": "Fixed Assets",
+  "schedule": "B-11",
+  "amount_INR": 15297409,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "412000000",
+  "name": "Capital Work-in-Progress",
+  "schedule": "B-11(b)",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "413000000",
+  "name": "Annual Plan - Capital Expences (Productive Sector)",
+  "schedule": "B11-(c)",
+  "amount_INR": 1072926,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "414000000",
+  "name": "Annual Plan - Capital Expences (Service Sector)",
+  "schedule": "B11-(d)",
+  "amount_INR": 24049021,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "415000000",
+  "name": "Annual Plan - Capital Expences (Infrastructure Sector)",
+  "schedule": "B11-(e)",
+  "amount_INR": 81487343,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "416000000",
+  "name": "Accumulated Depreciation",
+  "schedule": "B-11(a)",
+  "amount_INR": -36412792,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "420000000",
+  "name": "Investment –General Fund",
+  "schedule": "B-12",
+  "amount_INR": 9638565,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "421000000",
+  "name": "Sundry Debtors #",
+  "schedule": "B-13",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "430000000",
+  "name": "Stock in Hand (Inventories)",
+  "schedule": "B-14",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "431000000",
+  "name": "Sundry Debtors (Receivables)",
+  "schedule": "B-15",
+  "amount_INR": 4918198,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "432000000",
+  "name": "Accumulated provision against bad and doubtful (Receivables)",
+  "schedule": "B-15(a)",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "440000000",
+  "name": "Pre-paid Expenses",
+  "schedule": "B-16",
+  "amount_INR": 7848494,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "450000000",
+  "name": "Cash and Bank Balance",
+  "schedule": "B-17",
+  "amount_INR": 63821188,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "460000000",
+  "name": "Loans, advances and deposits",
+  "schedule": "B-18",
+  "amount_INR": 2141407,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "461000000",
+  "name": "Accumulated provision against Loans, Advances and Deposits",
+  "schedule": "B-18(a)",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "470000000",
+  "name": "Other Assets",
+  "schedule": "B-19",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ },
+ {
+  "year": "2024-2025",
+  "statement": "Balance sheet",
+  "account_code": "480000000",
+  "name": "Miscellaneous Expenditure to be written off",
+  "schedule": "B-20",
+  "amount_INR": 0,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Balance_sheet_2024-25_apporved_on_24-06-25-0.33801096429720623%20%281%29_0.pdf#page=1",
+  "checked": "2027-01-01"
+ }
+]
