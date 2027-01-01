@@ -1,0 +1,71 @@
+export const names=['projects','wards','places','benefits','programmes','evidence','status'];
+export const sec='https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
+export const money=n=>'₹'+n.toLocaleString('en-IN');
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
+const topics=[
+['road','road|റോഡ|റോഡ്|റോഡു|റോഡ്‌','road|lane|path|interlock|resurfacing'],
+['water','water|വെള്ള|ജലജീവ|കുടിവെള|vellam|jjm','water|pipeline|pipe |tap |tank|ജലജീവ'],
+['light','street ?light|വിളക്ക|തെരുവു?വെളിച്ച|ലൈറ്റ്','streetlight'],
+['waste','waste|garbage|മാലിന്യ|മാലിന|മാലിന്യം|haritha|maliny','waste|garbage|haritha|dumping|bio bin|mcf'],
+['anganwadi','anganwa|anganva|അങ്കണവാ|അംഗനവാ|അങ്കനവാ','anganwa|childcare'],
+['school','school|സ്കൂൾ|സ്‌കൂൾ|വിദ്യാല','school|education|glps|gmup'],
+['health','health|hospital|clinic|ആരോഗ്യ|ആശുപത്രി','fhc|phc|fwc|health|palliative|clinic|hospital'],
+['housing','housing|ലൈഫ്|വീട|ഭവന|life mission','life |house repair'],
+['farm','farm|agri|കൃഷി|കാർഷിക','farm|krishi|paddy|cultivation|agro|crop'],
+['drain','drain|ഓടകൾ|ഓടയുടെ|ചാൽ|തോട്','drain|canal|stream|culvert|തോട്'],
+['bridge','bridge|പാലം|പാലത്ത','bridge'],
+['bus','bus|ബസ്','bus|platform'],
+['flood','flood|വെള്ളപ്പൊക്ക|പ്രളയ','flood'],
+['scholarship','scholarship|സ്കോളർ','scholarship']];
+export function ask(D,input,lang='auto'){
+ let q=norm(input),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
+ const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
+ const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
+ if(!q)return unavailable();
+ if(/state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>q.includes(k)));
+ if(/benefit|pension|eligib|deadline|documents|schemes|apply|അപേക്ഷ|രേഖകൾ|പെൻഷ|പെന്‍ഷ|സഹായം|ആനുകൂല്യ|അവസാന തീയതി|വേതനം|penshan|pension|unemployment|widow|വിധവ/.test(q)){
+  let a=b.length?b:/pension|പെൻഷ|പെന്‍ഷ/.test(q)?D.benefits.slice(0,5):D.benefits;
+  if(/വിവാഹസഹായ|marriage|wedding|കല്യാണ/.test(q))a=D.benefits.slice(-1);
+  return result(t('Benefit guide','ആനുകൂല്യങ്ങൾ'),t('Check eligibility and intake with Kodur before applying. Never send documents here.','അപേക്ഷിക്കുന്നതിന് മുമ്പ് പഞ്ചായത്തിൽ ഉറപ്പാക്കുക. ഇവിടെ രേഖകൾ അയക്കരുത്.'),'benefits',a)
+ }
+ const old=/2020|2015|former|old ward|മുൻ വാർഡ്|പഴയ/.test(q);
+ const wn=q.match(/(?:ward|വാർഡ(?:്|ു)?|വാർഡ്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,2})\b|(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/);
+ const no=Number(wn?.[1]||wn?.[2]);
+ let w=D.wards.find(x=>q.includes(norm(x.Ward_Name))||q.includes(norm(x.WardMal))||q.includes(norm(x.WardMal).replace(/്$/,'')));
+ if(!w&&/valiyad|വലിയാ[ടട്ട]|വലിയാ[ട]്/.test(q))w=D.wards[12];
+ if(!w&&/ചേളൂ|ചെളൂ/.test(q))w=D.wards[11];
+ if(!w&&/east kodoor|ഈസ്റ്റ് കോഡൂ/.test(q))w=D.wards[9];
+ if(no===10&&!w&&!old&&!/current|now|ഇപ്പോ|നിലവ/.test(q))return result(t('Which Ward 10?','ഏത് പത്താം വാർഡ്?'),t('Today it is East Kodur. In 2020 it was Valiyad, now Ward 13. Choose a name.','ഇപ്പോൾ ഈസ്റ്റ് കോഡൂർ. 2020ൽ വലിയാട് ആയിരുന്നു. വലിയാട് ഇപ്പോൾ വാർഡ് 13. പേര് തിരഞ്ഞെടുക്കുക.'),'choose',[D.wards[9],D.wards[12]],sec);
+ if(no&&!w)w=old?(no===10?D.wards[12]:no===8?D.wards[9]:null):D.wards[no-1];
+ if(wn&&!w)return unavailable();
+ const loc=w?(ml?w.WardMal:w.Ward_Name):'';
+ const hint=w?.WardNumber===13?t('Valiyad is Ward 13 today and was Ward 10 in 2020. ','വലിയാട് ഇപ്പോൾ വാർഡ് 13, 2020ൽ വാർഡ് 10. '):'';
+ const topic=topics.find(x=>new RegExp(x[1]).test(q)), rx=topic?new RegExp(topic[2],'i'):null;
+ const zero=/zero|no (?:booked )?(?:spend|expend)|unspent|not spent|പൂജ്യ|ചെലവില്ല|ചെലവാകാത്ത|ചെലവഴിക്കാത്ത|ചെലവഴിച്ചിട്ടില്ല|ചെലവ് (?:രേഖപ്പെടുത്താത്ത|ഇല്ല|പൂജ്യം|വരാത്ത|ചെയ്യാത്ത|0)|chelavil|chelavilla/.test(q);
+ const num=q.match(/(?:project|പദ്ധതി|പ്രോജക്റ്റ്|പ്രോജക്ട്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,3})(?!\d)|^#?(\d{1,3})$/);
+ const ev=/complaint|issue|news|audit|പരാതി|ഓഡിറ്റ്|വാർത്ത|പ്രശ്ന|evidence|tender|ടെൻഡ|jjm|ജലജീവ|flood|പ്രളയ|വെള്ളപ്പൊക്ക|ക്ഷാമ/.test(q);
+ const spending=/project|പദ്ധതി|പദ്ധതിക|ചെലവ|ഫണ്ട്|പണം|പണി|വികസന|spen|fund|allocat|budget|ബജറ്റ്|works|plan|chelav|padhathi/.test(q);
+ if(/population|ജനസംഖ്യ/.test(q))return w?result(t('Current ward population unavailable','നിലവിലെ വാർഡ് ജനസംഖ്യ ലഭ്യമല്ല'),t('Voters do not represent all residents.','വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയ്ക്ക് തുല്യമല്ല.')):result(t('45,472 residents in 2011','2011ൽ 45,472 പേർ'),t('Kodur panchayat · historical population','കോഡൂർ പഞ്ചായത്ത് · പഴയ ജനസംഖ്യ'),'',[],gp);
+ if(/my ward|എന്റെ വാർഡ/.test(q)&&!w)return result(t('Which ward?','ഏത് വാർഡ്?'),t('Enter a ward name.','വാർഡിന്റെ പേര് നൽകുക.'));
+ if(/2026[-–/]27|2026[-–/]2027|2024[-–/]25|2023[-–/]24/.test(q)&&!ev){
+ let year=q.slice(q.search(/202[346]/),q.search(/202[346]/)+4);
+ const a=D.evidence.filter(x=>x.date.startsWith(year)&&(!w||x.area.toUpperCase().includes(w.Ward_Name))&&(!rx||rx.test(x.finding)));
+ return result(t('Full project ledger unavailable for '+year,t('','ഈ വർഷത്തെ പൂർണ പദ്ധതി പട്ടിക ലഭ്യമല്ല')),t('Related dated records only.','ബന്ധപ്പെട്ട രേഖകൾ മാത്രം.'),'evidence',a);
+ }
+ if(w&&!num&&!ev&&!zero&&(!topic&&!spending||/member|മെമ്പർ|അംഗം|പ്രതിനിധി|വോട്ട|elector|voter|വാർഡ് നമ്പർ|ward number/.test(q)))return result(loc+' · '+t('Ward ','വാർഡ് ')+w.WardNumber,hint+((/member|മെമ്പ|അംഗം|പ്രതിനിധി/.test(q))?w.member_role:fmt(w.electors)+t(' registered electors.',' വോട്ടർമാർ.')),'wards',[w],sec);
+ if(/വോട്ട|elector|voter/.test(q)&&!w)return result(fmt(D.wards.reduce((s,x)=>s+x.electors,0))+t(' registered electors',' വോട്ടർമാർ'),t('Kodur · 23 wards','കോഡൂർ · 23 വാർഡുകൾ'),'wards',D.wards,sec);
+ if(/near|place|അടുത്ത|സമീപ|bus stop|ബസ്|എവിടെ|where is|location/.test(q)&&!num&&!ev){
+ const a=D.places.filter(x=>(!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name)));
+ return result(a.length+t(' mapped places',' സ്ഥലങ്ങൾ'),t('Straight-line metres from the Valiyad pin. Coverage is incomplete.','വലിയാട് പിൻ മുതൽ നേർരേഖാ ദൂരം. പട്ടിക അപൂർണം.'),'places',a,'https://www.openstreetmap.org/copyright')}
+ let match=x=>!w||new RegExp('\\b'+w.Ward_Name+'\\b','i').test(x);
+ if(ev){let a=D.evidence.filter(x=>match(x.area)&&(!rx||rx.test(x.finding+' '+x.ml)));return result(a.length+t(' dated records',' രേഖകൾ'),t('Check dates and current status. These are selected reports.','തീയതിയും ഇപ്പോഴത്തെ സ്ഥിതിയും പരിശോധിക്കുക. തിരഞ്ഞെടുത്ത റിപ്പോർട്ടുകൾ മാത്രം.'),'evidence',a)}
+ if(!topic&&!spending&&!zero&&!num&&!w)return unavailable();
+ if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|pending|stolen/.test(q))return unavailable();
+ let a=D.projects.filter(p=>num?p.project===Number(num[1]||num[2]):match(p.short_label)&&(!rx||rx.test(p.short_label))&&(!zero||!p.spent_INR));
+ if(!a.length)return unavailable();
+ let spent=a.reduce((s,p)=>s+p.spent_INR,0),planned=a.reduce((s,p)=>s+p.outlay_INR,0);
+ const title=num?'#'+a[0].project+' · '+money(spent)+t(' spent',' ചെലവ്'):a.length+t(zero?' projects with zero booked expenditure':' matching projects',zero?' പദ്ധതികളിൽ ചെലവ് പൂജ്യം':' പദ്ധതികൾ');
+ let note='2025–26 · '+hint+(w&&!num?t('Place-name matches only. The report gives no ward total. ','പേരുള്ള പദ്ധതികൾ മാത്രം. വാർഡിന്റെ മൊത്തം തുക റിപ്പോർട്ടിലില്ല. '):t('Planned ','അടങ്കൽ ')+money(planned)+t(' · spent ',' · ചെലവ് ')+money(spent)+'. ')+(zero||!spent?t('A zero entry does not prove work never started.','പൂജ്യം ചെലവ് എന്നത് പണി തുടങ്ങിയില്ല എന്നതിന് തെളിവല്ല.'):'');
+ return result(title,note,'projects',a,num?a[0].source:plan+'#page=24')
+}
+const fmt=n=>n.toLocaleString('en-IN');

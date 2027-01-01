@@ -1,0 +1,2952 @@
+[
+ {
+  "project": 317,
+  "short_label": "Fruit saplings",
+  "outlay_INR": 230000,
+  "spent_INR": 57500,
+  "difference_INR": 172500,
+  "serial": 1,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 75,
+  "short_label": "Krishi Bhavan expenses",
+  "outlay_INR": 45000,
+  "spent_INR": 43738,
+  "difference_INR": 1262,
+  "serial": 2,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 354,
+  "short_label": "Farm equipment",
+  "outlay_INR": 115000,
+  "spent_INR": 47790,
+  "difference_INR": 67210,
+  "serial": 3,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 9,
+  "short_label": "Fallow cultivation",
+  "outlay_INR": 4320,
+  "spent_INR": 4320,
+  "difference_INR": 0,
+  "serial": 4,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 319,
+  "short_label": "Solar fencing",
+  "outlay_INR": 50000,
+  "spent_INR": 24775,
+  "difference_INR": 25225,
+  "serial": 5,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 10,
+  "short_label": "Farm services subsidy",
+  "outlay_INR": 66000,
+  "spent_INR": 33000,
+  "difference_INR": 33000,
+  "serial": 6,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 21,
+  "short_label": "Agro pharmacy",
+  "outlay_INR": 50000,
+  "spent_INR": 28350,
+  "difference_INR": 21650,
+  "serial": 7,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 40,
+  "short_label": "Nutrition gardens",
+  "outlay_INR": 96000,
+  "spent_INR": 96000,
+  "difference_INR": 0,
+  "serial": 8,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 8,
+  "short_label": "Vegetable farming",
+  "outlay_INR": 206000,
+  "spent_INR": 143600,
+  "difference_INR": 62400,
+  "serial": 9,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 11,
+  "short_label": "Banana cultivation",
+  "outlay_INR": 351730,
+  "spent_INR": 175865,
+  "difference_INR": 175865,
+  "serial": 10,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 7,
+  "short_label": "Paddy development",
+  "outlay_INR": 314640,
+  "spent_INR": 314638,
+  "difference_INR": 2,
+  "serial": 11,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 27,
+  "short_label": "Tuber kits",
+  "outlay_INR": 301500,
+  "spent_INR": 301200,
+  "difference_INR": 300,
+  "serial": 12,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 5,
+  "short_label": "Coconut and crop organic inputs",
+  "outlay_INR": 1927087,
+  "spent_INR": 1445104,
+  "difference_INR": 481983,
+  "serial": 13,
+  "page": 1,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=1"
+ },
+ {
+  "project": 95,
+  "short_label": "Poultry",
+  "outlay_INR": 1300000,
+  "spent_INR": 1147900,
+  "difference_INR": 152100,
+  "serial": 14,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 97,
+  "short_label": "Mineral mix",
+  "outlay_INR": 180000,
+  "spent_INR": 160800,
+  "difference_INR": 19200,
+  "serial": 15,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 96,
+  "short_label": "Cattle feed",
+  "outlay_INR": 2217600,
+  "spent_INR": 1091250,
+  "difference_INR": 1126350,
+  "serial": 16,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 99,
+  "short_label": "Veterinary printer",
+  "outlay_INR": 100000,
+  "spent_INR": 88340,
+  "difference_INR": 11660,
+  "serial": 17,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 74,
+  "short_label": "Vet expenses",
+  "outlay_INR": 115000,
+  "spent_INR": 96405,
+  "difference_INR": 18595,
+  "serial": 18,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 94,
+  "short_label": "Vet supplies",
+  "outlay_INR": 30000,
+  "spent_INR": 30000,
+  "difference_INR": 0,
+  "serial": 19,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 93,
+  "short_label": "Vet medicine",
+  "outlay_INR": 400000,
+  "spent_INR": 400000,
+  "difference_INR": 0,
+  "serial": 20,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 98,
+  "short_label": "Dog vaccination",
+  "outlay_INR": 35000,
+  "spent_INR": 22690,
+  "difference_INR": 12310,
+  "serial": 21,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 236,
+  "short_label": "Dairy cows",
+  "outlay_INR": 1300000,
+  "spent_INR": 0,
+  "difference_INR": 1300000,
+  "serial": 22,
+  "page": 2,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=2"
+ },
+ {
+  "project": 3,
+  "short_label": "Arogyabheri",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 23,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 320,
+  "short_label": "PHC diagnostics",
+  "outlay_INR": 486000,
+  "spent_INR": 0,
+  "difference_INR": 486000,
+  "serial": 24,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 38,
+  "short_label": "FHC medicine",
+  "outlay_INR": 1350000,
+  "spent_INR": 1040349,
+  "difference_INR": 309651,
+  "serial": 25,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 334,
+  "short_label": "PHC diagnostics",
+  "outlay_INR": 344000,
+  "spent_INR": 46641,
+  "difference_INR": 297359,
+  "serial": 26,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 318,
+  "short_label": "Subcentre wellness",
+  "outlay_INR": 752000,
+  "spent_INR": 159479,
+  "difference_INR": 592521,
+  "serial": 27,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 315,
+  "short_label": "PHC diagnostics",
+  "outlay_INR": 824617,
+  "spent_INR": 296394,
+  "difference_INR": 528223,
+  "serial": 28,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 46,
+  "short_label": "Disease prevention",
+  "outlay_INR": 150000,
+  "spent_INR": 95200,
+  "difference_INR": 54800,
+  "serial": 29,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 55,
+  "short_label": "FHC evening OP",
+  "outlay_INR": 926720,
+  "spent_INR": 825390,
+  "difference_INR": 101330,
+  "serial": 30,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 2,
+  "short_label": "Palliative care",
+  "outlay_INR": 1520000,
+  "spent_INR": 1222999,
+  "difference_INR": 297001,
+  "serial": 31,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 4,
+  "short_label": "Menstrual cups",
+  "outlay_INR": 400000,
+  "spent_INR": 119965,
+  "difference_INR": 280035,
+  "serial": 32,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 78,
+  "short_label": "FHC expenses",
+  "outlay_INR": 170000,
+  "spent_INR": 123750,
+  "difference_INR": 46250,
+  "serial": 33,
+  "page": 3,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=3"
+ },
+ {
+  "project": 83,
+  "short_label": "Homeopathy medicine",
+  "outlay_INR": 400000,
+  "spent_INR": 400000,
+  "difference_INR": 0,
+  "serial": 34,
+  "page": 4,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=4"
+ },
+ {
+  "project": 80,
+  "short_label": "Ayurveda medicine",
+  "outlay_INR": 1000000,
+  "spent_INR": 1000000,
+  "difference_INR": 0,
+  "serial": 35,
+  "page": 5,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=5"
+ },
+ {
+  "project": 66,
+  "short_label": "Fish farming",
+  "outlay_INR": 120000,
+  "spent_INR": 0,
+  "difference_INR": 120000,
+  "serial": 36,
+  "page": 6,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=6"
+ },
+ {
+  "project": 328,
+  "short_label": "MCF equipment",
+  "outlay_INR": 396017,
+  "spent_INR": 0,
+  "difference_INR": 396017,
+  "serial": 37,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 370,
+  "short_label": "Women group subsidy",
+  "outlay_INR": 2185460,
+  "spent_INR": 0,
+  "difference_INR": 2185460,
+  "serial": 38,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 314,
+  "short_label": "Reject waste transport",
+  "outlay_INR": 527900,
+  "spent_INR": 522075,
+  "difference_INR": 5825,
+  "serial": 39,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 327,
+  "short_label": "Haritha Karma Sena supplies",
+  "outlay_INR": 300000,
+  "spent_INR": 86860,
+  "difference_INR": 213140,
+  "serial": 40,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 28,
+  "short_label": "LIFE land SC",
+  "outlay_INR": 900000,
+  "spent_INR": 450000,
+  "difference_INR": 450000,
+  "serial": 41,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 13,
+  "short_label": "LIFE homes SC",
+  "outlay_INR": 8000000,
+  "spent_INR": 3090000,
+  "difference_INR": 4910000,
+  "serial": 42,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 81,
+  "short_label": "LIFE IHHL",
+  "outlay_INR": 480000,
+  "spent_INR": 12000,
+  "difference_INR": 468000,
+  "serial": 43,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 228,
+  "short_label": "Kitchen waste digester",
+  "outlay_INR": 1784216,
+  "spent_INR": 1243317,
+  "difference_INR": 540899,
+  "serial": 44,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 58,
+  "short_label": "Reject waste transport",
+  "outlay_INR": 2500000,
+  "spent_INR": 2101098,
+  "difference_INR": 398902,
+  "serial": 45,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 229,
+  "short_label": "House repairs",
+  "outlay_INR": 175000,
+  "spent_INR": 123000,
+  "difference_INR": 52000,
+  "serial": 46,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 15,
+  "short_label": "LIFE land general",
+  "outlay_INR": 1000000,
+  "spent_INR": 600000,
+  "difference_INR": 400000,
+  "serial": 47,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 12,
+  "short_label": "House repairs general",
+  "outlay_INR": 1995000,
+  "spent_INR": 1360000,
+  "difference_INR": 635000,
+  "serial": 48,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 14,
+  "short_label": "LIFE homes general",
+  "outlay_INR": 18800000,
+  "spent_INR": 8050400,
+  "difference_INR": 10749600,
+  "serial": 49,
+  "page": 7,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=7"
+ },
+ {
+  "project": 84,
+  "short_label": "Anganwadi nutrition",
+  "outlay_INR": 6000000,
+  "spent_INR": 5041300,
+  "difference_INR": 958700,
+  "serial": 50,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 90,
+  "short_label": "Senior outing",
+  "outlay_INR": 200000,
+  "spent_INR": 168605,
+  "difference_INR": 31395,
+  "serial": 51,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 87,
+  "short_label": "Disability arts",
+  "outlay_INR": 75000,
+  "spent_INR": 75000,
+  "difference_INR": 0,
+  "serial": 52,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 88,
+  "short_label": "Senior day centre",
+  "outlay_INR": 761830,
+  "spent_INR": 31530,
+  "difference_INR": 730300,
+  "serial": 53,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 227,
+  "short_label": "Anganwadi toys",
+  "outlay_INR": 200000,
+  "spent_INR": 160000,
+  "difference_INR": 40000,
+  "serial": 54,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 85,
+  "short_label": "Disability scholarships",
+  "outlay_INR": 3600000,
+  "spent_INR": 1400000,
+  "difference_INR": 2200000,
+  "serial": 55,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 73,
+  "short_label": "ICDS expenses",
+  "outlay_INR": 150000,
+  "spent_INR": 72762,
+  "difference_INR": 77238,
+  "serial": 56,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 89,
+  "short_label": "Anganwadi scales",
+  "outlay_INR": 58500,
+  "spent_INR": 0,
+  "difference_INR": 58500,
+  "serial": 57,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 91,
+  "short_label": "Anganwadi furniture",
+  "outlay_INR": 384908,
+  "spent_INR": 0,
+  "difference_INR": 384908,
+  "serial": 58,
+  "page": 8,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=8"
+ },
+ {
+  "project": 179,
+  "short_label": "Transferred institution expenses",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 59,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 67,
+  "short_label": "Electric scooter",
+  "outlay_INR": 150000,
+  "spent_INR": 0,
+  "difference_INR": 150000,
+  "serial": 60,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 340,
+  "short_label": "Public cameras",
+  "outlay_INR": 150000,
+  "spent_INR": 0,
+  "difference_INR": 150000,
+  "serial": 61,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 341,
+  "short_label": "MCF cameras",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 62,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 61,
+  "short_label": "ABC contribution",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 63,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 62,
+  "short_label": "User fee support",
+  "outlay_INR": 50000,
+  "spent_INR": 0,
+  "difference_INR": 50000,
+  "serial": 64,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 22,
+  "short_label": "Drinking water delivery",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 65,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 23,
+  "short_label": "Public information",
+  "outlay_INR": 75000,
+  "spent_INR": 0,
+  "difference_INR": 75000,
+  "serial": 66,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 34,
+  "short_label": "Streetlight repairs",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 67,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 235,
+  "short_label": "Mangattupulam bridge DPR",
+  "outlay_INR": 610812,
+  "spent_INR": 0,
+  "difference_INR": 610812,
+  "serial": 68,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 335,
+  "short_label": "Palakkod Anganwadi",
+  "outlay_INR": 1300000,
+  "spent_INR": 0,
+  "difference_INR": 1300000,
+  "serial": 69,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 336,
+  "short_label": "Mangattupulam Anganwadi",
+  "outlay_INR": 1307000,
+  "spent_INR": 0,
+  "difference_INR": 1307000,
+  "serial": 70,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 230,
+  "short_label": "Take a Break FHC water",
+  "outlay_INR": 60000,
+  "spent_INR": 0,
+  "difference_INR": 60000,
+  "serial": 71,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 233,
+  "short_label": "Electric wheelchairs",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 72,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 234,
+  "short_label": "Take a Break napkin disposal",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 73,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 231,
+  "short_label": "Computer AMC",
+  "outlay_INR": 150000,
+  "spent_INR": 0,
+  "difference_INR": 150000,
+  "serial": 74,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 237,
+  "short_label": "Pathuvamanna suspension bridge",
+  "outlay_INR": 2000000,
+  "spent_INR": 0,
+  "difference_INR": 2000000,
+  "serial": 75,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 238,
+  "short_label": "Peringottupulam suspension bridge",
+  "outlay_INR": 1736835,
+  "spent_INR": 0,
+  "difference_INR": 1736835,
+  "serial": 76,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 356,
+  "short_label": "Development meeting",
+  "outlay_INR": 200000,
+  "spent_INR": 79920,
+  "difference_INR": 120080,
+  "serial": 77,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 35,
+  "short_label": "Literacy pay",
+  "outlay_INR": 100000,
+  "spent_INR": 82200,
+  "difference_INR": 17800,
+  "serial": 78,
+  "page": 9,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=9"
+ },
+ {
+  "project": 26,
+  "short_label": "Computer AMC",
+  "outlay_INR": 150000,
+  "spent_INR": 44800,
+  "difference_INR": 105200,
+  "serial": 79,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 342,
+  "short_label": "BUDS water",
+  "outlay_INR": 50000,
+  "spent_INR": 18700,
+  "difference_INR": 31300,
+  "serial": 80,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 39,
+  "short_label": "Electric pole shifting",
+  "outlay_INR": 150000,
+  "spent_INR": 39483,
+  "difference_INR": 110517,
+  "serial": 81,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 36,
+  "short_label": "ISO renewal",
+  "outlay_INR": 150000,
+  "spent_INR": 106951,
+  "difference_INR": 43049,
+  "serial": 82,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 307,
+  "short_label": "MCF consultancy",
+  "outlay_INR": 150000,
+  "spent_INR": 146320,
+  "difference_INR": 3680,
+  "serial": 83,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 333,
+  "short_label": "Vijnana Keralam",
+  "outlay_INR": 30000,
+  "spent_INR": 9689,
+  "difference_INR": 20311,
+  "serial": 84,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 285,
+  "short_label": "Waste-free Kodur",
+  "outlay_INR": 136671,
+  "spent_INR": 136631,
+  "difference_INR": 40,
+  "serial": 85,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 361,
+  "short_label": "Peringottupulam borewell",
+  "outlay_INR": 2844289,
+  "spent_INR": 2844289,
+  "difference_INR": 0,
+  "serial": 86,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 379,
+  "short_label": "LIFE loan SC",
+  "outlay_INR": 0,
+  "spent_INR": 237146,
+  "difference_INR": -237146,
+  "serial": 87,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 57,
+  "short_label": "Waste-free Kodur",
+  "outlay_INR": 382020,
+  "spent_INR": 227258,
+  "difference_INR": 154762,
+  "serial": 88,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 316,
+  "short_label": "Haritha Karma Sena rent",
+  "outlay_INR": 240000,
+  "spent_INR": 183913,
+  "difference_INR": 56087,
+  "serial": 89,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 1,
+  "short_label": "Plan monitoring",
+  "outlay_INR": 350000,
+  "spent_INR": 294403,
+  "difference_INR": 55597,
+  "serial": 90,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 339,
+  "short_label": "Streetlight repair",
+  "outlay_INR": 560242,
+  "spent_INR": 272602,
+  "difference_INR": 287640,
+  "serial": 91,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 24,
+  "short_label": "Technical assistant",
+  "outlay_INR": 390600,
+  "spent_INR": 323400,
+  "difference_INR": 67200,
+  "serial": 92,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 286,
+  "short_label": "Office IT",
+  "outlay_INR": 480000,
+  "spent_INR": 420968,
+  "difference_INR": 59032,
+  "serial": 93,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 37,
+  "short_label": "PMAY top-up",
+  "outlay_INR": 1050000,
+  "spent_INR": 560000,
+  "difference_INR": 490000,
+  "serial": 94,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 313,
+  "short_label": "Nedumbakk Anganwadi land",
+  "outlay_INR": 130000,
+  "spent_INR": 128000,
+  "difference_INR": 2000,
+  "serial": 95,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 343,
+  "short_label": "Office furniture",
+  "outlay_INR": 200000,
+  "spent_INR": 149388,
+  "difference_INR": 50612,
+  "serial": 96,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 25,
+  "short_label": "Project assistant",
+  "outlay_INR": 280920,
+  "spent_INR": 234100,
+  "difference_INR": 46820,
+  "serial": 97,
+  "page": 10,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=10"
+ },
+ {
+  "project": 6,
+  "short_label": "IKM contribution",
+  "outlay_INR": 120393,
+  "spent_INR": 120393,
+  "difference_INR": 0,
+  "serial": 98,
+  "page": 11,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11"
+ },
+ {
+  "project": 326,
+  "short_label": "Cochlear implant",
+  "outlay_INR": 150000,
+  "spent_INR": 150000,
+  "difference_INR": 0,
+  "serial": 99,
+  "page": 11,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11"
+ },
+ {
+  "project": 378,
+  "short_label": "LIFE loan general",
+  "outlay_INR": 0,
+  "spent_INR": 320844,
+  "difference_INR": -320844,
+  "serial": 100,
+  "page": 11,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11"
+ },
+ {
+  "project": 33,
+  "short_label": "Haritha Karma Sena transport",
+  "outlay_INR": 400000,
+  "spent_INR": 262075,
+  "difference_INR": 137925,
+  "serial": 101,
+  "page": 11,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11"
+ },
+ {
+  "project": 377,
+  "short_label": "Anganwadi remuneration",
+  "outlay_INR": 0,
+  "spent_INR": 1314000,
+  "difference_INR": -1314000,
+  "serial": 102,
+  "page": 11,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=11"
+ },
+ {
+  "project": 251,
+  "short_label": "Kachadiparamba madrasa road",
+  "outlay_INR": 444410,
+  "spent_INR": 444406,
+  "difference_INR": 4,
+  "serial": 103,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 283,
+  "short_label": "Ambalatha housing colony road",
+  "outlay_INR": 329300,
+  "spent_INR": 329220,
+  "difference_INR": 80,
+  "serial": 104,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 262,
+  "short_label": "Chemmankadavu Cholakkal Ummathur Anakkadavu road",
+  "outlay_INR": 1209452,
+  "spent_INR": 1182005,
+  "difference_INR": 27447,
+  "serial": 105,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 282,
+  "short_label": "East Kodur Vellani road",
+  "outlay_INR": 329300,
+  "spent_INR": 287905,
+  "difference_INR": 41395,
+  "serial": 106,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 139,
+  "short_label": "Varikkode road",
+  "outlay_INR": 250000,
+  "spent_INR": 240083,
+  "difference_INR": 9917,
+  "serial": 107,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 126,
+  "short_label": "Muringakkal colony road",
+  "outlay_INR": 250000,
+  "spent_INR": 249876,
+  "difference_INR": 124,
+  "serial": 108,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 147,
+  "short_label": "Vattapparambu Shanthigram road",
+  "outlay_INR": 250000,
+  "spent_INR": 249918,
+  "difference_INR": 82,
+  "serial": 109,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 271,
+  "short_label": "Chattipparamb service station road",
+  "outlay_INR": 286582,
+  "spent_INR": 286582,
+  "difference_INR": 0,
+  "serial": 110,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 256,
+  "short_label": "Mangode road",
+  "outlay_INR": 298598,
+  "spent_INR": 298598,
+  "difference_INR": 0,
+  "serial": 111,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 222,
+  "short_label": "Office renovation",
+  "outlay_INR": 358204,
+  "spent_INR": 277024,
+  "difference_INR": 81180,
+  "serial": 112,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 250,
+  "short_label": "Colony road concreting",
+  "outlay_INR": 122469,
+  "spent_INR": 122469,
+  "difference_INR": 0,
+  "serial": 113,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 267,
+  "short_label": "Mangattupulam ground",
+  "outlay_INR": 200000,
+  "spent_INR": 190806,
+  "difference_INR": 9194,
+  "serial": 114,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 252,
+  "short_label": "West Kodur Mangattupulam road",
+  "outlay_INR": 1400000,
+  "spent_INR": 1400000,
+  "difference_INR": 0,
+  "serial": 115,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 260,
+  "short_label": "Panthodi road",
+  "outlay_INR": 220630,
+  "spent_INR": 211000,
+  "difference_INR": 9630,
+  "serial": 116,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 248,
+  "short_label": "East Kodur Korayakulam road",
+  "outlay_INR": 72095,
+  "spent_INR": 72095,
+  "difference_INR": 0,
+  "serial": 117,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 253,
+  "short_label": "Kodakkal road",
+  "outlay_INR": 77300,
+  "spent_INR": 77300,
+  "difference_INR": 0,
+  "serial": 118,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 270,
+  "short_label": "Chiraparambu tank road",
+  "outlay_INR": 130000,
+  "spent_INR": 128923,
+  "difference_INR": 1077,
+  "serial": 119,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 110,
+  "short_label": "Valavilangadi road",
+  "outlay_INR": 100000,
+  "spent_INR": 82394,
+  "difference_INR": 17606,
+  "serial": 120,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 309,
+  "short_label": "Pazhadath Kulambu road II",
+  "outlay_INR": 100000,
+  "spent_INR": 87324,
+  "difference_INR": 12676,
+  "serial": 121,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 265,
+  "short_label": "Ottathara railing",
+  "outlay_INR": 173190,
+  "spent_INR": 139920,
+  "difference_INR": 33270,
+  "serial": 122,
+  "page": 12,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=12"
+ },
+ {
+  "project": 111,
+  "short_label": "Chengottupara path",
+  "outlay_INR": 150000,
+  "spent_INR": 147669,
+  "difference_INR": 2331,
+  "serial": 123,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 155,
+  "short_label": "Ooral road",
+  "outlay_INR": 150000,
+  "spent_INR": 149125,
+  "difference_INR": 875,
+  "serial": 124,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 219,
+  "short_label": "Chandanakkunnu colony road",
+  "outlay_INR": 100000,
+  "spent_INR": 99116,
+  "difference_INR": 884,
+  "serial": 125,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 255,
+  "short_label": "Schoolparambu Valiyadan Thayil road",
+  "outlay_INR": 99938,
+  "spent_INR": 99938,
+  "difference_INR": 0,
+  "serial": 126,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 249,
+  "short_label": "Alpattakulamba Pallippadi road",
+  "outlay_INR": 100000,
+  "spent_INR": 100000,
+  "difference_INR": 0,
+  "serial": 127,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 263,
+  "short_label": "Valiyad Ambalapparamb Kochanalipparamb interlock",
+  "outlay_INR": 100000,
+  "spent_INR": 100000,
+  "difference_INR": 0,
+  "serial": 128,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 273,
+  "short_label": "Peringottupulam Anganwadi road",
+  "outlay_INR": 100000,
+  "spent_INR": 100000,
+  "difference_INR": 0,
+  "serial": 129,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 239,
+  "short_label": "Al Huda school road",
+  "outlay_INR": 100400,
+  "spent_INR": 100400,
+  "difference_INR": 0,
+  "serial": 130,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 272,
+  "short_label": "Valiyad Meleparamb road concrete",
+  "outlay_INR": 102100,
+  "spent_INR": 102100,
+  "difference_INR": 0,
+  "serial": 131,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 276,
+  "short_label": "Peringottupulam Mundakkode ring road",
+  "outlay_INR": 239800,
+  "spent_INR": 239774,
+  "difference_INR": 26,
+  "serial": 132,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 121,
+  "short_label": "Mundakkode memorial road",
+  "outlay_INR": 250000,
+  "spent_INR": 247645,
+  "difference_INR": 2355,
+  "serial": 133,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 124,
+  "short_label": "Chakkalaparamba colony link II",
+  "outlay_INR": 250000,
+  "spent_INR": 248592,
+  "difference_INR": 1408,
+  "serial": 134,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 168,
+  "short_label": "Pulikkalkunnath road",
+  "outlay_INR": 250000,
+  "spent_INR": 249917,
+  "difference_INR": 83,
+  "serial": 135,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 245,
+  "short_label": "Chemmankadavu Cholakkal Ummathur road",
+  "outlay_INR": 1001162,
+  "spent_INR": 950715,
+  "difference_INR": 50447,
+  "serial": 136,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 162,
+  "short_label": "Changanakkunnu road",
+  "outlay_INR": 300000,
+  "spent_INR": 256354,
+  "difference_INR": 43646,
+  "serial": 137,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 259,
+  "short_label": "Puliyattukulam road",
+  "outlay_INR": 871125,
+  "spent_INR": 494246,
+  "difference_INR": 376879,
+  "serial": 138,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 206,
+  "short_label": "West Kodur Chemmankadavu high school drainage",
+  "outlay_INR": 135465,
+  "spent_INR": 135465,
+  "difference_INR": 0,
+  "serial": 139,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 194,
+  "short_label": "Engineering computer",
+  "outlay_INR": 200000,
+  "spent_INR": 166821,
+  "difference_INR": 33179,
+  "serial": 140,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 200,
+  "short_label": "Kannamthod road",
+  "outlay_INR": 176810,
+  "spent_INR": 176810,
+  "difference_INR": 0,
+  "serial": 141,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 186,
+  "short_label": "East Kodur concrete road",
+  "outlay_INR": 200000,
+  "spent_INR": 184818,
+  "difference_INR": 15182,
+  "serial": 142,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 109,
+  "short_label": "Engineering vehicle",
+  "outlay_INR": 466000,
+  "spent_INR": 215875,
+  "difference_INR": 250125,
+  "serial": 143,
+  "page": 13,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=13"
+ },
+ {
+  "project": 268,
+  "short_label": "Alpattakulamba subcentre wall",
+  "outlay_INR": 1538080,
+  "spent_INR": 599327,
+  "difference_INR": 938753,
+  "serial": 144,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 295,
+  "short_label": "Peringottupulam suspension bridge walkway",
+  "outlay_INR": 500000,
+  "spent_INR": 407204,
+  "difference_INR": 92796,
+  "serial": 145,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 284,
+  "short_label": "Onakkad road",
+  "outlay_INR": 300000,
+  "spent_INR": 299602,
+  "difference_INR": 398,
+  "serial": 146,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 324,
+  "short_label": "East Kodur Valiyapparamb road",
+  "outlay_INR": 300000,
+  "spent_INR": 299988,
+  "difference_INR": 12,
+  "serial": 147,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 269,
+  "short_label": "Chelott road",
+  "outlay_INR": 1625289,
+  "spent_INR": 1625289,
+  "difference_INR": 0,
+  "serial": 148,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 277,
+  "short_label": "Puliyattukulam road",
+  "outlay_INR": 658602,
+  "spent_INR": 463731,
+  "difference_INR": 194871,
+  "serial": 149,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 192,
+  "short_label": "East Kodur health centre Arakkalpadi road",
+  "outlay_INR": 100000,
+  "spent_INR": 99125,
+  "difference_INR": 875,
+  "serial": 150,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 241,
+  "short_label": "Kuttasseri school roof",
+  "outlay_INR": 497900,
+  "spent_INR": 497889,
+  "difference_INR": 11,
+  "serial": 151,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 188,
+  "short_label": "Mannathodika path",
+  "outlay_INR": 111575,
+  "spent_INR": 111574,
+  "difference_INR": 1,
+  "serial": 152,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 189,
+  "short_label": "Chekirimil road",
+  "outlay_INR": 150000,
+  "spent_INR": 134988,
+  "difference_INR": 15012,
+  "serial": 153,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 191,
+  "short_label": "NK Padi Mangattupulam road",
+  "outlay_INR": 29884,
+  "spent_INR": 29884,
+  "difference_INR": 0,
+  "serial": 154,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 208,
+  "short_label": "Valiyad Meleparamb lane interlock",
+  "outlay_INR": 31230,
+  "spent_INR": 31230,
+  "difference_INR": 0,
+  "serial": 155,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 197,
+  "short_label": "Cholakkal Thanikkal road",
+  "outlay_INR": 218921,
+  "spent_INR": 199020,
+  "difference_INR": 19901,
+  "serial": 156,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 294,
+  "short_label": "Parangodi Anganwadi repair",
+  "outlay_INR": 500000,
+  "spent_INR": 464030,
+  "difference_INR": 35970,
+  "serial": 157,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 278,
+  "short_label": "Anakkadavu bridge road",
+  "outlay_INR": 80000,
+  "spent_INR": 70656,
+  "difference_INR": 9344,
+  "serial": 158,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 204,
+  "short_label": "Cholakkal Valiyapparamb Mundakkode road",
+  "outlay_INR": 43090,
+  "spent_INR": 43090,
+  "difference_INR": 0,
+  "serial": 159,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 223,
+  "short_label": "Puliyattukulam Panthodi road",
+  "outlay_INR": 48614,
+  "spent_INR": 48614,
+  "difference_INR": 0,
+  "serial": 160,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 346,
+  "short_label": "Government school sanitation",
+  "outlay_INR": 55500,
+  "spent_INR": 55470,
+  "difference_INR": 30,
+  "serial": 161,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 322,
+  "short_label": "Valiyad Thachanambath road II",
+  "outlay_INR": 35000,
+  "spent_INR": 34799,
+  "difference_INR": 201,
+  "serial": 162,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 225,
+  "short_label": "West Kodur road",
+  "outlay_INR": 35042,
+  "spent_INR": 35042,
+  "difference_INR": 0,
+  "serial": 163,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 199,
+  "short_label": "Engineering vehicle",
+  "outlay_INR": 286125,
+  "spent_INR": 143900,
+  "difference_INR": 142225,
+  "serial": 164,
+  "page": 14,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=14"
+ },
+ {
+  "project": 128,
+  "short_label": "Peringottupulam road",
+  "outlay_INR": 600000,
+  "spent_INR": 593959,
+  "difference_INR": 6041,
+  "serial": 165,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 254,
+  "short_label": "Cheloor path",
+  "outlay_INR": 9010,
+  "spent_INR": 9009,
+  "difference_INR": 1,
+  "serial": 166,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 279,
+  "short_label": "Anganwadi road concrete",
+  "outlay_INR": 196436,
+  "spent_INR": 196436,
+  "difference_INR": 0,
+  "serial": 167,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 205,
+  "short_label": "Vadakkemanna GLPS toilet",
+  "outlay_INR": 620000,
+  "spent_INR": 200000,
+  "difference_INR": 420000,
+  "serial": 168,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 193,
+  "short_label": "Water tank motor",
+  "outlay_INR": 300000,
+  "spent_INR": 300000,
+  "difference_INR": 0,
+  "serial": 169,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 355,
+  "short_label": "Peringottupulam pipe replacement",
+  "outlay_INR": 800000,
+  "spent_INR": 414768,
+  "difference_INR": 385232,
+  "serial": 170,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 281,
+  "short_label": "Kareeparamba Mangattupulam road",
+  "outlay_INR": 450000,
+  "spent_INR": 449932,
+  "difference_INR": 68,
+  "serial": 171,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 211,
+  "short_label": "Canal II",
+  "outlay_INR": 500000,
+  "spent_INR": 455333,
+  "difference_INR": 44667,
+  "serial": 172,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 220,
+  "short_label": "Stream renovation",
+  "outlay_INR": 500000,
+  "spent_INR": 467268,
+  "difference_INR": 32732,
+  "serial": 173,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 246,
+  "short_label": "East Kodur Valiyad road II",
+  "outlay_INR": 579641,
+  "spent_INR": 579641,
+  "difference_INR": 0,
+  "serial": 174,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 16,
+  "short_label": "Canal restoration",
+  "outlay_INR": 811600,
+  "spent_INR": 699235,
+  "difference_INR": 112365,
+  "serial": 175,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 275,
+  "short_label": "East Kodur Valiyad road",
+  "outlay_INR": 880000,
+  "spent_INR": 840853,
+  "difference_INR": 39147,
+  "serial": 176,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 190,
+  "short_label": "Master colony road",
+  "outlay_INR": 150000,
+  "spent_INR": 148658,
+  "difference_INR": 1342,
+  "serial": 177,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 280,
+  "short_label": "Nedumbakk lane",
+  "outlay_INR": 150600,
+  "spent_INR": 150509,
+  "difference_INR": 91,
+  "serial": 178,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 76,
+  "short_label": "LSGD expenses",
+  "outlay_INR": 25000,
+  "spent_INR": 10004,
+  "difference_INR": 14996,
+  "serial": 179,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 212,
+  "short_label": "Handrail",
+  "outlay_INR": 175136,
+  "spent_INR": 149551,
+  "difference_INR": 25585,
+  "serial": 180,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 202,
+  "short_label": "Ring road",
+  "outlay_INR": 33000,
+  "spent_INR": 32947,
+  "difference_INR": 53,
+  "serial": 181,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 216,
+  "short_label": "Palliyalthodi PT road",
+  "outlay_INR": 36500,
+  "spent_INR": 34713,
+  "difference_INR": 1787,
+  "serial": 182,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 240,
+  "short_label": "Chemmankadavu GMUP school renovation",
+  "outlay_INR": 508949,
+  "spent_INR": 430801,
+  "difference_INR": 78148,
+  "serial": 183,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 207,
+  "short_label": "Pathway",
+  "outlay_INR": 359777,
+  "spent_INR": 144662,
+  "difference_INR": 215115,
+  "serial": 184,
+  "page": 15,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=15"
+ },
+ {
+  "project": 198,
+  "short_label": "Varikkode ST colony railing",
+  "outlay_INR": 500343,
+  "spent_INR": 500000,
+  "difference_INR": 343,
+  "serial": 185,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 371,
+  "short_label": "UP school road II",
+  "outlay_INR": 50000,
+  "spent_INR": 0,
+  "difference_INR": 50000,
+  "serial": 186,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 372,
+  "short_label": "Cholakkal path",
+  "outlay_INR": 50000,
+  "spent_INR": 0,
+  "difference_INR": 50000,
+  "serial": 187,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 373,
+  "short_label": "East Kodur Pelathodi road II",
+  "outlay_INR": 80000,
+  "spent_INR": 0,
+  "difference_INR": 80000,
+  "serial": 188,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 375,
+  "short_label": "Alpattakulamba FWC building",
+  "outlay_INR": 2775000,
+  "spent_INR": 0,
+  "difference_INR": 2775000,
+  "serial": 189,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 352,
+  "short_label": "Palakkal Palakkod Anganwadi wall",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 190,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 364,
+  "short_label": "Colony road",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 191,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 365,
+  "short_label": "Chemmankadavu Cholakkal bridge road",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 192,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 367,
+  "short_label": "Mythri Nagar road",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 193,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 368,
+  "short_label": "Chemmankadavu UP school",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 194,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 369,
+  "short_label": "Puliyattukulam Millumpadi Valiyathodu drainage",
+  "outlay_INR": 50000,
+  "spent_INR": 0,
+  "difference_INR": 50000,
+  "serial": 195,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 331,
+  "short_label": "Anganwadi maintenance",
+  "outlay_INR": 250000,
+  "spent_INR": 0,
+  "difference_INR": 250000,
+  "serial": 196,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 338,
+  "short_label": "Lane concreting",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 197,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 264,
+  "short_label": "Kuttasseri school roofing",
+  "outlay_INR": 404920,
+  "spent_INR": 372084,
+  "difference_INR": 32836,
+  "serial": 198,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 218,
+  "short_label": "Drinking water extension II",
+  "outlay_INR": 1108265,
+  "spent_INR": 557615,
+  "difference_INR": 550650,
+  "serial": 199,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 152,
+  "short_label": "Vattapparambu Shanthigram colony link",
+  "outlay_INR": 150000,
+  "spent_INR": 148061,
+  "difference_INR": 1939,
+  "serial": 200,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 131,
+  "short_label": "Chakirimil lane",
+  "outlay_INR": 150000,
+  "spent_INR": 149210,
+  "difference_INR": 790,
+  "serial": 201,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 185,
+  "short_label": "Nedumbakk road",
+  "outlay_INR": 150000,
+  "spent_INR": 149357,
+  "difference_INR": 643,
+  "serial": 202,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 164,
+  "short_label": "West Kodur Manammal road",
+  "outlay_INR": 150000,
+  "spent_INR": 121944,
+  "difference_INR": 28056,
+  "serial": 203,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 221,
+  "short_label": "East Kodur Chelott road",
+  "outlay_INR": 100000,
+  "spent_INR": 98840,
+  "difference_INR": 1160,
+  "serial": 204,
+  "page": 16,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=16"
+ },
+ {
+  "project": 184,
+  "short_label": "UP school Palliyal road",
+  "outlay_INR": 100000,
+  "spent_INR": 99327,
+  "difference_INR": 673,
+  "serial": 205,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 134,
+  "short_label": "East Kodur Valiyathrakand road",
+  "outlay_INR": 100000,
+  "spent_INR": 99382,
+  "difference_INR": 618,
+  "serial": 206,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 151,
+  "short_label": "Parammal road",
+  "outlay_INR": 100000,
+  "spent_INR": 99570,
+  "difference_INR": 430,
+  "serial": 207,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 158,
+  "short_label": "Kodakkottumal road",
+  "outlay_INR": 100000,
+  "spent_INR": 99761,
+  "difference_INR": 239,
+  "serial": 208,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 156,
+  "short_label": "Panthodi road",
+  "outlay_INR": 100000,
+  "spent_INR": 99815,
+  "difference_INR": 185,
+  "serial": 209,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 195,
+  "short_label": "Valiyad Thachanambath road",
+  "outlay_INR": 215000,
+  "spent_INR": 214879,
+  "difference_INR": 121,
+  "serial": 210,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 132,
+  "short_label": "East Kodur road concreting",
+  "outlay_INR": 100000,
+  "spent_INR": 99992,
+  "difference_INR": 8,
+  "serial": 211,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 163,
+  "short_label": "Kachadiparamba road",
+  "outlay_INR": 100000,
+  "spent_INR": 99992,
+  "difference_INR": 8,
+  "serial": 212,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 165,
+  "short_label": "West Kodur Manammal school road",
+  "outlay_INR": 100000,
+  "spent_INR": 99992,
+  "difference_INR": 8,
+  "serial": 213,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 161,
+  "short_label": "Memorial road",
+  "outlay_INR": 130000,
+  "spent_INR": 101212,
+  "difference_INR": 28788,
+  "serial": 214,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 242,
+  "short_label": "East Kodur Valiyad road",
+  "outlay_INR": 44701,
+  "spent_INR": 44700,
+  "difference_INR": 1,
+  "serial": 215,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 266,
+  "short_label": "Public crematorium gate",
+  "outlay_INR": 45720,
+  "spent_INR": 45720,
+  "difference_INR": 0,
+  "serial": 216,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 274,
+  "short_label": "Memorial road concrete",
+  "outlay_INR": 50000,
+  "spent_INR": 49315,
+  "difference_INR": 685,
+  "serial": 217,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 312,
+  "short_label": "Ambalatha housing road II",
+  "outlay_INR": 80000,
+  "spent_INR": 79369,
+  "difference_INR": 631,
+  "serial": 218,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 201,
+  "short_label": "Moochippadi road",
+  "outlay_INR": 80970,
+  "spent_INR": 80967,
+  "difference_INR": 3,
+  "serial": 219,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 257,
+  "short_label": "Chemmankadavu Ottathara road",
+  "outlay_INR": 1200000,
+  "spent_INR": 0,
+  "difference_INR": 1200000,
+  "serial": 220,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 213,
+  "short_label": "Pathway concrete",
+  "outlay_INR": 510000,
+  "spent_INR": 0,
+  "difference_INR": 510000,
+  "serial": 221,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 247,
+  "short_label": "Memorial road II",
+  "outlay_INR": 30000,
+  "spent_INR": 0,
+  "difference_INR": 30000,
+  "serial": 222,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 209,
+  "short_label": "Lane repair",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 223,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 217,
+  "short_label": "Health centre Arakkalpadi road",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 224,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 210,
+  "short_label": "Laksham Veedu colony water tank",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 225,
+  "page": 17,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=17"
+ },
+ {
+  "project": 348,
+  "short_label": "Alpattakulamba FWC building",
+  "outlay_INR": 2775000,
+  "spent_INR": 0,
+  "difference_INR": 2775000,
+  "serial": 226,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 214,
+  "short_label": "Kareeparamba SC pipeline",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 227,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 311,
+  "short_label": "Road concreting",
+  "outlay_INR": 125000,
+  "spent_INR": 0,
+  "difference_INR": 125000,
+  "serial": 228,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 215,
+  "short_label": "Alpattakulamba water tank and motor",
+  "outlay_INR": 455000,
+  "spent_INR": 0,
+  "difference_INR": 455000,
+  "serial": 229,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 17,
+  "short_label": "Panthodi road drainage",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 230,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 19,
+  "short_label": "Pond renovation",
+  "outlay_INR": 1000000,
+  "spent_INR": 0,
+  "difference_INR": 1000000,
+  "serial": 231,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 117,
+  "short_label": "Mundakkode road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 232,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 129,
+  "short_label": "Chattipparamb Anganwadi road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 233,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 145,
+  "short_label": "Valiyad Puliyattukulam road resurfacing",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 234,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 148,
+  "short_label": "Vattapparambu Shanthigram road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 235,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 149,
+  "short_label": "Alpattakulamba Vattapparambu road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 236,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 154,
+  "short_label": "Alpattakulamba colony road",
+  "outlay_INR": 400000,
+  "spent_INR": 0,
+  "difference_INR": 400000,
+  "serial": 237,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 157,
+  "short_label": "Onakkad road",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 238,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 160,
+  "short_label": "UP school road",
+  "outlay_INR": 450000,
+  "spent_INR": 0,
+  "difference_INR": 450000,
+  "serial": 239,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 172,
+  "short_label": "West Kodur road",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 240,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 175,
+  "short_label": "Kareeparamba road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 241,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 344,
+  "short_label": "Thanikkal Laksham Veedu road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 242,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 345,
+  "short_label": "Kareeparamba Mangattupulam road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 243,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 349,
+  "short_label": "Varikkode drainage",
+  "outlay_INR": 400000,
+  "spent_INR": 0,
+  "difference_INR": 400000,
+  "serial": 244,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 350,
+  "short_label": "Thozhuthum Pilav road",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 245,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 323,
+  "short_label": "Valiyad Alilakkad road concrete",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 246,
+  "page": 18,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+ },
+ {
+  "project": 181,
+  "short_label": "Varikkode Pallippadi road",
+  "outlay_INR": 500000,
+  "spent_INR": 0,
+  "difference_INR": 500000,
+  "serial": 247,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 293,
+  "short_label": "Nedumbakk Anganwadi repair",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 248,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 297,
+  "short_label": "NK Padi health centre",
+  "outlay_INR": 300000,
+  "spent_INR": 0,
+  "difference_INR": 300000,
+  "serial": 249,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 298,
+  "short_label": "FHC building repair",
+  "outlay_INR": 1000000,
+  "spent_INR": 0,
+  "difference_INR": 1000000,
+  "serial": 250,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 300,
+  "short_label": "Mangattupulam Anganwadi utilities",
+  "outlay_INR": 120000,
+  "spent_INR": 0,
+  "difference_INR": 120000,
+  "serial": 251,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 308,
+  "short_label": "Mundakkode road district share",
+  "outlay_INR": 1500000,
+  "spent_INR": 0,
+  "difference_INR": 1500000,
+  "serial": 252,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 196,
+  "short_label": "Thanikkal road",
+  "outlay_INR": 106700,
+  "spent_INR": 106225,
+  "difference_INR": 475,
+  "serial": 253,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 203,
+  "short_label": "Road renovation",
+  "outlay_INR": 147000,
+  "spent_INR": 127277,
+  "difference_INR": 19723,
+  "serial": 254,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 244,
+  "short_label": "Ottathara West Kodur road",
+  "outlay_INR": 368548,
+  "spent_INR": 131477,
+  "difference_INR": 237071,
+  "serial": 255,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 224,
+  "short_label": "Pazhadath Kulambu road",
+  "outlay_INR": 190000,
+  "spent_INR": 188442,
+  "difference_INR": 1558,
+  "serial": 256,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 243,
+  "short_label": "Cholakkal Valiyapparamb Mundakkode road",
+  "outlay_INR": 200000,
+  "spent_INR": 196095,
+  "difference_INR": 3905,
+  "serial": 257,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 305,
+  "short_label": "Mythri road",
+  "outlay_INR": 300000,
+  "spent_INR": 199525,
+  "difference_INR": 100475,
+  "serial": 258,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 130,
+  "short_label": "Chattipparamb service station road",
+  "outlay_INR": 450000,
+  "spent_INR": 200000,
+  "difference_INR": 250000,
+  "serial": 259,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 183,
+  "short_label": "West Kodur Chemmankadavu link",
+  "outlay_INR": 300000,
+  "spent_INR": 276761,
+  "difference_INR": 23239,
+  "serial": 260,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 135,
+  "short_label": "East Kodur PK Kulambu road",
+  "outlay_INR": 300000,
+  "spent_INR": 276848,
+  "difference_INR": 23152,
+  "serial": 261,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 125,
+  "short_label": "Pathuvamanna suspension bridge road",
+  "outlay_INR": 300000,
+  "spent_INR": 284353,
+  "difference_INR": 15647,
+  "serial": 262,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 113,
+  "short_label": "Mangattupulam ring road",
+  "outlay_INR": 300000,
+  "spent_INR": 298986,
+  "difference_INR": 1014,
+  "serial": 263,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 310,
+  "short_label": "East Kodur Pelathodi road",
+  "outlay_INR": 420000,
+  "spent_INR": 420000,
+  "difference_INR": 0,
+  "serial": 264,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 177,
+  "short_label": "West Kodur road",
+  "outlay_INR": 600000,
+  "spent_INR": 498968,
+  "difference_INR": 101032,
+  "serial": 265,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 127,
+  "short_label": "Peringottupulam school road",
+  "outlay_INR": 500000,
+  "spent_INR": 500000,
+  "difference_INR": 0,
+  "serial": 266,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 258,
+  "short_label": "Alpattakulamba Vattapparambu road",
+  "outlay_INR": 549243,
+  "spent_INR": 549243,
+  "difference_INR": 0,
+  "serial": 267,
+  "page": 19,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=19"
+ },
+ {
+  "project": 261,
+  "short_label": "Varikkode NK Padi West Kodur road",
+  "outlay_INR": 1758236,
+  "spent_INR": 1702380,
+  "difference_INR": 55856,
+  "serial": 268,
+  "page": 20,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=20"
+ },
+ {
+  "project": 112,
+  "short_label": "Kodur Mangattupulam road",
+  "outlay_INR": 1800000,
+  "spent_INR": 1536091,
+  "difference_INR": 263909,
+  "serial": 269,
+  "page": 20,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=20"
+ },
+ {
+  "project": 102,
+  "short_label": "Swimming lessons",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 270,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 107,
+  "short_label": "Vijayabheri",
+  "outlay_INR": 75000,
+  "spent_INR": 0,
+  "difference_INR": 75000,
+  "serial": 271,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 77,
+  "short_label": "School staff pay",
+  "outlay_INR": 250000,
+  "spent_INR": 0,
+  "difference_INR": 250000,
+  "serial": 272,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 106,
+  "short_label": "Education programme",
+  "outlay_INR": 350000,
+  "spent_INR": 73440,
+  "difference_INR": 276560,
+  "serial": 273,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 105,
+  "short_label": "Equivalency fees",
+  "outlay_INR": 107650,
+  "spent_INR": 97605,
+  "difference_INR": 10045,
+  "serial": 274,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 103,
+  "short_label": "Migrant children support",
+  "outlay_INR": 24500,
+  "spent_INR": 24000,
+  "difference_INR": 500,
+  "serial": 275,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 104,
+  "short_label": "SSK contribution",
+  "outlay_INR": 400000,
+  "spent_INR": 400000,
+  "difference_INR": 0,
+  "serial": 276,
+  "page": 21,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=21"
+ },
+ {
+  "project": 86,
+  "short_label": "Milk subsidy",
+  "outlay_INR": 700000,
+  "spent_INR": 249505,
+  "difference_INR": 450495,
+  "serial": 277,
+  "page": 22,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=22"
+ },
+ {
+  "project": 44,
+  "short_label": "BUDS expenses",
+  "outlay_INR": 275000,
+  "spent_INR": 274076,
+  "difference_INR": 924,
+  "serial": 278,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 53,
+  "short_label": "BUDS travel",
+  "outlay_INR": 875769,
+  "spent_INR": 703503,
+  "difference_INR": 172266,
+  "serial": 279,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 42,
+  "short_label": "BUDS pay",
+  "outlay_INR": 2184360,
+  "spent_INR": 1619888,
+  "difference_INR": 564472,
+  "serial": 280,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 59,
+  "short_label": "BUDS sanitation",
+  "outlay_INR": 150000,
+  "spent_INR": 23307,
+  "difference_INR": 126693,
+  "serial": 281,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 50,
+  "short_label": "SC marriage assistance",
+  "outlay_INR": 500000,
+  "spent_INR": 250000,
+  "difference_INR": 250000,
+  "serial": 282,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 48,
+  "short_label": "Kudumbashree inclusion",
+  "outlay_INR": 15000,
+  "spent_INR": 15000,
+  "difference_INR": 0,
+  "serial": 283,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 47,
+  "short_label": "Balasabha",
+  "outlay_INR": 20000,
+  "spent_INR": 20000,
+  "difference_INR": 0,
+  "serial": 284,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 337,
+  "short_label": "Community activities",
+  "outlay_INR": 60000,
+  "spent_INR": 59992,
+  "difference_INR": 8,
+  "serial": 285,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 41,
+  "short_label": "Keralotsavam",
+  "outlay_INR": 150000,
+  "spent_INR": 150000,
+  "difference_INR": 0,
+  "serial": 286,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 330,
+  "short_label": "TB nutrition",
+  "outlay_INR": 180000,
+  "spent_INR": 17093,
+  "difference_INR": 162907,
+  "serial": 287,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 49,
+  "short_label": "SC scholarships",
+  "outlay_INR": 850000,
+  "spent_INR": 320000,
+  "difference_INR": 530000,
+  "serial": 288,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 360,
+  "short_label": "BUDS furnishings",
+  "outlay_INR": 996231,
+  "spent_INR": 995068,
+  "difference_INR": 1163,
+  "serial": 289,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 376,
+  "short_label": "Green scholarship",
+  "outlay_INR": 75000,
+  "spent_INR": 0,
+  "difference_INR": 75000,
+  "serial": 290,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 351,
+  "short_label": "Public bio bins",
+  "outlay_INR": 200000,
+  "spent_INR": 0,
+  "difference_INR": 200000,
+  "serial": 291,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 45,
+  "short_label": "Kudumbashree revolving fund",
+  "outlay_INR": 100000,
+  "spent_INR": 0,
+  "difference_INR": 100000,
+  "serial": 292,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 51,
+  "short_label": "SC laptops",
+  "outlay_INR": 400000,
+  "spent_INR": 0,
+  "difference_INR": 400000,
+  "serial": 293,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 52,
+  "short_label": "Smart garbage",
+  "outlay_INR": 114620,
+  "spent_INR": 0,
+  "difference_INR": 114620,
+  "serial": 294,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ },
+ {
+  "project": 54,
+  "short_label": "SC study furniture",
+  "outlay_INR": 45000,
+  "spent_INR": 0,
+  "difference_INR": 45000,
+  "serial": 295,
+  "page": 23,
+  "source": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=23"
+ }
+]

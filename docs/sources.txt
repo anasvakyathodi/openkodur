@@ -1,0 +1,13 @@
+OpenKodur • Independent civic information, no government affiliation.
+Project source https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf
+All 295 rows of column 19, plan and expenditure totals verified against p.24. Short English descriptions are manual and may omit details. Verify with linked Malayalam source. Names may span wards. A zero amount does not prove inactivity or divertible cash.
+Representatives https://kodurpanchayat.lsgkerala.gov.in/en/members-list
+Election roll https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447
+Polling sites https://sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447
+Earlier roster https://lsgkerala.gov.in/en/lbelection/electdmemberdet/2020/949
+Ward centre and derived area estimates use https://github.com/madpk/kerala-ward-map • confirm official boundaries via https://wardmap.ksmart.live/ . Polygon union 18.14 km² versus published 18.42. No cadastral use.
+GeoJSON WGS84 © OpenStreetMap contributors, 2027-01-01 via Overpass. Data under ODbL https://www.openstreetmap.org/copyright . Ways and nodes only, incomplete, possible duplicates. Highway km include paths and shared edges. Area and distances UTM 43N. Straight-line metres from 11.0129968, 76.0688335. Approximate points only.
+Landcover2021.tif cropped ESA WorldCover 2021 v200, N09E075, CC BY 4.0 https://worldcover2021.esa.int/ . Pixel percentages tree 10, crops 40, built 50. Not zoning.
+Surface_m.tif contains modified Copernicus DEM GLO-30 data, DLR e.V. 2010–2014 and Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. N10 and N11 E076 mosaicked and cropped. P05 and P95 surface elevation percentiles include canopy. No engineering use.
+Benefits are orientation from https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf and https://malappuram.nic.in/en/social-justice-department/ . Verify current notices and conditions before applying. Do not submit private data to this site.
+Map library Leaflet 1.9.4, see Leaflet-license.txt.

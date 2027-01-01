@@ -1,0 +1,79 @@
+import {ask,names,money,plan,gp,sec} from './engine.mjs'
+const $=s=>document.querySelector(s),top=$('#top'),out=$('#results'),D={},esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let ml=localStorage.getItem('ok-lang')==='ml',t=(a,b)=>ml?b:a,map,rows,question=''
+const link=(url,text)=>'<a rel="noopener" target="_blank" href="'+esc(url)+'">'+esc(text||t('Official source','ഔദ്യോഗിക രേഖ'))+' ↗</a>'
+const btn=(text,id)=>'<button type="button" data-q="'+esc(id||text)+'">'+esc(text)+'</button>'
+const title=(a,b)=>'<h2>'+t(a,b)+'</h2>'
+const card=(tag,h,b)=>'<article><small>'+esc(tag)+'</small><h3>'+esc(h)+'</h3>'+b+'</article>'
+const grid=txt=>'<div class=grid>'+txt+'</div>'
+const field=(a,b)=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>'
+const dl=(a,b)=>'<a href="data/'+a+'" download>'+b+' ↓</a>'
+const example=()=>[t('Valiyad road projects','വലിയാട്ടിലെ റോഡ് പദ്ധതികൾ'),t('Widow pension documents','വിധവാ പെൻഷൻ രേഖകൾ'),t('Projects with zero spending','ചെലവ് രേഖപ്പെടുത്താത്ത പദ്ധതികൾ')].map(x=>btn(x)).join('')
+const input=()=>'<form><input type=search maxlength=240 required id=query aria-label="Ask OpenKodur" placeholder="'+t('Ask in English or Malayalam','ചോദ്യം എഴുതുക')+'" value="'+esc(question)+'"><button>'+t('Ask','ചോദിക്കുക')+' →</button></form>'
+function projects(a){
+ rows=a;
+ return '<div class=flex><p>'+a.length+t(' entries · short English labels, original Malayalam in linked pages',' പദ്ധതികൾ · മലയാളം പേരിന് നമ്പറിൽ ക്ലിക്ക് ചെയ്യുക')+'</p><button id=export>'+t('Download results','ഡൗൺലോഡ്')+' ↓</button></div><div class=scroll><table><thead><tr><th>#</th><th>'+t('Project','പദ്ധതി')+'</th><th>'+t('Outlay','അടങ്കൽ')+'</th><th>'+t('Spent','ചെലവ്')+'</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+link(x.source,x.project)+'</td><td>'+esc(x.short_label)+'</td><td>'+money(x.outlay_INR)+'</td><td>'+(x.spent_INR?money(x.spent_INR):'<span class=tag>₹0</span>')+'</td></tr>').join('')+'</tbody></table></div>'
+}
+function render(kind,a){
+ if(kind==='projects')return projects(a)
+ if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
+ return grid(a.map(x=>{
+ if(kind==='benefits'){
+ const local=x.office.startsWith('Kodur')
+ const docs=(ml?x.docs_ml:x.docs).split(/, |, | and (?=village officer|income certificate|transfer certificate)/)
+ return card(local?t('Kodur Grama Panchayat','കോഡൂർ ഗ്രാമപഞ്ചായത്ത്'):t('Malappuram · Social Justice','മലപ്പുറം · സാമൂഹ്യനീതി വകുപ്പ്'),ml?x.ml:x.name,'<p>'+esc(ml?x.who_ml:x.who)+'</p><small>'+t('When to apply','അവസാന തീയതി')+'</small><div>'+esc(ml?x.deadline_ml:x.deadline)+'</div><details><summary>'+t('Document checklist','ആവശ്യമായ രേഖകൾ')+'</summary>'+docs.map(d=>'<label class=check><input type=checkbox> '+esc(d)+'</label>').join('')+'</details>'+(local?'<a class=call href="tel:+914832868756">'+t('Call','വിളിക്കുക')+' 0483 2868756</a> ':'')+link(x.source)+'<p>'+t('Checked ','പരിശോധിച്ചത് ')+x.checked+'</p>')
+ }
+ if(kind==='wards')return card(x.SEC,x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name),'<p>'+esc(x.member_role)+'</p><dl>'+field(t('Electors','വോട്ടർമാർ'),x.electors)+field(t('Mapped area (ha)','ഭൂപടത്തിലെ വിസ്തീർണം (ഹെക്ടർ)'),x.area_ha)+field(t('Mapped roads & paths (km)','റോഡും വഴികളും (കി.മീ.)'),x.osm_highway_km)+field(t('Polling sites','പോളിങ് കേന്ദ്രങ്ങൾ'),x.stations)+'</dl>'+link(x.profile,t('Member','അംഗം')))
+ if(kind==='places')return card(x.kind,x.name||x.kind,'<p>'+x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward+'</p>'+link('https://www.openstreetmap.org/'+x.osm,'OpenStreetMap'))
+ if(kind==='programmes')return card(x[0],x[ml?2:1],'<p>'+esc(x[ml?4:3])+'</p>'+link(x[5]))
+ return card(x.date+' · '+x.evidence,x.area,'<p>'+esc(ml?x.ml:x.finding)+'</p>'+(ml?'<details><summary>English</summary>'+esc(x.finding+' '+x.follow_up)+'</details>':'<p>'+esc(x.follow_up)+'</p>')+link(x.source,t('Read record','രേഖ കാണുക')))
+ }).join(''))
+}
+function answer(q){
+ question=q;$('#query').value=q;const r=ask(D,q,/[ഀ-ൿ]/.test(q)?'ml':ml?'ml':'en')
+ const prev=ml;ml=r.language==='ml'
+ out.innerHTML='<div class=panel><h2>'+esc(r.title)+'</h2><p>'+esc(r.note)+'</p>'+(r.source?link(r.source):'')+' <button id=reset>'+t('Clear','മായ്ക്കുക')+'</button></div>'+(r.kind?render(r.kind,r.rows):'')
+ ml=prev
+}
+function page(){
+ if(map){map.remove();map=null}
+ const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ let id=location.hash.slice(1);if(!Object.hasOwn(tabs,id))id='ask'
+ document.documentElement.lang=ml?'ml':'en'
+ $('#language').textContent=ml?'English':'മലയാളം'
+ $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
+ const nav=Object.entries(tabs).map(([k,v])=>'<a href="#'+k+'" '+(k===id?'aria-current=page':'')+'>'+v+'</a>')
+ $('nav').innerHTML=nav.slice(0,3).join('')+'<button id=more aria-expanded=false>'+t('More','കൂടുതൽ')+' ▾</button><div class=extra>'+nav.slice(3).join('')+'</div>'
+ $('#more').onclick=e=>{let on=$('nav').classList.toggle('expanded');e.currentTarget.setAttribute('aria-expanded',on)}
+ $('nav').classList.remove('expanded')
+ const failures=Object.values(D.status.checks).filter(x=>x.error).length
+ $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. Questions are processed in this browser.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. ചോദ്യങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം കൈകാര്യം ചെയ്യുന്നു.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
+ out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
+ if(id==='ask'){
+ top.innerHTML='<div class=hero><small>'+t('KODUR GRAMA PANCHAYAT　 /　 MALAPPURAM','കോഡൂർ ഗ്രാമപഞ്ചായത്ത്　 /　 മലപ്പുറം')+'</small><h1>'+t('What’s happening in Kodur?','കോഡൂരിൽ എന്താണ് നടക്കുന്നത്?')+'</h1>'+input()+'<div class=chips>'+example()+'</div></div><p>'+t('Search public records by topic, ward or project number. Leave out personal details.','വിഷയം, വാർഡ്, പദ്ധതി നമ്പർ എന്നിവ ഉപയോഗിച്ച് തിരയാം. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')+'</p>'
+ $('form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
+ if(question){answer(question);return}
+ const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
+ out.innerHTML=title('Kodur in 2025–26','കോഡൂർ 2025–26')+'<div class=stats>'+[[t('Plan outlay','പദ്ധതി അടങ്കൽ'),money(sum('outlay_INR'))],[t('Reported spending','രേഖപ്പെടുത്തിയ ചെലവ്'),money(sum('spent_INR'))],[t('Projects reporting zero spend','ചെലവ് പൂജ്യമായ പദ്ധതികൾ'),D.projects.filter(x=>!x.spent_INR).length+' / '+D.projects.length]].map(([a,b],i)=>'<a class=stat href="#projects"><small>'+a+'</small><strong>'+b+'</strong>'+(i===2?'<small>'+t('Work status unknown','പ്രവൃത്തി നില വ്യക്തമല്ല')+'</small>':'')+'</a>').join('')+'</div><p>'+link(plan+'#page=24',t('Annual plan · 13 May 2026','വാർഷിക പദ്ധതി · 13 മേയ് 2026'))+' · '+t('Zero expenditure alone cannot establish whether work started.','ചെലവ് പൂജ്യമായാലും പണി തുടങ്ങിയിട്ടില്ലെന്ന് ഉറപ്പിക്കാനാവില്ല.')+'</p>'+title('Find help for your household','സഹായ പദ്ധതികൾ')+'<a href="#benefits">'+t('View all benefit guides','എല്ലാ ആനുകൂല്യങ്ങളും')+' →</a>'+render('benefits',D.benefits.slice(0,3));return
+ }
+ if(id==='data'){
+ out.innerHTML='<div class=panel>'+title('Public downloads','ഡൗൺലോഡുകൾ')+'<div class=chipsList>'+names.map(k=>dl(k+'.json',k+' JSON')).join(' · ')+'</div><p>'+['Buildings.geojson','Roads.geojson','Environment.geojson','Places.geojson','Landcover2021.tif','Surface_m.tif'].map(k=>dl(k,k)).join(' · ')+'</p><p>'+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')+' · '+link('https://esa-worldcover.org/en/data-access','ESA WorldCover 2021 v200 · CC BY 4.0')+' · '+link('https://registry.opendata.aws/copernicus-dem/','Copernicus GLO-30')+'</p><p>'+link('https://wardmap.ksmart.live/','K-SMART')+' · '+link(sec,'SEC')+' · '+link(gp,'Kodur GP')+' · <a href="sources.txt">Methods & licences</a></p>'+title('Connect an AI assistant','AI അസിസ്റ്റന്റുമായി ബന്ധിപ്പിക്കാൻ')+'<p>'+t('With Node.js 20+, download both files together. Set your MCP client command to node and pass the full path to openkodur.mjs as its argument. The server reads published data over HTTPS.','Node.js 20+ ഉപയോഗിക്കുക. രണ്ടു ഫയലുകളും ഒരേ ഫോൾഡറിൽ സൂക്ഷിച്ച് MCP ക്ലയന്റിൽ node കമാൻഡിനൊപ്പം openkodur.mjs ഫയലിന്റെ പൂർണ പാത നൽകുക.')+'</p><a href="openkodur.mjs" download>openkodur.mjs ↓</a> · <a href="engine.mjs" download>engine.mjs ↓</a><p><code>node /path/to/openkodur.mjs</code></p>'+title('Source checks','പരിശോധനകൾ')+Object.entries(D.status.checks).map(([k,v])=>'<p>'+link(v.url,k)+' · '+esc(v.error||v.checked)+' · '+t('Changed ','മാറിയത് ')+esc(v.changed||'—')+'</p>').join('')+D.status.documents.map(x=>'<p>'+link(x.url,x.name)+' · '+esc(x.status)+'</p>').join('')+'</div>';return
+ }
+ const intro={projects:t('2025–26 · Names are search matches, not official ward allocations. Verify the Malayalam original using each number.','2025–26 · പേരുകൾ മാത്രം തിരയുന്നു. വാർഡ് വിഹിതമല്ല. നമ്പറിൽ ക്ലിക്ക് ചെയ്ത് മലയാളം രേഖ കാണുക.'),wards:t('23 wards · Valiyad was Ward 10 in 2020 and is now 13. Map centres are approximate. Select a ward to explore.','23 വാർഡുകൾ · വലിയാട് 2020ൽ പത്താം വാർഡ്, ഇപ്പോൾ പതിമൂന്നാം വാർഡ്. ഭൂപടത്തിലെ കേന്ദ്രങ്ങൾ ഏകദേശമാണ്.'),benefits:t('Preparation guides only. No current application window has been confirmed. Contact the office before submitting. Do not upload documents here.','അപേക്ഷ തയ്യാറാക്കാനുള്ള സഹായം മാത്രം. നിലവിൽ അപേക്ഷ സ്വീകരിക്കുന്നുവെന്ന് ഉറപ്പാക്കിയിട്ടില്ല. ഓഫീസിൽ അന്വേഷിക്കുക. രേഖകൾ ഇവിടെ അപ്‌ലോഡ് ചെയ്യരുത്.'),evidence:t('Dated findings and reported concerns. Verify whether each has been resolved.','ഓരോ റിപ്പോർട്ടിന്റെയും തീയതി നോക്കി ഇപ്പോഴത്തെ സ്ഥിതി പരിശോധിക്കുക.'),programmes:t('Check wider programmes against local records. A missing entry does not establish a service gap.','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ പ്രാദേശിക രേഖകളുമായി താരതമ്യം ചെയ്യുക. പട്ടികയിൽ ഇല്ലെന്നത് മാത്രം സേവനം ലഭ്യമല്ലെന്നതിന് തെളിവല്ല.')}
+ top.innerHTML+='<p>'+intro[id]+'</p>'
+ if(id==='wards'){
+ top.innerHTML+='<select id=ward aria-label="Ward"><option value="">'+t('All wards','എല്ലാ വാർഡുകളും')+'</option>'+D.wards.map(x=>'<option value="'+x.WardNumber+'">'+x.WardNumber+' · '+esc(ml?x.WardMal:x.Ward_Name)+'</option>').join('')+'</select> '+link('https://wardmap.ksmart.live/',t('Official boundaries','വാർഡ് അതിരുകൾ'))+'<div id=map></div><small>'+t('Mapped points may be missing or duplicated. Electors are not population.','ഭൂപടം അപൂർണം. വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയല്ല.')+'</small>'
+ const m=map=L.map('map',{preferCanvas:true,maxZoom:19}).setView([11.024,76.07],13)
+ m.attributionControl.addAttribution(link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'))
+ const choose=()=>{let n=+$('#ward').value,x=D.wards[n-1];if(x)m.setView(x.center,16);else m.fitBounds(D.wards.map(x=>x.center),{padding:[20,20]});out.innerHTML=render('wards',x?[x]:D.wards)+(x?render('places',D.places.filter(p=>p.ward===n)):'')}
+ $('#ward').onchange=choose;choose()
+ fetch('data/Roads.geojson').then(r=>r.json()).then(x=>{if(map===m)L.geoJSON(x,{style:{weight:2,color:'#849a90'},interactive:false}).addTo(m).bringToBack()})
+ D.places.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:4,color:'#fff',weight:1,fillColor:'#1b6d56',fillOpacity:.9}).addTo(m).bindPopup(esc(p.name||p.kind)))
+ D.wards.forEach(p=>L.marker(p.center,{icon:L.divIcon({className:'wardpin',html:String(p.WardNumber),iconSize:[26,26]})}).addTo(m).bindTooltip(esc(p.Ward_Name)).on('click',()=>{$('#ward').value=p.WardNumber;choose()}));return
+ }
+ top.innerHTML+='<div class=flex><input id=filter type=search aria-label="Filter" placeholder="'+t('Search these records','തിരയുക')+'">'+(id==='projects'?'<label><input type=checkbox id=zero> '+t('Zero expenditure only','ചെലവ് പൂജ്യം മാത്രം')+'</label>':'')+'</div>'
+ function filter(){let q=$('#filter').value.trim().toLowerCase(),a=D[id].filter(x=>(id==='projects'?(!$('#zero').checked||!x.spent_INR)&&(x.short_label.toLowerCase().includes(q.replace('വലിയാട്','valiyad'))||String(x.project)===q):Object.values(x).join(' ').toLowerCase().includes(q)));out.innerHTML=a.length?render(id,a):'<p>'+t('No matches in this list.','ഈ പട്ടികയിൽ ഫലങ്ങൾ ലഭ്യമല്ല.')+'</p>'}
+ $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
+}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page()}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-2025-26.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
+try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json');if(!r.ok)throw Error(k);D[k]=await r.json()}));window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.textContent='Could not load records. Reload the page. രേഖകൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.'}
