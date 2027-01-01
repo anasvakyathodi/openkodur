@@ -21,7 +21,7 @@ try{
   await page.route('**/ask',async route=>{
    turns.push(route.request().postDataJSON())
    requests++
-   if(requests===1)return route.fulfill({json:{provider:'nvidia',fallback:'groq_rate_limit',ai:'വലിയാട്ടിൽ 10 പദ്ധതികൾ [1]',sources:[{index:1,title:'Projects',tool:'ask',urls:['https://example.org/plan']}]}})
+   if(requests===1)return route.fulfill({json:{provider:'nvidia',fallback:'groq_rate_limit',ai:'വലിയാട്ടിൽ 10 പദ്ധതികൾ [1]',sources:[{index:1,title:'Projects',tool:'ask',lookup:{name:'project_context',arguments:{project:282,year:'2025-2026'}},urls:['https://example.org/plan']}]}})
    if(requests===4)await new Promise(resolve=>{release=resolve})
    await route.abort()
   })
@@ -46,7 +46,9 @@ try{
   assert.equal(turns[0].provider,'auto')
   await page.locator('.answer').getByText(/Groq.*NVIDIA/).waitFor()
   assert.equal(await page.locator('.localRecords').count(),0)
-  await send('athil zero ethokke?','പ്രാദേശിക തിരയൽ')
+  await send('athinte karyam parayuo?', 'പ്രാദേശിക തിരയൽ')
+  await page.locator('.priorRecords summary').click({timeout:4000})
+  assert((await page.locator('.priorRecords').innerText()).includes('₹2,87,905'))
   assert.equal(turns[1].history[0].question,'valiyad projects')
   assert(turns[1].history[0].answer.includes('10'))
   await page.click('#wipe')

@@ -377,9 +377,8 @@ export function mount(D){
    reason||=t('No verified AI reply.','AI മറുപടി സ്ഥിരീകരിക്കാനായില്ല.')
   }else if(ai.checked)reason=t('Kept on this device for privacy.','സ്വകാര്യതയ്ക്കായി ഉപകരണത്തിൽ തന്നെ തിരഞ്ഞു.')
   const term=attached?q:followupQuery(D,q,ai.checked?memory.slice(0,-1):localTurn?[localTurn]:[])
-  let local
-  try{
-   const lookup=replay?.sources[0]?.lookup
+  async function readLookup(lookup){
+   let local
    if(lookup&&['projects','sulekha','project_context','workrecords','wards','services','civic','benefits','programmes'].includes(lookup.name)){
     const r=await agent.call(lookup.name,lookup.arguments)
     if(r.rows.length){
@@ -390,7 +389,11 @@ export function mount(D){
      }
     }
    }
-   local??=await agent.answer(term,language,evidence_id)
+   return local
+  }
+  let local
+  try{
+   local=await readLookup(replay?.sources[0]?.lookup)??await agent.answer(term,language,evidence_id)
   }
   catch{local=ask(D,term,language,evidence_id)}
   if(token!==turn)return
@@ -399,6 +402,17 @@ export function mount(D){
   if(reason){
    const note=make(bubble,'small',reason+' '+t('Local search','പ്രാദേശിക തിരയൽ'))
    bubble.prepend(note)
+   if(online&&!local.rows?.length){
+    const prior=memory.slice(0,-1).findLast(entry=>entry.lookups?.length)
+    if(prior){
+     const previous=make(bubble,'details','','priorRecords')
+     make(previous,'summary',t('Previous records','മുൻ രേഖകൾ')+' · '+prior.question)
+     const rows=await readLookup(prior.lookups[0]).catch(()=>null)
+     if(token!==turn)return
+     if(rows)for(const row of rows.rows.slice(0,5))item(previous,row,rows.kind)
+     else previous.remove()
+    }
+   }
    if(online)action(bubble,t('Try again','വീണ്ടും ശ്രമിക്കുക'),()=>send(q))
   }
  }

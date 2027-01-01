@@ -33,7 +33,7 @@ async function create(blocks,t){
   c.fillRect(120,145,1248,3);y=225
  }
  function finish(){
-  font(23,false);c.fillText(t('Prepared using OpenKodur. No complaint has been filed.','OpenKodur വഴി തയ്യാറാക്കിയ കരട്. പരാതി സമർപ്പിച്ചിട്ടില്ല.'),120,2010)
+  font(23,false);c.fillText(t('Prepared using OpenKodur. Nothing has been filed.','OpenKodur വഴി തയ്യാറാക്കിയ കരട്. സമർപ്പിച്ചിട്ടില്ല.'),120,2010)
   c.fillText(String(pages.length+1),1320,2010)
   pages.push(Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),s=>s.charCodeAt(0)))
  }
@@ -98,7 +98,7 @@ export function complaints(D){
     const blob=await create(blocks,t)
     if(!dialog.open||!f.isConnected)return
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Kodur-'+kind+'-'+(ml?'ML':'EN')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-    message.textContent=t('Draft ready. Nothing has been submitted.','കരട് തയ്യാർ. പരാതി സമർപ്പിച്ചിട്ടില്ല.')
+    message.textContent=t('Draft ready. Nothing has been submitted.','കരട് തയ്യാർ. സമർപ്പിച്ചിട്ടില്ല.')
    }catch{message.textContent=t('Could not create PDF. Please retry.','PDF തയ്യാറാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.')}
    finally{submit.disabled=false}
   }
