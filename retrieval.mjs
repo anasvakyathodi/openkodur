@@ -18,7 +18,18 @@ function directory(d){
  indexes.set(d,index)
  return index
 }
+// Match source names despite punctuation and spacing differences.
+export function namedSources(d,q){
+ const fold=s=>s.normalize().toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu,'')
+ const question=fold(q)
+ return Object.keys(d.status?.watch||{}).filter(name=>{
+  const label=fold(name)
+  return label.length>=4&&question.includes(label)
+ }).sort((a,b)=>b.length-a.length)
+}
 export function candidates(d,q,history,allowed){
+ const named=namedSources(d,q)
+ if(named.length&&allowed.has('status'))return [{name:'status',arguments:{}}]
  const {entries,frequency}=directory(d)
  const words=tokens(q)
  const matches=entries.map(({words:keys,call})=>{

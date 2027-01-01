@@ -62,6 +62,9 @@ try{
  steps=[{calls:[tool('prepare_document',{...propose,mode:'new'})]}]
  const updated=await answerAI({language:'ml',query:'innale muthal',history:[{question:observation,draft:draft.actions[0]}]},{NVIDIA_API_KEY:'mock'},async()=>d)
  assert.equal(updated.actions[0].issue,observation+'\ninnale muthal')
+ const notice=await run('egrantz scholarship notices?',['Check the official notice board [1]'])
+ assert.equal(notice.sources[0].tool,'status')
+ assert.equal(notice.sources[0].contacts[0].label,'e-Grantz')
  const history=[{question:'Ottathara and Cheloor voters?',lookups:[ward(17),ward(12)]}]
  for(const [operation,expected] of [['sum',1715],['difference',171],['average',857.5],['percent',122.15]]){
   const answer=await run('calculate it',[{calls:[ward(17),ward(12)]},{calls:[tool('calculate',{operation,groups:[1,2],field:'roll_f'})]},expected+' [3]'],history)
