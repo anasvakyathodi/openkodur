@@ -1,0 +1,10 @@
+{
+ "name":"openkodur-alerts",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-11-01",
+ "workers_dev":true,
+ "observability":{"enabled":false},
+ "d1_databases":[{"binding":"DB","database_name":"openkodur-alerts","database_id":"698b103a-c8f6-478c-aeaf-e8d29f38f971"}],
+ "ratelimits":[{"name":"LIMIT","namespace_id":"1049","simple":{"limit":15,"period":60}}],
+ "triggers":{"crons":["* * * * *"]}
+}

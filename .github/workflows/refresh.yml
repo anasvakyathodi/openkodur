@@ -28,6 +28,13 @@ jobs:
         if: github.event_name != 'push'
       - run: node scripts/mappings.mjs
       - run: npm test
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'push'
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts && node test.mjs
+        if: github.event_name == 'push'
+        working-directory: push
       - name: Record validated changes
         run: |
           git config user.name 'OpenKodur Bot'

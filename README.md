@@ -122,8 +122,20 @@ Use the ward name or "ward N" in the query field of projects, sulekha, workrecor
 
 ### Opportunity alerts
 
-Open `#notices` and save a ward and interests. The browser keeps preferences and read IDs locally. A count appears on Browse on a subsequent visit. There is no background push service. Ward matching uses notice titles. Unscoped notices remain visible. Interests describe the publishing section, so a department may also post material outside its topic.
+Open `#notices` and save a ward and interests. The browser keeps preferences and read IDs locally. A count appears on Browse on a subsequent visit. Residents may separately opt in to background Web Push on supported browsers. Ward matching uses notice titles. Unscoped notices remain visible. Interests describe the publishing section, so a department may also post material outside its topic.
 
 The daily workflow runs `scripts/watch.py` after the district refresh. It monitors up to 24 items per selected HTML section on nine additional pages, including Kodur's Malayalam home page. Initial results form a baseline. A new title or link creates a change with its first observation date. A change can be an old publication. Only the configured district listings are treated as dated windows. The monitor does not infer eligibility or read linked PDF contents. Gram Sabha notices, beneficiary lists and camps can only be detected if published in monitored sections. Regional and national coverage is partial.
 
 For MCP use `status` and inspect `rows[0].opportunities`. The `monitored` array reports individual source health and links. The `changes` array contains changes seen in the last 30 days still present on fresh pages. Feeds with errors or checks older than 36 hours do not generate current results. See `scripts/notice_test.py` for layout and deadline checks.
+
+### Optional Web Push
+
+Open Opportunities & alerts, save the ward and interests, then select Enable notifications. On iOS 16.4+ install the site with Share → Add to Home Screen first. Send test checks that the push provider accepts a message. OS permissions, connectivity and focus settings affect delivery. The language in use when saving is the language used for notifications.
+
+The dedicated openkodur-alerts Worker checks an indexed D1 queue every minute and handles up to five devices per invocation. Devices are scheduled at six-hour intervals starting around 07:10 IST, after the 06:47 daily refresh. With this batch size 1,800 subscriptions can be processed per six-hour window before retries. Delivery can lag with higher demand or free-plan resource limits. The first save treats all existing items as seen. A notification only contains the number of new matches. Opening it loads the current listing. Delivery is best effort and an observed change does not prove an application is open.
+
+With permission, D1 stores a subscription endpoint and keys, filters, language, delivery state and recent notice IDs. These do not go to GitHub Pages data, the AI agent or MCP. Turn off push or reset alerts in the same browser to remove the remote subscription. Revoking permission in system settings alone can leave a row until the provider rejects a delivery with 404/410. No bulk send or subscriber listing endpoint is exposed.
+
+Run the backend separately from the MCP Worker. From push/ use Node 22+, npm ci --ignore-scripts and node test.mjs. For a new installation configure the deployment origin, D1 binding and public endpoint, run wrangler d1 execute openkodur-alerts --remote --file schema.sql, then provision a new key pair once with node keys.mjs | wrangler secret put VAPID_PRIVATE_KEY --name openkodur-alerts. The script refuses to overwrite the existing public key. Preserve the original Worker secret across releases. Deploy with wrangler deploy --keep-vars. Never log subscription payloads or private keys.
+
+The optional tests mobile.cjs and fallback.cjs use Playwright Core and locally installed Chrome with isolated profiles. Run them against the public site with those dependencies available. They exercise a real browser subscription and the browser UI in mobile emulation. They do not test physical handsets.

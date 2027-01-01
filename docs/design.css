@@ -530,3 +530,8 @@ body[data-page=ask] header{border-color:#edf0ee}
 .watch input[type=checkbox] {width:1.3rem;height:1.3rem;min-height:0;accent-color:#07573f}
 .watch button[type=submit] {background:#07573f;color:white}
 .watch #alerts {display:block}.watch #alerts input[type=checkbox]{flex:none}.watch #alerts button {margin:4px 0}
+.watch .phoneAlerts {margin-top:12px}
+.watch .phoneAlerts h2 {font-size:1.15rem;margin:0}
+.phoneAlerts button {margin:4px 6px 4px 0}
+.phoneAlerts button:first-child {background:#07573f;color:white}
+.phoneAlerts [role=status]:empty {margin:0}
