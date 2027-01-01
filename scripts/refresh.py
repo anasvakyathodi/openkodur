@@ -1,0 +1,93 @@
+"""Only allow listed public sources. Keep the previous version if checks fail."""
+from datetime import datetime,timezone,timedelta
+import hashlib,json,pathlib,re,urllib.request as url
+from urllib.parse import urljoin,urlsplit
+from concurrent.futures import ThreadPoolExecutor
+import bs4,pymupdf
+base=pathlib.Path(__file__).resolve().parents[1]/'docs/data'
+def read(n):return json.loads((base/(n+'.json')).read_text())
+def save(n,a):
+ p=base/(n+'.json');tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(a,ensure_ascii=False,indent=1)+'\n');tmp.replace(p)
+def digest(raw):return hashlib.sha256(raw).hexdigest()
+def check(valid):
+ if not valid:raise ValueError('Requires review')
+def extract(raw):
+ with pymupdf.open(stream=raw,filetype='pdf') as d:
+  check(len(d)==24 and '2025-2026' in d[0].get_text())
+  rows={}
+  for p in list(d)[:-1]:
+   w=p.get_text('words')
+   for x,y,_,_,s,*_ in w:
+    if x>=32 or not s.isdigit():continue
+    def cell(lo,hi,h):
+     vals=[t for X,Y,_,_,t,*_ in w if lo<X<hi and abs(Y-h)<3]
+     check(len(vals)==1 and vals[0].isdigit());return int(vals[0])
+    n=cell(36,51,y-4);out=cell(1108,1166,y);spent=cell(1108,1166,y+13)
+    name=' '.join(p.get_text(clip=(54,y-7,216,y+21)).split())
+    check(name and n not in rows and (0<=spent<=out or (out==0 and n in (377,378,379))))
+    rows[n]=[digest(name.encode()),int(s),p.number+1,out,spent]
+  check(len(rows)==295 and sorted(v[1] for v in rows.values())==list(range(1,296)))
+  check([sum(v[i] for v in rows.values()) for i in [3,4]]==[int(s) for x,y,_,_,s,*_ in d[-1].get_text('words') if x>1108 and s.isdigit()])
+  return rows
+def update_projects(raw,st):
+ records=read('projects');items=extract(raw);keys=read('titles')
+ for r in records:
+  h,s,p,a,b=items[r['project']]
+  check(h==keys[str(r['project'])] and r['serial']==s and r['page']==p)
+  r.update(outlay_INR=a,spent_INR=b,difference_INR=a-b)
+ check(len(items)==len(records));save('projects',records);st['plan_hash']=digest(raw)
+def html(raw):return bs4.BeautifulSoup(raw.decode('utf-8'),'html.parser')
+def roll(raw):
+ w=read('wards');rows=html(raw).select('tr')[1:];check(len(rows)==len(w)==23)
+ for r,x in zip(rows,w):
+  n,code,name,m,f,o=[c.get_text(strip=True) for c in r.select('td')]
+  m,f,o=map(int,(m,f,o));check(x['SEC']==code and x['WardNumber']==int(n) and min(m,f,o)>=0 and abs(m+f+o-x['electors'])<0.2*x['electors'])
+  x.update(roll_m=m,roll_f=f,roll_other=o,electors=m+f+o)
+ save('wards',w);return [[x['SEC'],x['electors']] for x in w]
+def fetch(u):
+ with url.urlopen(url.Request(u,headers={'User-Agent':'OpenKodur/1.0 civic source monitor'}),timeout=30) as r:
+  check(urlsplit(r.url).hostname==urlsplit(u).hostname);raw=r.read(15_000_001);check(100<len(raw)<15_000_001);return raw
+def main():
+ now=datetime.now(timezone(timedelta(hours=5,minutes=30)))
+ stamp=now.isoformat(timespec='minutes')
+ st=read('status');st['checked']=stamp
+ gp='https://kodurpanchayat.lsgkerala.gov.in/en/report/'
+ dist='https://malappuram.nic.in/en/notice_category/'
+ sources={'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
+ def task(pair):
+  k,u=pair;v=st['checks'].get(k,{});v.update(url=u,attempt=stamp)
+  try:
+   raw=fetch(u);data=raw;docs=[]
+   if k=='Ward roll':data=str(roll(raw)).encode()
+   elif k=='Plan ledger':update_projects(raw,st)
+   elif k in ['District notices','District jobs']:
+    page=html(raw);check('Malappuram' in page.title.get_text());lst=[]
+    for r in page.select('tr')[1:]:
+     cells=[x.get_text(' ',strip=True) for x in r.select('td')];check(len(cells)>=4)
+     end=datetime.strptime(cells[3],'%d/%m/%Y').date();start=datetime.strptime(cells[2],'%d/%m/%Y').date()
+     if start<=now.date()<=end:lst.append(dict(name=cells[0][:180],url=u,status='Listed until '+end.isoformat(),expires=end.isoformat()))
+    docs=lst;data=str(lst).encode()
+   elif k in ['Annual plans','Budgets','Audits']:
+    links=set()
+    for a in html(raw).select('a[href]'):
+     l=urljoin(u,a['href']).replace('http://ksad.','https://ksad.')
+     if urlsplit(l).hostname not in ['cdn.web.lsgkerala.gov.in','ksad.kerala.gov.in'] or '.pdf' not in l.lower():continue
+     if k=='Audits' and 'kodur' not in l.lower():continue
+     links.add(l)
+    check(links);data=str(sorted(links)).encode()
+    docs=[dict(name=k+' • '+l.split('/')[-1],url=l,status='Source document · verify dates') for l in sorted(links,reverse=True)]
+   elif k=='District benefits':
+    s=' '.join(html(raw).stripped_strings);check('VIDYAKIRANAM' in s);data=s[s.index('VIDYAKIRANAM'):].split('Useful Links')[0].encode()
+   elif k=='Benefits guide':check(raw.startswith(b'%PDF'))
+   h=digest(data)
+   if v.get('hash')!=h:
+    if v.get('hash') and 'benefit' in k.lower():v['review']=True
+    v['changed']=stamp
+   v.update(hash=h,checked=stamp,documents=docs);v.pop('error',None)
+  except Exception as e:
+   v['error']='Check failed • '+type(e).__name__;print(k,v['error'])
+  return k,v
+ with ThreadPoolExecutor(4) as pool:st['checks']=dict(pool.map(task,sources.items()))
+ st['documents']=[x for v in st['checks'].values() for x in v.get('documents',[]) if x.get('expires','9999')>=now.date().isoformat()]
+ save('status',st);print('Successful checks',sum('error' not in v for v in st['checks'].values()))
+if __name__=='__main__':main()

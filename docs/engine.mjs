@@ -22,7 +22,7 @@ export function ask(D,input,lang='auto'){
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
  if(!q)return unavailable();
- if(/state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>q.includes(k)));
+ if(/state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>k!=='pension'&&q.includes(k)));
  if(/benefit|pension|eligib|deadline|documents|schemes|apply|അപേക്ഷ|രേഖകൾ|പെൻഷ|പെന്‍ഷ|സഹായം|ആനുകൂല്യ|അവസാന തീയതി|വേതനം|penshan|pension|unemployment|widow|വിധവ/.test(q)){
   let a=b.length?b:/pension|പെൻഷ|പെന്‍ഷ/.test(q)?D.benefits.slice(0,5):D.benefits;
   if(/വിവാഹസഹായ|marriage|wedding|കല്യാണ/.test(q))a=D.benefits.slice(-1);
@@ -60,7 +60,7 @@ export function ask(D,input,lang='auto'){
  let match=x=>!w||new RegExp('\\b'+w.Ward_Name+'\\b','i').test(x);
  if(ev){let a=D.evidence.filter(x=>match(x.area)&&(!rx||rx.test(x.finding+' '+x.ml)));return result(a.length+t(' dated records',' രേഖകൾ'),t('Check dates and current status. These are selected reports.','തീയതിയും ഇപ്പോഴത്തെ സ്ഥിതിയും പരിശോധിക്കുക. തിരഞ്ഞെടുത്ത റിപ്പോർട്ടുകൾ മാത്രം.'),'evidence',a)}
  if(!topic&&!spending&&!zero&&!num&&!w)return unavailable();
- if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|pending|stolen/.test(q))return unavailable();
+ if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|\bpending|stolen/.test(q))return unavailable();
  let a=D.projects.filter(p=>num?p.project===Number(num[1]||num[2]):match(p.short_label)&&(!rx||rx.test(p.short_label))&&(!zero||!p.spent_INR));
  if(!a.length)return unavailable();
  let spent=a.reduce((s,p)=>s+p.spent_INR,0),planned=a.reduce((s,p)=>s+p.outlay_INR,0);

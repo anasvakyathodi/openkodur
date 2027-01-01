@@ -1,6 +1,204 @@
 {
  "snapshot": "2027-01-01",
- "documents": [],
- "checks": {},
- "plan_hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b"
+ "documents": [
+  {
+   "name": "Annual plans • Report.pdf",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur-gp-24-25.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-23-24.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur-GP-22-23.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-21-22.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-20-21.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-19-20.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-18-19.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • kodur-17-18.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur16-17.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
+   "status": "Source document · verify dates"
+  },
+  {
+   "name": "Audits • Kodur15-16.pdf",
+   "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
+   "status": "Source document · verify dates"
+  }
+ ],
+ "checks": {
+  "Ward roll": {
+   "url": "https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:43+05:30",
+   "hash": "3f7d9cfce79fa5828d5bca0207898ec9f1eaa811b17f556791ba6cbd95fb4d9d",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  },
+  "Plan ledger": {
+   "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:43+05:30",
+   "hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  },
+  "Annual plans": {
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/annual-plan",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "e02996a19582fd6e13dfc71dea8b6ab2e2b17803038ceb08e8916e8362c8cc94",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": [
+    {
+     "name": "Annual plans • Report.pdf",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "Budgets": {
+   "url": "https://kodurpanchayat.lsgkerala.gov.in/en/report/budget-report",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "3f7e6a9df95d14fd723298c1363935b33a395b3bdbd0bc70b50516b67f0bad88",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": [
+    {
+     "name": "Budgets • BUDGET%2026%20-%2027_compressed.pdf",
+     "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/BUDGET%2026%20-%2027_compressed.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "Audits": {
+   "url": "https://ksad.kerala.gov.in/en/3726-2/",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "79234ee6296b4f79a83d396eb33da082ca6bb90540f6434c8f0cc1c853018373",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": [
+    {
+     "name": "Audits • Kodur-gp-24-25.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-23-24.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur-GP-22-23.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2024/01/Kodur-GP-22-23.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-21-22.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2023/04/kodur-21-22.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-20-21.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2022/06/kodur-20-21.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-19-20.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2021/04/kodur-19-20.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-18-19.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2020/10/kodur-18-19.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • kodur-17-18.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/08/kodur-17-18.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur16-17.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur16-17.pdf",
+     "status": "Source document · verify dates"
+    },
+    {
+     "name": "Audits • Kodur15-16.pdf",
+     "url": "https://ksad.kerala.gov.in/wp-content/uploads/2019/04/Kodur15-16.pdf",
+     "status": "Source document · verify dates"
+    }
+   ]
+  },
+  "District notices": {
+   "url": "https://malappuram.nic.in/en/notice_category/announcements/",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  },
+  "District jobs": {
+   "url": "https://malappuram.nic.in/en/notice_category/recruitment/",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  },
+  "Benefits guide": {
+   "url": "https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "6f6a00073906f4a16d02481ae0c79df5fd415db5f5a22b00bba278217d2f2906",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  },
+  "District benefits": {
+   "url": "https://malappuram.nic.in/en/social-justice-department/",
+   "attempt": "2027-01-01T16:43+05:30",
+   "changed": "2027-01-01T16:42+05:30",
+   "hash": "c2338cb0b3a6ef5cefc115bff6ad481defc25cf5135a2cafb153bab98eaccb01",
+   "checked": "2027-01-01T16:43+05:30",
+   "documents": []
+  }
+ },
+ "plan_hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",
+ "checked": "2027-01-01T16:43+05:30"
 }
