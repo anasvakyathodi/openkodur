@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,12)
+assert.equal((await agent.ready).length,14)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -86,3 +86,38 @@ for(const x of D.workrecords)for(const n of x.notices){
  assert(n.source.startsWith('https://tender.lsgkerala.gov.in/pages/fileopen.php?'))
  assert(n.allowed_days>0&&n.estimate_PAC_INR>0&&n.serial>0)
 }
+
+const project=async(project,year)=>(await agent.call('project_context',{project,year})).rows
+const [road25,other26]=await project(145)
+assert.equal(road25.id,'2025-2026#145')
+assert.equal(road25.ledger.spent_INR,0)
+assert.equal(road25.work.notices[0].estimate_PAC_INR,423709)
+assert.equal(road25.evidence[0].id,'puliyattukulam')
+assert.equal(road25.links[0].id,'2026-2027#207')
+assert.equal(road25.links[0].carryover,'unconfirmed')
+assert.equal(other26.ledger,null)
+assert.equal(other26.work.notices.length,0)
+assert.equal((await project(207,'2026-2027'))[0].links[0].related_notices[0].window,'G265307')
+assert.equal((await project(108,'2026-2027'))[0].sulekha,null)
+assert.equal((await agent.answer('2026-27 #108 status','en')).rows[0].project_context.evidence[0].id,'arakkalpadi-tender')
+assert.equal((await agent.answer('G265307','en')).rows.length,4)
+assert.equal((await agent.answer('2026_LSGD_883008_1','en')).rows[0].project,251)
+assert.equal((await agent.answer('BOQ_1503411.xls','en')).rows[0].project,251)
+assert.equal((await agent.answer('പദ്ധതി 145 ടെൻഡർ','ml')).rows.length,2)
+assert.equal((await agent.answer('2025-2026#145 tender','en')).rows.length,1)
+assert.equal((await agent.answer('2025-26 #323','en')).rows[0].project_context.links[0].id,'2026-2027#220')
+assert.equal((await agent.answer('Ward 13 tenders','en')).rows.length,0)
+assert.equal((await agent.answer('details','en','ambalapparamb')).rows[0].project_context[0].project,251)
+const crosswalk=(await agent.call('project_mappings',{})).rows
+assert.deepEqual(crosswalk,JSON.parse(fs.readFileSync('docs/data/project-mappings.json')).rows)
+const keyed=new Map(crosswalk.map(x=>[x.id,x]))
+assert.equal(keyed.size,crosswalk.length)
+for(const x of crosswalk)for(const l of x.links){
+ assert(keyed.get(l.id).links.some(y=>y.id===x.id&&y.basis===l.basis))
+ assert.equal(l.carryover,'unconfirmed')
+}
+assert(keyed.get('2026-2027#249').links.some(l=>l.id==='2025-2026#291'&&l.basis==='shared_tender_item'))
+console.log('Project identity, reverse links, evidence and MCP mapping export passed')
+assert.equal((await agent.call('project_context',{query:'G265307#1'})).rows[0].project,145)
+assert.equal((await agent.call('project_context',{query:'2026–27#109'})).rows[0].locality.notice_ward,18)
+assert.equal((await agent.call('project_context',{query:'BOQ_1503411.xls'})).rows[0].project,251)

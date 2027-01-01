@@ -160,6 +160,42 @@ export function mount(D){
   }else if(kind==='places'){make(c,'strong',x.name||x.kind);make(c,'div',x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward);source(c,'https://www.openstreetmap.org/'+x.osm,'OSM')}
   else if(kind==='programmes'){make(c,'strong',x[ml?2:1]);make(c,'div',x[ml?4:3]);source(c,x[5])}
   else{make(c,'strong',x.area+' · '+x.date);make(c,'div',ml?x.ml:x.finding);source(c,x.source)}
+  const contexts=Array.isArray(x.project_context)?x.project_context:[x.project_context]
+  for(const ctx of contexts.filter(Boolean)){
+   const w=kind==='workrecords'?x:ctx.work
+   const planRow=ctx.ledger||ctx.sulekha
+   if(!w?.notices.length&&!ctx.links.length&&!ctx.evidence.length&&!ctx.proposals.length&&kind!=='workrecords')continue
+   const details=make(c,'details','')
+   make(details,'summary',ctx.id+' · '+t('Linked records','ബന്ധപ്പെട്ട രേഖകൾ'))
+   details.open=selection.length===1
+   if(planRow&&['workrecords','evidence'].includes(kind)){
+    make(details,'div',totals(planRow,t))
+    source(details,planRow.source,(ctx.ledger?'GP':'Sulekha')+' · '+planRow.page)
+   }
+   if(w&&kind!=='workrecords'){
+    for(const n of w.notices){
+     source(details,n.source,n.window+' #'+n.serial)
+     make(details,'div',t('Tender estimate ','ടെൻഡർ എസ്റ്റിമേറ്റ് ')+money(n.estimate_PAC_INR)+' · '+n.allowed_days+t(' days allowed',' ദിവസം അനുവദിച്ചു'))
+    }
+    if(w.reported_award)source(details,w.award_listing||w.listing,t('Reported award ','കരാർ റിപ്പോർട്ട് ')+w.reported_award)
+    if(w.listing)source(details,w.listing,w.boq||w.tender_id)
+   }
+   if(ctx.locality?.notice_ward)make(details,'div',t('The notice specifies Ward 18.','ടെൻഡറിൽ വാർഡ് 18 എന്നാണ്.'))
+   if(w?.notices.length)make(details,'div',t('Actual completion date unverified.','പൂർത്തിയായ തീയതി സ്ഥിരീകരിച്ചിട്ടില്ല.'))
+   const shown=new Set()
+   for(const l of ctx.links){
+    if(shown.has(l.id))continue
+    shown.add(l.id)
+    const basis=l.basis==='shared_tender_item'?t('Same tender item','ഒരേ ടെൻഡർ ഇനം'):l.basis==='same_title'?t('Same title','അതേ പേര്'):t('Related project','സമാന പദ്ധതി')
+    source(details,l.source,basis+' · '+l.id)
+    if(l.spent_INR!=null)make(details,'div',totals(l,t))
+    for(const n of l.related_notices||[])if(!w?.notices.some(v=>v.source===n.source&&v.serial===n.serial))source(details,n.source,l.id+' · '+n.window+' #'+n.serial)
+   }
+   if(ctx.links.length)make(details,'div',t('Carryover remains unconfirmed.','തുടർപദ്ധതിയാണെന്ന് സ്ഥിരീകരിച്ചിട്ടില്ല.'))
+   for(const e of ctx.evidence)if(kind!=='evidence')make(details,'p',ml?e.follow_up_ml:e.follow_up)
+   for(const p of ctx.proposals)make(details,'div',t('Proposal · ','നിർദേശം · ')+(ml?p.ml:p.name))
+   if(ctx.number_also_used_by)make(details,'small',t('Number also used in ','ഇതേ നമ്പർ മറ്റൊരു വർഷത്തിലും ഉണ്ട് · ')+ctx.number_also_used_by)
+  }
  }
  function show(r){
   prev=r;selection=r.rows||[]
@@ -207,6 +243,7 @@ export function mount(D){
   if(attached){
    if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
   }else{
+  if(selection?.length===1&&selection[0].project_context?.id&&!/\d/.test(q)&&/^(?:what about |show |its |is it |was it |when was it )?(?:the )?(?:tender|work ?order|estimate|boq|completion|completed|award|ടെൻഡർ|എസ്റ്റിമേറ്റ്|കരാർ|പൂർത്തിയാ)/i.test(q))q=selection[0].project_context.id+' '+q
   if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
   if(prev?.kind==='projects'&&selection.length){
    if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()

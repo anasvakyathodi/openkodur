@@ -1,7 +1,7 @@
 # OpenKodur
 Independent civic records for Kodur, Malappuram. [Browse the site](https://anasvakyathodi.github.io/openkodur/). For data sources and caveats see [sources](docs/sources.txt).
 
-Run the public read-only MCP server with Node 20+ by downloading docs/openkodur.mjs and docs/engine.mjs together. Configure your client's command as node and args as ["/absolute/path/to/openkodur.mjs"]. No credentials. Downloaded code uses HTTPS to read the published JSON files. Set OPENKODUR_LOCAL=1 with the full repository for offline use. Eleven tools include ask, benefits, projects, wards, evidence, programmes, places, status, followup, priorities and sulekha.
+Run the public read-only MCP server with Node 20+ by downloading docs/openkodur.mjs and docs/engine.mjs together. Configure your client's command as node and args as ["/absolute/path/to/openkodur.mjs"]. No credentials. Downloaded code uses HTTPS to read the published JSON files. Set OPENKODUR_LOCAL=1 with the full repository for offline use. The 14 tools are ask, benefits, projects, wards, evidence, programmes, places, status, followup, priorities, sulekha, workrecords, project_context and project_mappings.
 
 Serve docs with a static HTTP server for local testing. Question matching runs in the browser using rules and source records. Submit corrections via GitHub issues with public sources only. Do not post personal data.
 
@@ -35,3 +35,25 @@ The [Kerala LSGD archive](https://tender.lsgkerala.gov.in/pages/displayTender.ph
 Some titles conflict with project numbers. For example G261646 item 3 names Chakirimill but cites 161, which Sulekha assigns to Urdunagar. This item is excluded. G259026 item 2 agrees with Urdunagar. G286133 item 9 prints an incomplete second year, corroborated by the linked bill listing and both plan titles. Tenderkart, TenderDetail and SmartBidder are secondary sources. A reported award is the listing date or month, which can differ from resolution and signing dates. SmartBidder rotates recent results. A BOQ filename or sample describes bidding scope only.
 
 No signed work order, sanctioned detailed estimate or certified completion date was verified in this review. Null or blank fields do not establish non-execution. Some welfare or administrative projects do not require construction documents. Public Sulekha detail requests returned missing files or access errors in spot checks. K-SMART redirected to the services page. PRICE and the local SAKARMA dashboard were unavailable from the research session. No access controls were bypassed. The per-project request draft is saved locally and never submitted automatically.
+
+## Project context and mappings
+
+Start with `project_context` for one question, or [download the mapping index](https://anasvakyathodi.github.io/openkodur/data/project-mappings.json) to explore the relationships. The server builds the same index from the current loaded data. The publication job regenerates the download with `node scripts/mappings.mjs`. Refreshing the index does not verify new tenders.
+
+| MCP tool | Example arguments | Result |
+| --- | --- | --- |
+| project_context | `{"year":"2025-2026","project":145}` | Plan figures, notices, review, evidence and related projects |
+| project_context | `{"query":"G265307#1"}` | Exact archive window and item |
+| project_mappings | `{"query":"Valiyad"}` | Project keys, source pages, evidence IDs and cross-year links |
+| project_mappings | `{"query":"BOQ_1503411.xls"}` | Bill reference to project key |
+| ask | `{"query":"2025-26 #145 ടെൻഡർ","language":"ml"}` | Malayalam answer and linked records |
+
+Follow `next_offset` until null. Each ID combines the full financial year and local number. A number reused in another year is listed separately. An omitted year on the two context tools returns all matching years. Older ledger searches default to 2025–26. Existing project, Sulekha, work record, follow-up and evidence results now include supplementary `project_context`. The primary record stays at the top level. Evidence can refer to several projects.
+
+| Link basis | Meaning |
+| --- | --- |
+| shared_tender_item | Both project IDs appear against the same window and serial. Count each item once. |
+| same_title | A unique matching Malayalam title or a reviewed title match. Recurring services can have identical names. |
+| related | A reviewed lead with similar scope. |
+
+Check the linked source and request the administrative decision before asserting carryover. A project can have several links to the same counterpart. The locality field describes title mentions and does not allocate spending to wards.

@@ -58,12 +58,19 @@ export function ask(D,input,lang='auto',evidenceId){
   return result(t('Development priorities','വികസന മുൻഗണനകൾ'),t('Independent proposals, 1 Jan 2027. Verify local gaps with residents. Numbers refer to related 2026–27 projects.','സ്വതന്ത്ര നിർദേശങ്ങൾ. ആവശ്യങ്ങൾ നേരിട്ട് പരിശോധിക്കുക. നമ്പറുകൾ ബന്ധപ്പെട്ട 2026–27 പദ്ധതികളുടേതാണ്.'),'priorities',a,'https://anasvakyathodi.github.io/openkodur/#priorities')
  }
  const portal='https://plan.lsgkerala.gov.in/formulation/Public.aspx'
- const number=q.replace(/80 (?:projects|പദ്ധതി)/g,'').replace(/20\d\d[-–/]\d{2,4}/g,'').match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
- if(/work ?order|tender|boq|bill of quantities|estimate|complet(?:ion|ed)|award date|ടെൻഡർ|ടെണ്ടർ|കരാർ|പ്രവൃത്തി ഉത്തരവ്|എസ്റ്റിമേറ്റ്|പൂർത്തിയാ|പൂർത്തീകരണ/.test(q)&&D.workrecords){
-  const year=/2026[-–/](?:20)?27|\/26-27/.test(q)?'2026-2027':/2025[-–/](?:20)?26|\/25-26/.test(q)?'2025-2026':''
-  const id=q.match(/(?:g\d{6}|20\d\d_lsgd_\d+_\d+|boq_\d+)/)?.[0]
-  const a=D.workrecords.filter(x=>(!year||x.year===year)&&(id?JSON.stringify(x).toLowerCase().includes(id):number?x.project===+number[1]:x.notices.length)&&(!/valiyad/.test(q)||norm(x.title+' '+x.title_ml).includes('valiyad')))
+ const year=/2026[-–/](?:20)?27|\/26[-–]27/.test(q)?'2026-2027':/2025[-–/](?:20)?26|\/25[-–]26/.test(q)?'2025-2026':''
+ const plain=q.replace(/80 (?:projects|പദ്ധതി)/g,'').replace(/20\d\d[-–/]\d{2,4}|\/(?:25[-–]26|26[-–]27)|(?:ward|വാർഡ്)\s*\d+/g,'')
+ const explicit=plain.match(/(?:#|project\s*(?:no\.?|number)?|പദ്ധതി|പ്രോജക്ട്)\s*(\d{1,3})(?!\d)/)
+ const number=explicit||plain.match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
+ const id=q.match(/(?:g\d{6}|20\d\d_lsgd_\d+_\d+|boq_\d+)/)?.[0]
+ const workIntent=/work ?order|tender|boq|bill of quantities|estimate|complet(?:ion|ed)|award date|ടെൻഡർ|ടെണ്ടർ|കരാർ|പ്രവൃത്തി ഉത്തരവ്|എസ്റ്റിമേറ്റ്|പൂർത്തിയാ|പൂർത്തീകരണ/.test(q)
+ const detail=explicit&&(/what happened|status|context|details|നില|വിവരം|വിശദാംശ|എന്തായി/.test(q)||year||!D.projects.some(p=>p.project===+explicit[1]))
+ if((workIntent||id||detail||year&&number&&/\d\/(?:25|26)[-–]/.test(q))&&D.workrecords){
+  const ward=q.match(/(?:ward|വാർഡ്)\s*(\d+)/)
+  if(ward&&!/valiyad/.test(q)&&!explicit&&!id)return result(t('Search by place or project','സ്ഥലമോ പദ്ധതി നമ്പറോ നൽകുക'),t('Tender records do not establish complete ward allocations.','ടെൻഡർ രേഖകൾ മുഴുവൻ വാർഡ് വിഹിതവും വ്യക്തമാക്കുന്നില്ല.'))
+  const a=D.workrecords.filter(x=>(!year||x.year===year)&&(id?[x.tender_id,x.boq?.split('.')[0],...x.notices.map(n=>n.window)].some(s=>s?.toLowerCase()===id):number?x.project===+number[1]:x.notices.length)&&(!/valiyad/.test(q)||norm(x.title+' '+x.title_ml).includes('valiyad')))
   if(!a.length)return unavailable()
+  if(number&&!id&&!year&&a.length>1)return result(t('Choose the financial year','സാമ്പത്തിക വർഷം തിരഞ്ഞെടുക്കുക'),t('This project number occurs in both years. Check the titles before comparing.','രണ്ടു വർഷത്തിലും ഈ നമ്പറുണ്ട്. പേരുകൾ പരിശോധിക്കുക.'),'workrecords',a)
   return result(t('Work records','പ്രവൃത്തി രേഖകൾ')+' · '+a.length,t('Reviewed 1 Jan 2027. No signed order, sanctioned itemised estimate or actual completion date verified. Tender periods and reported awards do not prove completion. Filter by year, project number, tender ID or Valiyad.','പരിശോധന 1 ജനുവരി 2027. ഒപ്പിട്ട ഉത്തരവ്, വിശദമായ അംഗീകൃത എസ്റ്റിമേറ്റ്, പൂർത്തിയായ തീയതി എന്നിവ സ്ഥിരീകരിച്ചിട്ടില്ല. ടെൻഡർ കാലാവധിയും കരാർ വിവരവും പൂർത്തീകരണത്തിന് തെളിവല്ല. വർഷം, പദ്ധതി നമ്പർ, ടെൻഡർ നമ്പർ, വലിയാട് എന്നിവ ഉപയോഗിച്ച് തിരയാം.'),'workrecords',a,a[0].notices[0]?.source||a[0].source)
  }
  const track=/carry|carried|follow.?up|spill.?over.*2026|തുടർപദ്ധതി|തുടർ പദ്ധതി|സ്പിൽ.*2026/.test(q)
