@@ -1,14 +1,19 @@
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
-import {money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
+import {ask,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
  const ai=document.createElement('input')
  ai.type='checkbox'
  ai.id='useAI'
- let connected=false,turn=0
+ let connected=false,turn=0,pending
+ function nextTurn(){
+  pending?.abort()
+  pending=null
+  return ++turn
+ }
  const root=document.createElement('div')
  root.innerHTML='<button id="launch" aria-haspopup="dialog"></button><dialog id="agent" aria-labelledby="agentname"><div class="head"><b id="agentname">OpenKodur</b><button id="alanguage"></button><button id="wipe"></button><button id="dismiss" aria-label="Close / അടയ്ക്കുക">×</button></div><div class="history" role="log" aria-live="polite"></div><div class="suggest"></div><div id="composer"><textarea rows="2" id="message" maxlength="240"></textarea><button id="send">↑</button></div><small id="privacy"></small></dialog>'
  document.body.append(root)
@@ -42,7 +47,7 @@ export function mount(D){
   const info=make(context,'div','')
   make(info,'small',t('Asking about','തിരഞ്ഞെടുത്ത രേഖ')+' · '+attached.date)
   make(info,'strong',attached.area)
-  const close=action(context,'×',()=>{turn++;attached=null;prev=null;selection=[];pin();options();input.focus()})
+  const close=action(context,'×',()=>{nextTurn();attached=null;prev=null;selection=[];pin();options();input.focus()})
   close.setAttribute('aria-label',t('Remove record','രേഖ നീക്കുക'))
  }
  document.addEventListener('click',e=>{
@@ -51,7 +56,7 @@ export function mount(D){
   const x=D.evidence.find(r=>r.id===button.dataset.issue)
   if(!x)return
   stopVoice()
-  turn++;prev=null;selection=[];input.value='';attached=x
+  nextTurn();prev=null;selection=[];input.value='';attached=x
   ml=document.documentElement.lang==='ml';labels();pin();options()
   const b=add('')
   make(b,'strong',x.area+' · '+x.date)
@@ -108,7 +113,7 @@ export function mount(D){
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
- function welcome(){stopVoice();turn++;attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';const intro=make(history,'div','','intro')
+ function welcome(){stopVoice();nextTurn();attached=null;pin();history.replaceChildren();prev=null;selection=[];input.value='';const intro=make(history,'div','','intro')
   make(intro,'h1',t('Ask about Kodur','കോഡൂരിനെക്കുറിച്ച് ചോദിക്കാം'))
   make(intro,'p',t('Ask in English or Malayalam. Check the sources in each answer.','മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം. മറുപടിക്കൊപ്പം ഉറവിടവും കാണാം.'))
   const tasks=make(intro,'div','','tasks')
@@ -227,13 +232,12 @@ export function mount(D){
  function show(r){
   prev=r;selection=r.rows||[]
   const bubble=add('');if(r.ai){make(bubble,'small','NVIDIA · '+r.model);make(bubble,'p',r.ai);make(bubble,'strong',t('Sources','രേഖകൾ'))}
-  else if(r.attempted)make(bubble,'small',t('AI unavailable or unverified · Showing local results','AI മറുപടി സ്ഥിരീകരിച്ചില്ല · പ്രാദേശിക ഫലങ്ങൾ'))
   make(bubble,'strong',r.title);make(bubble,'div',r.note);if(r.source!=='https://anasvakyathodi.github.io/openkodur/#data')source(bubble,r.source)
   const list=selection,kind=r.kind
   let index=0
   function group(){list.slice(index,index+4).forEach((x,i)=>{if(r.ai)make(bubble,'small','['+(index+i+1)+']');item(bubble,x,kind)});index+=4
    if(index<list.length){const more=action(bubble,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
-  group();finish(bubble)
+  group();finish(bubble);return bubble
  }
  function refine(mode){
   const a=selection
@@ -245,7 +249,7 @@ export function mount(D){
  }
  async function reason(){
   const x=selection.filter(r=>!r.spent_INR)
-  const token=++turn
+  const token=nextTurn()
   const trace=await agent.call('followup',{}).catch(()=>null)
   if(token!==turn)return
   const n=x.filter(r=>r.plan_type==='New').length
@@ -265,6 +269,7 @@ export function mount(D){
  }
  async function send(q){
   q=q.trim();if(!q||input.readOnly)return
+  const token=nextTurn()
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   history.querySelector('.intro')?.remove()
   add(q,'user');input.value=''
@@ -289,24 +294,48 @@ export function mount(D){
   }
   if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
   }
-  const token=++turn
   const evidence_id=attached?.id
   const language=ml?'ml':'en'
-  const attempted=Boolean(endpoint&&ai.checked&&!['suggestions','quality','capabilities'].includes(ask(D,q,language,evidence_id).kind))
-  if(attempted){
-   const loading=add(t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
-   history.scrollTop=history.scrollHeight
-   try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language,evidence_id}),signal:AbortSignal.timeout(58000)})
-    const result=response.ok?await response.json():null
-    if(token!==turn)return
-    if(result?.ai&&ai.checked){show(result);return}
-   }catch{}finally{loading.remove()}
+  let local
+  try{local=await agent.answer(q,language,evidence_id)}
+  catch{
+   connected=false;labels()
+   try{local=ask(D,q,language,evidence_id)}
+   catch{local={rows:[],title:t('Could not search the records. Please reload.','രേഖകൾ തിരയാനായില്ല. പേജ് വീണ്ടും തുറക്കുക.')}}
   }
-  try{const r=await agent.answer(q,language,evidence_id);if(token===turn)show({...r,attempted})}
-  catch{if(token===turn){connected=false;labels();show(ask(D,q,language,evidence_id))}}
+  if(token!==turn)return
+  const bubble=show(local)
+  // Mirror the Worker’s eight-record limit. Always keep local results usable during inference.
+  if(!endpoint||!ai.checked||local.rows.length>8||['choose','suggestions','quality','capabilities'].includes(local.kind))return
+  const status=make(bubble,'small',t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
+  bubble.prepend(status)
+  const ctrl=new AbortController()
+  pending=ctrl
+  const timer=setTimeout(()=>ctrl.abort(),58000)
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,language,evidence_id}),signal:ctrl.signal})
+   const result=response.ok?await response.json():null
+   if(token!==turn||!ai.checked||prev!==local)return
+   if(result?.ai&&result.rows?.length){
+    if(!local.rows.length){bubble.remove();show(result);return}
+    // A late explanation must cite the same ordered records that are visible.
+    if(JSON.stringify(result.references)===JSON.stringify(local.references)){
+     status.textContent='NVIDIA · '+result.model
+     const summary=make(bubble,'p',result.ai)
+     status.after(summary)
+     local.ai=result.ai
+     bubble.querySelectorAll('.record').forEach((row,i)=>row.before(make(bubble,'small','['+(i+1)+']')))
+     return
+    }
+   }
+  }catch{}finally{
+   clearTimeout(timer)
+   if(pending===ctrl)pending=null
+   if(token!==turn||!ai.checked||prev!==local)status.remove()
+   else if(!local.ai)status.textContent=t('AI explanation unavailable · Local results shown','AI വിശദീകരണം ലഭ്യമല്ല · പ്രാദേശിക ഫലങ്ങൾ കാണിക്കുന്നു')
+  }
  }
- ai.onchange=labels
+ ai.onchange=()=>{if(!ai.checked)nextTurn();labels()}
  el('#launch').onclick=()=>{if(!prev)options();if(!panel.open)panel.showModal();input.focus()}
  el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev&&!input.value)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()

@@ -24,7 +24,7 @@ jobs:
       - run: python scripts/refresh.py
         if: github.event_name != 'push'
       - run: node scripts/mappings.mjs
-      - run: node scripts/test.mjs
+      - run: npm test
       - name: Record validated changes
         run: |
           git config user.name 'OpenKodur Bot'

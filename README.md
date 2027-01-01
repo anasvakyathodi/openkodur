@@ -87,3 +87,16 @@ Daily and manual refreshes check the financial statement index and validate the 
 Each published snapshot automatically builds a fresh index from sourced names, Malayalam and English titles, account and school codes, UDISE codes and water package IDs. Ask “Find record 18458”, “Find record Property Tax (General)” or “രേഖ തിരയുക 18458”. Every indexed label becomes a regression case before publication. Collisions keep the competing records. Unmatched text within one edit of a label can produce a suggestion requiring user selection. IDs are never spell-corrected.
 
 Call the 22nd tool, `quality`, or ask “What data is missing?” to see coverage, conflicting labels, source failures, review flags and unverified project fields. Counts describe the published snapshot. No resident query history, user feedback or generated answers enter the index. This improves retrieval as records change. It does not retrain the hosted model or approve new facts.
+
+### MCP transport and updates
+
+Connect to [OpenKodur MCP](https://openkodur-mcp.openkodur.workers.dev/mcp) with Streamable HTTP. The public server supports [2026-07-28 discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) and older initialization through 2025-11-25. Compatible clients can use either HTTP or stdio. The website uses the in-memory handler.
+
+* Tool calls return structured rows and JSON text. Use each row's references and follow next_offset. Modern calls can include links to published resources.
+* Discover 17 public JSON datasets or read an individual resource such as `kodur://records/ward/13`, `kodur://records/project/2025-2026/145` or `kodur://records/school/18458`.
+* Prompts cover ward briefs, project checks, benefits, Grama Sabha questions and source review. Completion supplies valid parameter choices. For an ambiguous project number, a modern client advertising form elicitation can select the year. Declining leaves both years visible.
+* The modern server supplies public catalog freshness hints of one minute. Agent hosts control when they rediscover tools. Reconnect if needed. Existing stdio processes must restart with updated code for new tools. Data reads use a five-minute snapshot cache.
+* Modern subscriptions watch listed dataset URIs and compare snapshots every five minutes while connected. Clients should inspect the acknowledged filter, read the current snapshot and reconnect after disconnects or deployments. There is no replay or push notification for tool releases. Progress tokens and request-scoped info logs are optional. No subscription is needed for ordinary calls.
+* Only read-only civic operations are exposed. No local file access, client roots, client model sampling, login, background task extension or complaint submission is required. The optional website AI route is separate.
+
+Run `npm test` for local civic and protocol checks. For a loopback server, run `node local.mjs` and use http://127.0.0.1:8345/mcp.

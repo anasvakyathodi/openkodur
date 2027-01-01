@@ -1,0 +1,47 @@
+// Optional browser regression. Install playwright-core and Chrome, serve docs, then
+// run node scripts/chat-test.mjs http://localhost:8341/ or pass a deployed URL.
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+const {chromium}=createRequire(import.meta.url)('playwright-core')
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ for(const width of [360,1280]){
+  const page=await browser.newPage({viewport:{width,height:780}})
+  const errors=[]
+  let requests=0,release
+  page.on('pageerror',e=>errors.push(e.message))
+  page.setDefaultTimeout(10000)
+  await page.addInitScript(()=>localStorage.setItem('ok-lang','ml'))
+  await page.route('**/ask',async route=>{
+   requests++
+   if(requests===2)await new Promise(resolve=>{release=resolve})
+   await route.abort()
+  })
+  await page.goto(process.argv[2]||'http://localhost:8341/')
+  await page.check('#useAI')
+  async function send(q,expected){
+   await page.fill('#message',q)
+   await page.click('#send')
+   await page.locator('.history .answer').filter({hasText:expected}).first().waitFor({timeout:1500})
+  }
+  await send('valiyad enthokke project vannu','10 പദ്ധതികൾ')
+  assert.equal(requests,0)
+  assert(await page.locator('.answer .record a[href^="https://"]').count())
+  await page.click('.answer > button:last-child')
+  assert.equal(await page.locator('.answer .record').count(),8)
+  await page.click('#wipe')
+  await send('വലിയാട് വോട്ടർമാർ','1,761')
+  await page.getByText('AI വിശദീകരണം ലഭ്യമല്ല',{exact:false}).waitFor()
+  await page.click('#wipe')
+  await send('Valiyad voters','1,761')
+  await page.getByText('AI രേഖകൾ പരിശോധിക്കുന്നു…').waitFor()
+  assert.equal(requests,2)
+  await page.click('#wipe')
+  release()
+  await page.locator('.intro').waitFor()
+  assert.equal(await page.locator('.answer').count(),0)
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log('Malayalam chat with AI enabled, failed and delayed passed at '+width+'px')
+ }
+}finally{await browser.close()}

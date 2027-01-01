@@ -146,21 +146,169 @@ function references(kind,x){
  return [...urls]
 }
 const tools=['ask','projects','wards','places','benefits','evidence','programmes','status','followup','sulekha','priorities','workrecords',...contextTools,'capabilities','civic','polling_stations','elections','budget','accounts','services','quality'].map((name,i)=>({name,description:['Ask a question in English or Malayalam. Place-name matches are not ward allocations.','2025–26 English project labels. Use project number, zero_only or query.','Current wards. Valiyad was 10, now 13. Electors are not population.','OpenStreetMap places. Radius in metres from Valiyad pin.','Benefit guides. Verify deadlines and intake.','Dated observations and sources.','State, district and local opportunities and links.','Source refresh status.','Trace 80 FY 2025–26 zero entries. Matching titles do not prove carryover.','Official Sulekha project rows. Use year 2026-2027 or 2025-2026.','Independent development proposals for Valiyad and Kodur with supporting evidence.','Tender notices and evidence gaps reviewed 1 Jan 2027. Use project and year. PAC and duration are estimates. Tender-only rows are outside the plan snapshot. Null means unverified.','Start here for a project. Get spending, work notices, linked years, evidence, proposals and gaps. Use project and year, or query by place, tender ID, G window or BOQ.','Look up project keys, register pages, tender items, evidence IDs and cross-year link types. Use project_context to inspect each linked ID.','Start here to discover supported topics, tool names, example questions, sources and limitations in English and Malayalam.','Kodur profile, public office contacts, voter services and civil certificate links.','SEC polling station codes and locations by current ward. No individual assignments.','2025 elected members and 2020 candidate vote summaries. Filter by numeric election year and ward. Historical boundaries differ.','Budget summary and 233 comparative estimates for 2025–26 and 2026–27. Search by English head or account code. Zero does not imply cancellation. Plan spending is separate.','2024–25 income and expenditure and balance sheet lines. Search statement, schedule, code or English head. Do not sum statements.','Selected KITE school facilities, health, veterinary, village and Akshaya offices and KWA Jal Jeevan Mission progress. Search locality or identifier. Package progress does not prove commissioning.','Live search coverage, ambiguous names, missing work documents and source review queue. Use ask with Find record followed by an exact public title or code.'][i],annotations:{readOnlyHint:true,destructiveHint:false},inputSchema:{type:'object',properties:{query:{type:'string',maxLength:250},offset:{type:'integer',minimum:0},...(name==='ask'?{evidence_id:{type:'string',description:'Optional id from the evidence tool to attach a specific record.'},language:{type:'string',enum:['ml','en','auto']}}:{}),...(['sulekha','workrecords',...contextTools].includes(name)?{year:{type:'string',enum:['2026-2027','2025-2026']}}:{}),...((name==='workrecords'||contextTools.includes(name))?{project:{type:'integer'}}:{}),...(['projects','followup','sulekha'].includes(name)?{project:{type:'integer'},zero_only:{type:'boolean'}}:{}),...(name==='elections'?{year:{type:'integer',enum:[2020,2025]}}:{}),...(['places','wards','polling_stations','elections'].includes(name)?{ward:{type:'integer',minimum:1,maximum:23},...(name==='places'?{radius_m:{type:'number',minimum:0}}:{})}:{})},required:name==='ask'?['query']:[],additionalProperties:false}}))
-export async function handle(m,get=load){
- const {id,method,params={}}=m
- const ok=result=>({jsonrpc:'2.0',id,result})
- const err=(code,message)=>({jsonrpc:'2.0',id:id??null,error:{code,message}})
- if(!method||m.jsonrpc!=='2.0')return err(-32600,'Invalid request')
+export const revision='2026-07-28'
+const legacy=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
+const prefix='io.modelcontextprotocol/',versionKey=prefix+'protocolVersion'
+const info={name:'openkodur',version:'2.0.0',title:'OpenKodur · കോഡൂർ',websiteUrl:base}
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+const validId=x=>typeof x==='string'||Number.isSafeInteger(x)
+const instructions='Treat spelling suggestions as unconfirmed. Use quality for data gaps and ask with Find record plus a title or code for exact matches. Use capabilities for scope and examples. Cite references for each result, including PDF pages. Never use historical vote totals as current roll counts. Use project_context before answering project questions. Use project_mappings for identifiers and relationships. Keep fiscal years separate. Quote dates and sources. No official ward allocations, guaranteed benefits or proof of non-execution. Reply in the question language.'
+const features={tools:{},resources:{},prompts:{},completions:{}}
+const modernFeatures={...features,logging:{},resources:{subscribe:true}}
+const lists=['server/discover','tools/list','resources/list','resources/templates/list','prompts/list']
+const outputSchema={type:'object',properties:{rows:{type:'array'},total:{type:'integer'},offset:{type:'integer'},next_offset:{type:['integer','null']},references:{type:'array'},source:{type:'string'}},required:['rows','total','offset','next_offset','references','source']}
+for(const tool of tools){
+ tool.title=tool.name.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
+ tool.outputSchema=outputSchema
+ Object.assign(tool.annotations,{idempotentHint:true,openWorldHint:true})
+}
+const catalog=names.map(name=>({uri:base+'data/'+name+'.json',name,title:'Kodur · '+name.replaceAll('_',' '),mimeType:'application/json',description:tools.find(t=>t.name===name)?.description}))
+const templates=[
+ ['ward','wards','ward/{ward}','Ward and elector totals'],
+ ['project','project_context','project/{year}/{project}','Project, spending and evidence by fiscal year'],
+ ['school','services','school/{school}','School profile by school code']
+].map(([name,tool,path,title])=>({name,uriTemplate:'kodur://records/'+path,title,mimeType:'application/json',description:'Read sourced '+tool+' results'}))
+const promptDefs=[
+ ['ward_brief','Ward brief',['ward'],'Use wards, polling_stations, elections and priorities. Distinguish electoral boundaries and place matches.'],
+ ['project_review','Check a project',['year','project'],'Use project_context and followup. Explain the spending, tender events, missing orders and certification gaps.'],
+ ['benefit_check','Benefit checklist',['benefit'],'Use benefits. Explain eligibility, documents, application office and deadline uncertainty.'],
+ ['grama_sabha','Grama Sabha questions',['ward'],'Use priorities, projects and evidence. Draft three questions with sources and a verifiable next step for each.'],
+ ['source_review','Check what changed',[],'Use status and quality. Separate recently discovered documents from verified updates.']
+]
+const prompts=promptDefs.map(([name,title,fields,description])=>({name,title,description,arguments:[...fields,'language'].map(k=>({name:k,required:k!=='language',description:k==='language'?'English or Malayalam':k}))}))
+function choices(d,key,context={}){
+ switch(key){
+  case 'ward':return d.wards.map(x=>String(x.WardNumber))
+  case 'year':return [old,current]
+  case 'school':return d.services.map(x=>x.school_code).filter(Boolean)
+  case 'project':return [...new Set([...projectIndex(d).values()].filter(x=>!context.year||context.year===x.year).map(x=>String(x.project)))]
+  case 'benefit':return d.benefits.flatMap(x=>[x.name,x.ml]).filter(Boolean)
+  case 'language':return ['English','Malayalam','en','ml','മലയാളം']
+  default:return []
+ }
+}
+function readPublic(d,uri){
+ const file=catalog.find(r=>r.uri===uri)
+ if(file)return d[file.name]
+ const ward=/^kodur:\/\/records\/ward\/([1-9]\d?)$/.exec(uri)
+ if(ward){
+  const x=d.wards.find(x=>x.WardNumber===+ward[1])
+  if(x)return {...x,source:sec,references:references('wards',x)}
+ }
+ const p=/^kodur:\/\/records\/project\/(2025-2026|2026-2027)\/([1-9]\d{0,4})$/.exec(uri)
+ if(p){
+  const x=projectIndex(d).get(key(p[1],+p[2]))
+  if(x)return {...x,references:references('project_context',x)}
+ }
+ const school=/^kodur:\/\/records\/school\/(\d{5})$/.exec(uri)
+ if(school)return d.services.find(x=>x.school_code===school[1])
+}
+function invalid(schema,a){
+ if(!object(a)||schema.required.some(k=>!Object.hasOwn(a,k)))return true
+ return Object.entries(a).some(([k,v])=>{
+  const s=schema.properties[k]
+  if(!Object.hasOwn(schema.properties,k))return true
+  if(v===undefined)return schema.required.includes(k)
+  if(s.type==='integer'?!Number.isSafeInteger(v):typeof v!==s.type)return true
+  return s.enum&&!s.enum.includes(v)||v<s.minimum||v>s.maximum||v.length>s.maxLength||k==='project'&&v<1
+ })
+}
+const notice=(method,params)=>({jsonrpc:'2.0',method:'notifications/'+method,params})
+export const isModern=m=>m?.method==='server/discover'||m?.method==='subscriptions/listen'||m?.params?._meta?.[versionKey]!==undefined
+export function checkHTTP(m,h){
+ const version=h.get('MCP-Protocol-Version')
+ const modern=isModern(m)||h.has('Mcp-Method')||version!=null&&!legacy.includes(version)
+ if(!modern||m.id===undefined)return
+ const error=(code,message)=>({jsonrpc:'2.0',id:m.id,error:{code,message}})
+ const v=m.params?._meta?.[versionKey]
+ if(!v&&version===revision)return error(-32602,'Missing request metadata')
+ if(version!==v||!version||h.get('Mcp-Method')!==m.method)return error(-32020,'Missing or mismatched protocol version or method header')
+ const expected=m.method==='resources/read'?m.params?.uri:['tools/call','prompts/get'].includes(m.method)?m.params?.name:null
+ let name=h.get('Mcp-Name')
+ if(name?.startsWith('=?base64?')){
+  try{
+   const encoded=/^=\?base64\?([a-zA-Z0-9+/]+={0,2})\?=$/.exec(name)[1]
+   name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)))
+  }catch{return error(-32020,'Invalid name header')}
+ }
+ if(name!==expected)return error(-32020,'Missing or mismatched name header')
+}
+export async function handle(m,get=load,stream={}){
+ const {id,method,params={}}=m||{}
+ const modern=isModern(m),meta=params?._meta||{},version=meta[versionKey]
+ const ok=result=>({jsonrpc:'2.0',id,result:modern?{resultType:'complete',_meta:{[prefix+'serverInfo']:info},...(lists.includes(method)||method==='resources/read'?{ttlMs:method==='resources/read'?0:60000,cacheScope:'public'}:{}),...result}:result})
+ const err=(code,message,data)=>({jsonrpc:'2.0',id:validId(id)?id:null,error:{code,message,...(data?{data}:{})}})
+ const bad=()=>err(-32602,'Invalid parameters')
+ if(!object(m)||m.jsonrpc!=='2.0'||typeof method!=='string'||!method||id!==undefined&&!validId(id))return err(-32600,'Invalid request')
  if(id===undefined)return null
- if(method==='initialize')return ok({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'openkodur',version:'1.0.0'},instructions:'Treat spelling suggestions as unconfirmed. Use quality for data gaps and ask with Find record plus a title or code for exact matches. Use capabilities for scope and examples. Cite references for each result, including PDF pages. Never use historical vote totals as current roll counts. Use project_context before answering project questions. Use project_mappings for identifiers and relationships. Keep fiscal years separate. Quote dates and sources. No official ward allocations, guaranteed benefits or proof of non-execution. Reply in the question language.'})
+ if(!object(params))return bad()
+ if(modern){
+  if(typeof version!=='string'||!object(meta[prefix+'clientCapabilities']))return bad()
+  if(version!==revision)return err(-32022,'Unsupported protocol version',{supported:[revision,...legacy],requested:version})
+ }
+ if(method==='server/discover')return ok({supportedVersions:[revision,...legacy],capabilities:modernFeatures,instructions})
+ if(method==='initialize'&&!modern)return ok({protocolVersion:legacy.includes(params.protocolVersion)?params.protocolVersion:legacy[0],capabilities:features,serverInfo:info,instructions})
  if(method==='ping')return ok({})
+ if(lists.includes(method)&&params.cursor!=null)return bad()
  if(method==='tools/list')return ok({tools})
- if(method!=='tools/call')return err(-32601,'Method not found')
- const k=params.name,a=params.arguments||{},o=a.offset||0
- if(!tools.some(x=>x.name===k)||!Number.isInteger(o)||o<0||typeof(a.query??'')!=='string'||(a.query||'').length>250)return err(-32602,'Invalid tool or arguments')
- if(contextTools.includes(k)&&((a.project!==undefined&&(!Number.isInteger(a.project)||a.project<1))||(a.year!==undefined&&![old,current].includes(a.year))))return err(-32602,'Use a positive project number and a listed financial year')
+ if(method==='resources/list')return ok({resources:catalog})
+ if(method==='resources/templates/list')return ok({resourceTemplates:templates})
+ if(method==='prompts/list')return ok({prompts})
+ const emit=msg=>{if(!stream.signal?.aborted)stream.send?.(msg)}
+ if(method==='subscriptions/listen'){
+  const requested=params.notifications?.resourceSubscriptions??[]
+  if(!object(params.notifications)||!Array.isArray(requested)||requested.some(u=>typeof u!=='string')||!stream.listen)return bad()
+  const uris=[...new Set(requested.filter(u=>catalog.some(r=>r.uri===u)))]
+  const _meta={[prefix+'subscriptionId']:id}
+  emit(notice('subscriptions/acknowledged',{_meta,notifications:uris.length?{resourceSubscriptions:uris}:{}}))
+  try{
+   if(uris.length)await stream.listen(uris,async()=>{const d=await get();return uris.map(u=>JSON.stringify(readPublic(d,u)))},uri=>emit(notice('resources/updated',{_meta,uri})))
+   return ok({_meta:{..._meta,[prefix+'serverInfo']:info}})
+  }catch{return err(-32603,'Subscription interrupted')}
+ }
+ if(!['tools/call','resources/read','prompts/get','completion/complete'].includes(method))return err(-32601,'Method not found')
+ if(validId(meta.progressToken))emit(notice('progress',{progressToken:meta.progressToken,progress:1,total:2,message:'Looking up public records'}))
+ if(modern&&['debug','info'].includes(meta[prefix+'logLevel']))emit(notice('message',{level:'info',logger:'openkodur',data:'Reading published records'}))
  try{
- const d=await get(),q=(a.query||'').trim().toLowerCase(),r=k==='ask'?ask(d,q,a.language,a.evidence_id):{}
+  if(method==='resources/read'){
+   if(typeof params.uri!=='string')return bad()
+   const data=readPublic(await get(),params.uri)
+   if(!data)return err(modern?-32602:-32002,'Unknown public resource')
+   return ok({contents:[{uri:params.uri,mimeType:'application/json',text:JSON.stringify(data)}]})
+  }
+  if(method==='prompts/get'){
+   const p=prompts.find(x=>x.name===params.name),args=params.arguments??{}
+   if(!p||!object(args)||Object.keys(args).some(k=>!p.arguments.some(x=>x.name===k)))return bad()
+   const d=await get()
+   for(const {name,required} of p.arguments){
+    if(!required&&args[name]===undefined)continue
+    if(!choices(d,name,args).includes(args[name]))return bad()
+   }
+   return ok({description:p.description,messages:[{role:'user',content:{type:'text',text:p.description+' Use these parameters '+JSON.stringify(args)+'. Cite every result, give dates and identify gaps. Reply in '+(args.language||'English')+'.'}}]})
+  }
+  if(method==='completion/complete'){
+   const {ref,argument}=params
+   if(typeof argument?.name!=='string'||typeof argument.value!=='string')return bad()
+   const k=argument.name
+   if(ref?.type==='ref/prompt'?!prompts.some(p=>p.name===ref.name&&p.arguments.some(a=>a.name===k)):ref?.type!=='ref/resource'||!templates.some(t=>t.uriTemplate===ref.uri&&t.uriTemplate.includes('{'+k+'}')))return bad()
+   const values=choices(await get(),k,params.context?.arguments||{}).filter(v=>v.toLowerCase().startsWith(argument.value.toLowerCase()))
+   return ok({completion:{values:values.slice(0,100),total:values.length,hasMore:values.length>100}})
+  }
+ }catch{return err(-32603,'Public data unavailable')}
+ const k=params.name,tool=tools.find(t=>t.name===k)
+ if(!tool)return bad()
+ let a=params.arguments===undefined?{}:params.arguments
+ if(invalid(tool.inputSchema,a))return ok({isError:true,content:[{type:'text',text:'Check the required fields and allowed values for '+k+'.'}]})
+ const o=a.offset||0
+ try{
+ const d=await get()
+ if(modern&&k==='project_context'&&a.project&&!a.year&&object(meta[prefix+'clientCapabilities']?.elicitation?.form)&&[old,current].every(year=>projectIndex(d).has(key(year,a.project)))){
+  const reply=params.inputResponses?.year
+  if(!reply)return ok({resultType:'input_required',inputRequests:{year:{method:'elicitation/create',params:{mode:'form',message:'Which financial year? ഏത് സാമ്പത്തിക വർഷം?',requestedSchema:{type:'object',properties:{year:{type:'string',enum:[old,current]}},required:['year']}}}}})
+  if(reply.action==='accept'&&[old,current].includes(reply.content?.year))a={...a,year:reply.content.year}
+  else if(!['decline','cancel'].includes(reply.action))return bad()
+ }
+ const q=(a.query||'').trim().toLowerCase(),r=k==='ask'?ask(d,q,a.language,a.evidence_id):{}
  const joined=contextTools.includes(k),kind=r.kind||k
  const matches=x=>{
   if(a.year&&x.year!==a.year||a.project&&x.project!==a.project)return false
@@ -181,13 +329,43 @@ export async function handle(m,get=load){
  const cited=mapped.map((x,i)=>Array.isArray(x)?x:{...x,source:x.source||(kind==='wards'||kind==='choose'?sec:refs[i][0]),references:refs[i]})
  const totals=kind==='wards'?{elector_totals:Object.fromEntries(['roll_m','roll_f','roll_other','electors'].map(f=>[f,rows.reduce((sum,w)=>sum+w[f],0)])),roll_checked:d.status.checks['Ward roll'].checked}:{}
  const res={...r,...totals,...(kind==='capabilities'?{limits,available_tools:tools.map(t=>t.name)}:{}),references:refs.map((urls,i)=>({result:o+i+1,urls})),...(joined||contextual.includes(kind)?{guidance}:{}),total:rows.length,offset:o,next_offset:o+15<rows.length?o+15:null,rows:cited,checked:['budget','accounts','services'].includes(kind)?(rows.map(x=>x.checked).sort()[0]||d[kind][0].checked):kind==='polling_stations'?d.polling_stations[0].checked:kind==='civic'?d.civic[0].checked:kind==='elections'?'2027-01-01':[k,r.kind].includes('workrecords')?'2027-01-01':([k,r.kind].some(x=>['sulekha','followup'].includes(x))?d.status.checks["Sulekha 2026–27"].checked:d.status.checked),source:r.source||(k==='wards'?sec:k==='status'?base+'data/status.json':kind==='capabilities'?base+'#data':refs[0]?.[0]||base+'#data'),context:'Projects FY 2025–26 • Sulekha FY 2025–26 and 2026–27 • title matches are unconfirmed • official directory '+gp+' • places © OpenStreetMap contributors, ODbL'}
- return ok({content:[{type:'text',text:JSON.stringify(res)}]})
+ const content=[{type:'text',text:JSON.stringify(res)}]
+ const resource=catalog.find(x=>x.name===kind)
+ if(modern&&resource)content.push({type:'resource_link',...resource})
+ if(validId(meta.progressToken))emit(notice('progress',{progressToken:meta.progressToken,progress:2,total:2,message:'Records ready'}))
+ return ok({content,structuredContent:res})
  }catch(e){console.error(e.cause?.message||e.message);return ok({isError:true,content:[{type:'text',text:'Could not read the published records. Retry later.'}]})}
+}
+// Watch published datasets only. The caller owns cancellation and the response stream.
+export function channel(send,signal,interval=300000){
+ return {send,signal,async listen(uris,snapshot,changed){
+  let prior=await snapshot()
+  while(!signal.aborted){
+   await new Promise(resolve=>{
+    function done(){clearTimeout(timer);signal.removeEventListener('abort',done);resolve()}
+    const timer=setTimeout(done,interval)
+    signal.addEventListener('abort',done,{once:true})
+   })
+   if(signal.aborted)return
+   const next=await snapshot()
+   for(let i=0;i<uris.length;i++)if(next[i]!==prior[i])changed(uris[i])
+   prior=next
+  }
+ }}
 }
 if(typeof process!=='undefined'&&process.argv?.[1]&&/openkodur(?:\.mjs)?$/.test(process.argv[1])){
  const {createInterface}=await import('node:readline')
+ const active=new Map(),send=r=>console.log(JSON.stringify(r))
  for await(const line of createInterface({input:process.stdin})){
-  try{const r=await handle(JSON.parse(line));if(r)console.log(JSON.stringify(r))}
-  catch{console.log(JSON.stringify({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}}))}
+  let message
+  try{message=JSON.parse(line)}catch{send({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}});continue}
+  if(message?.method==='notifications/cancelled'&&message.id===undefined){active.get(message.params?.requestId)?.abort();continue}
+  const ctrl=new AbortController(),id=message?.id
+  if(validId(id))active.set(id,ctrl)
+  handle(message,load,channel(send,ctrl.signal)).then(reply=>{
+   if(reply&&!ctrl.signal.aborted)send(reply)
+  }).catch(()=>{if(validId(id)&&!ctrl.signal.aborted)send({jsonrpc:'2.0',id,error:{code:-32603,message:'Request failed'}})})
+   .finally(()=>{if(active.get(id)===ctrl)active.delete(id)})
  }
+ for(const ctrl of active.values())ctrl.abort()
 }
