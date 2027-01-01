@@ -336,7 +336,7 @@ export function mount(D){
   add(q,'user');input.value=''
   const language=ml?'ml':'en',evidence_id=attached?.id
   const online=endpoint&&ai.checked&&shareable(q)
-  let reason=''
+  let reason='',replay
   if(online){
    const bubble=add('')
    suggest.replaceChildren()
@@ -347,12 +347,13 @@ export function mount(D){
    const timeout=setTimeout(()=>ctrl.abort(),32000)
    try{
     const recent=memory.slice()
-    const body=()=>JSON.stringify({provider,query:q,language,evidence_id,history:recent})
+    const body=()=>JSON.stringify({provider,query:q,language,evidence_id,replay:true,history:recent})
     while(recent.length>1&&new Blob([body()]).size>31000)recent.shift()
     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:body(),signal:ctrl.signal})
     if(response.status===429)reason=t('Chat limit reached.','ചാറ്റ് പരിധിയിലെത്തി.')
     const result=response.ok?await response.json():null
     if(token!==turn)return
+    if(result?.replay)replay=result
     if(result?.ai||result?.actions?.length||result?.calculations?.length){
      state.remove()
      present(bubble,result,language)
@@ -371,13 +372,26 @@ export function mount(D){
     if(state.isConnected)bubble.remove()
    }
    if(token!==turn)return
-   memory.push({question:q})
+   memory.push({question:q,task:replay?.task,lookups:replay?.sources.map(s=>s.lookup)})
    if(memory.length>8)memory.shift()
    reason||=t('No verified AI reply.','AI മറുപടി സ്ഥിരീകരിക്കാനായില്ല.')
   }else if(ai.checked)reason=t('Kept on this device for privacy.','സ്വകാര്യതയ്ക്കായി ഉപകരണത്തിൽ തന്നെ തിരഞ്ഞു.')
   const term=attached?q:followupQuery(D,q,ai.checked?memory.slice(0,-1):localTurn?[localTurn]:[])
   let local
-  try{local=await agent.answer(term,language,evidence_id)}
+  try{
+   const lookup=replay?.sources[0]?.lookup
+   if(lookup&&['projects','sulekha','project_context','workrecords','wards','services','civic','benefits','programmes'].includes(lookup.name)){
+    const r=await agent.call(lookup.name,lookup.arguments)
+    if(r.rows.length){
+     local={...r,kind:r.kind||lookup.name,title:r.title||lookup.name,note:r.note||''}
+     if(lookup.name==='project_context'&&r.rows.every(x=>x.ledger)){
+      local.kind='projects'
+      local.rows=r.rows.map(x=>x.ledger)
+     }
+    }
+   }
+   local??=await agent.answer(term,language,evidence_id)
+  }
   catch{local=ask(D,term,language,evidence_id)}
   if(token!==turn)return
   localTurn={question:q,context:term+' · '+local.kind}
