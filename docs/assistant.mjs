@@ -1,7 +1,7 @@
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
-import {money,plan,gp} from './engine.mjs'
+import {money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
@@ -104,6 +104,7 @@ export function mount(D){
    else if(location.hash==='#wards'&&document.querySelector('#ward')?.value){const x=D.wards[Number(document.querySelector('#ward').value)-1];option(x.Ward_Name+' projects',x.WardMal+' പദ്ധതികൾ')}
    else if(location.hash==='#evidence'){option('Water complaints','കുടിവെള്ള പരാതികൾ');option('Road issues','റോഡ് പ്രശ്നങ്ങൾ')}
    else {option('Valiyad roads','വലിയാട്ടിലെ റോഡുകൾ');option('Pension documents','പെൻഷൻ രേഖകൾ')}
+   option('What can I ask?','എന്തൊക്കെ ചോദിക്കാം?')
    option('District schemes','ജില്ലാ പദ്ധതികൾ')
   }
  }
@@ -122,7 +123,14 @@ export function mount(D){
  }
  function item(box,x,kind){
   const c=make(box,'div','','record')
-  if(kind==='workrecords'){
+  const view=civicView(kind,x,t)
+  if(view){
+   make(c,'small',view[0]);make(c,'strong',view[1])
+   if(kind==='capabilities')action(c,view[2],()=>send(view[2]))
+   else make(c,'div',view[2])
+   if(x.service_url)source(c,x.service_url,t('Open service','സേവനം തുറക്കുക'))
+   for(const [i,url] of [...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).entries())source(c,url,t('Source ','രേഖ ')+(i+1))
+  }else if(kind==='workrecords'){
    make(c,'strong',x.year+' #'+x.project+' · '+(ml&&x.title_ml||x.title))
    if(x.register==='Tender only')make(c,'div',t('Tender only','ടെൻഡർ മാത്രം'))
    if(!x.notices.length)source(c,x.source,t('Plan record only','പദ്ധതി രേഖ മാത്രം'))
@@ -161,10 +169,16 @@ export function mount(D){
    guide(c,x);action(c,t('Details','വിശദാംശങ്ങൾ'),()=>show({kind,rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
   }else if(kind==='wards'||kind==='choose'){
    make(c,'strong',x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name));make(c,'div',x.member_role);make(c,'div',x.electors+t(' electors',' വോട്ടർമാർ')+' · '+t('Men ','പുരുഷൻ ')+x.roll_m+' · '+t('Women ','സ്ത്രീ ')+x.roll_f);source(c,x.profile,t('Member','അംഗം'))
+   source(c,sec,t('Electoral roll','വോട്ടർ പട്ടിക'));source(c,stationURL,t('Polling stations','പോളിങ് സ്റ്റേഷനുകൾ'))
    action(c,t('Projects','പദ്ധതികൾ'),()=>send(ml?x.WardMal+' പദ്ധതികൾ':x.Ward_Name+' projects'))
   }else if(kind==='places'){make(c,'strong',x.name||x.kind);make(c,'div',x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward);source(c,'https://www.openstreetmap.org/'+x.osm,'OSM')}
   else if(kind==='programmes'){make(c,'strong',x[ml?2:1]);make(c,'div',x[ml?4:3]);source(c,x[5])}
   else{make(c,'strong',x.area+' · '+x.date);make(c,'div',ml?x.ml:x.finding);source(c,x.source)}
+  const moreRefs=x.references?.filter(u=>![...c.querySelectorAll('a')].some(a=>a.href===u))
+  if(moreRefs?.length){
+   const refs=make(c,'details','');make(refs,'summary',t('More sources','കൂടുതൽ രേഖകൾ'))
+   for(const u of moreRefs)source(refs,u,new URL(u).hostname+(u.includes('#page=')?' · '+u.split('#page=')[1]:''))
+  }
   const contexts=Array.isArray(x.project_context)?x.project_context:[x.project_context]
   for(const ctx of contexts.filter(Boolean)){
    const w=kind==='workrecords'?x:ctx.work
@@ -269,7 +283,7 @@ export function mount(D){
   const token=++turn
   const evidence_id=attached?.id
   const language=ml?'ml':'en'
-  const attempted=Boolean(endpoint&&ai.checked)
+  const attempted=Boolean(endpoint&&ai.checked&&ask(D,q,language,evidence_id).kind!=='capabilities')
   if(attempted){
    const loading=add(t('Checking records with NVIDIA…','AI രേഖകൾ പരിശോധിക്കുന്നു…'))
    history.scrollTop=history.scrollHeight

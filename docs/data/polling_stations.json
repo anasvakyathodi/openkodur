@@ -1,0 +1,442 @@
+[
+ {
+  "ward": 1,
+  "name": "MANGATTUPULAM",
+  "ml": "മങ്ങാട്ടുപുലം",
+  "ward_code": "G10042001",
+  "station_code": "001",
+  "station": "MANGATTUPULAM, A M U P SCHOOL East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 1,
+  "name": "MANGATTUPULAM",
+  "ml": "മങ്ങാട്ടുപുലം",
+  "ward_code": "G10042001",
+  "station_code": "002",
+  "station": "AMUP SCHOOL MANGATTUPULAM WEST SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 2,
+  "name": "VADAKKEMANNA",
+  "ml": "വടക്കേമണ്ണ",
+  "ward_code": "G10042002",
+  "station_code": "001",
+  "station": "Vadakkemanna G L P School, East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 2,
+  "name": "VADAKKEMANNA",
+  "ml": "വടക്കേമണ്ണ",
+  "ward_code": "G10042002",
+  "station_code": "002",
+  "station": "VADAKKEMANNA  GLP SCHOOL  WEST SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 3,
+  "name": "CHEMMANKADAVU",
+  "ml": "ചെമ്മങ്കടവ്",
+  "ward_code": "G10042003",
+  "station_code": "001",
+  "station": "Noorul Islam Secondary Madrassa Chemmankadavu,North Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 3,
+  "name": "CHEMMANKADAVU",
+  "ml": "ചെമ്മങ്കടവ്",
+  "ward_code": "G10042003",
+  "station_code": "002",
+  "station": "Noorul Islam Secondary Madrassa, South West Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 4,
+  "name": "CHOLAKKAL",
+  "ml": "ചോലക്കല്‍",
+  "ward_code": "G10042004",
+  "station_code": "001",
+  "station": "B A M L P School,Cholakkal",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 4,
+  "name": "CHOLAKKAL",
+  "ml": "ചോലക്കല്‍",
+  "ward_code": "G10042004",
+  "station_code": "002",
+  "station": "AL HUDA MADRASSA VALIYAPARAMBA CHOLAKKAL",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 5,
+  "name": "UMMATHOOR",
+  "ml": "ഉമ്മത്തൂര്‍",
+  "ward_code": "G10042005",
+  "station_code": "001",
+  "station": "Ummathur Thahleemussibyan Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 5,
+  "name": "UMMATHOOR",
+  "ml": "ഉമ്മത്തൂര്‍",
+  "ward_code": "G10042005",
+  "station_code": "002",
+  "station": "Ummathur A M U P School West Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 6,
+  "name": "PERINGOTTUPULAM",
+  "ml": "പെരിങ്ങോട്ടുപുലം",
+  "ward_code": "G10042006",
+  "station_code": "001",
+  "station": "Peringottupulam Noorul Huda Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 6,
+  "name": "PERINGOTTUPULAM",
+  "ml": "പെരിങ്ങോട്ടുപുലം",
+  "ward_code": "G10042006",
+  "station_code": "002",
+  "station": "MUNDAKKOD ANGAN WADI",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 7,
+  "name": "MUNDAKKODE",
+  "ml": "മുണ്ടക്കോട്",
+  "ward_code": "G10042007",
+  "station_code": "001",
+  "station": "Noorul Huda Madrassa, Mundakkode",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 7,
+  "name": "MUNDAKKODE",
+  "ml": "മുണ്ടക്കോട്",
+  "ward_code": "G10042007",
+  "station_code": "002",
+  "station": "MIFTHAHUL ULUM MADRASSA PARUVAMANNA",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 8,
+  "name": "CHATTIPARAMBA",
+  "ml": "ചട്ടിപ്പറമ്പ്",
+  "ward_code": "G10042008",
+  "station_code": "001",
+  "station": "Chattiparamba, P M S A L P School East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 8,
+  "name": "CHATTIPARAMBA",
+  "ml": "ചട്ടിപ്പറമ്പ്",
+  "ward_code": "G10042008",
+  "station_code": "002",
+  "station": "EAST KODUR MASALIHULMUSLEEM SANGAM  BRANCH  MADRASSA",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 9,
+  "name": "KUTTASSERIKULAMBU",
+  "ml": "കുട്ടശ്ശേരിക്കുളമ്പ്",
+  "ward_code": "G10042009",
+  "station_code": "001",
+  "station": "Kuttasserikulambu G M L P School South Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 9,
+  "name": "KUTTASSERIKULAMBU",
+  "ml": "കുട്ടശ്ശേരിക്കുളമ്പ്",
+  "ward_code": "G10042009",
+  "station_code": "002",
+  "station": "KUTTASSERI KULAMBU GMLP SCHOOLNORTH SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 10,
+  "name": "EAST KODUR",
+  "ml": "ഈസ്റ്റ് കോഡൂർ",
+  "ward_code": "G10042010",
+  "station_code": "001",
+  "station": "Hujjathul Islam Madrassa,East Kodur",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 11,
+  "name": "THANIKKAL",
+  "ml": "താണിക്കല്‍",
+  "ward_code": "G10042011",
+  "station_code": "001",
+  "station": "Shamsul Uloom Madrassa South Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 11,
+  "name": "THANIKKAL",
+  "ml": "താണിക്കല്‍",
+  "ward_code": "G10042011",
+  "station_code": "002",
+  "station": "THANIKKAL SHAMSUL ULOOM MADRASSA NORTH SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 12,
+  "name": "CHELOOR",
+  "ml": "ചെളൂര്‍",
+  "ward_code": "G10042012",
+  "station_code": "001",
+  "station": "G M U P School, Chemmankadavu",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 12,
+  "name": "CHELOOR",
+  "ml": "ചെളൂര്‍",
+  "ward_code": "G10042012",
+  "station_code": "002",
+  "station": "U A H M L P School Valiyad",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 13,
+  "name": "VALIYAD",
+  "ml": "വലിയാട്",
+  "ward_code": "G10042013",
+  "station_code": "001",
+  "station": "Valiyad Thadreesul Islam Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 13,
+  "name": "VALIYAD",
+  "ml": "വലിയാട്",
+  "ward_code": "G10042013",
+  "station_code": "002",
+  "station": "Alpattakulamba P K M U P School East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 14,
+  "name": "ARAKKALPADI",
+  "ml": "അറക്കല്‍പടി",
+  "ward_code": "G10042014",
+  "station_code": "001",
+  "station": "Al Huda Girls Campus,Arakkalpadi",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 15,
+  "name": "ALPATTAKULAMBA",
+  "ml": "ആല്‍പ്പറ്റക്കുളമ്പ്",
+  "ward_code": "G10042015",
+  "station_code": "001",
+  "station": "Alpattakulamba P K M UP School West Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 15,
+  "name": "ALPATTAKULAMBA",
+  "ml": "ആല്‍പ്പറ്റക്കുളമ്പ്",
+  "ward_code": "G10042015",
+  "station_code": "002",
+  "station": "Thaleemul Islam Madrassa, Padinjarekkara",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 16,
+  "name": "PULIYATTUKULAM",
+  "ml": "പുളിയാട്ടുകുളം",
+  "ward_code": "G10042016",
+  "station_code": "001",
+  "station": "Puliyottukulam A.M.L.P. School",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 16,
+  "name": "PULIYATTUKULAM",
+  "ml": "പുളിയാട്ടുകുളം",
+  "ward_code": "G10042016",
+  "station_code": "002",
+  "station": "Puliyattukulam Al madrasathul Islamiya Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 17,
+  "name": "OTTATHARA",
+  "ml": "ഒറ്റത്തറ",
+  "ward_code": "G10042017",
+  "station_code": "001",
+  "station": "Paatuparakulamba A M L P School",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 17,
+  "name": "OTTATHARA",
+  "ml": "ഒറ്റത്തറ",
+  "ward_code": "G10042017",
+  "station_code": "002",
+  "station": "Pattuparakulamba Thajul Uloom Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 18,
+  "name": "PALAKKAL",
+  "ml": "പാലക്കല്‍",
+  "ward_code": "G10042018",
+  "station_code": "001",
+  "station": "Kodur G L P School East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 18,
+  "name": "PALAKKAL",
+  "ml": "പാലക്കല്‍",
+  "ward_code": "G10042018",
+  "station_code": "002",
+  "station": "KODUR GLPSCHOOL WEST SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 19,
+  "name": "KACHADIPARAMBA",
+  "ml": "കാച്ചാടിപ്പറമ്പ്",
+  "ward_code": "G10042019",
+  "station_code": "001",
+  "station": "Sirajul Huda Madrassa,Kachadiparamba",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 19,
+  "name": "KACHADIPARAMBA",
+  "ml": "കാച്ചാടിപ്പറമ്പ്",
+  "ward_code": "G10042019",
+  "station_code": "002",
+  "station": "HAMSATHUL KHARRAR MADRASSA, KALAMPARAMBA",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 20,
+  "name": "VARIKODE",
+  "ml": "വരിക്കോട്",
+  "ward_code": "G10042020",
+  "station_code": "001",
+  "station": "A M U P School Kodur West,North Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 20,
+  "name": "VARIKODE",
+  "ml": "വരിക്കോട്",
+  "ward_code": "G10042020",
+  "station_code": "002",
+  "station": "A M U P School Kodur West, South Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 21,
+  "name": "N K PADI",
+  "ml": "നാട്ടുകല്ലിങ്ങല്‍പടി",
+  "ward_code": "G10042021",
+  "station_code": "001",
+  "station": "Nattukallingal Padi Ehyaul Uloom Madrassa",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 21,
+  "name": "N K PADI",
+  "ml": "നാട്ടുകല്ലിങ്ങല്‍പടി",
+  "ward_code": "G10042021",
+  "station_code": "002",
+  "station": "SHAMSUL ULOOM MADRASSA VARIKKODE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 22,
+  "name": "WEST KODUR",
+  "ml": "വെസ്റ്റ് കോഡൂർ",
+  "ward_code": "G10042022",
+  "station_code": "001",
+  "station": "West Kodur A M L P School, East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 22,
+  "name": "WEST KODUR",
+  "ml": "വെസ്റ്റ് കോഡൂർ",
+  "ward_code": "G10042022",
+  "station_code": "002",
+  "station": "WEST KODUR   AMLP  SCHOOL  WEST SIDE",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 23,
+  "name": "KAREEPARAMBA",
+  "ml": "കരീപറമ്പ്",
+  "ward_code": "G10042023",
+  "station_code": "001",
+  "station": "Kareeparambu Thahleemudheen Madrassa, East Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ },
+ {
+  "ward": 23,
+  "name": "KAREEPARAMBA",
+  "ml": "കരീപറമ്പ്",
+  "ward_code": "G10042023",
+  "station_code": "002",
+  "station": "Kareeparamba Thahleemudheen madrassa,West Side",
+  "source": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+  "checked": "2027-01-01"
+ }
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {ask,names,sec,gp} from './engine.mjs'
+import {ask,names,sec,gp,capabilities,limits,stationURL,plan} from './engine.mjs'
 
 
 const base='https://anasvakyathodi.github.io/openkodur/'
@@ -118,14 +118,41 @@ function enrich(d,kind,x){
 const contextTools=['project_context','project_mappings']
 const contextual=['projects','workrecords','sulekha','followup','evidence']
 
-const tools=['ask','projects','wards','places','benefits','evidence','programmes','status','followup','sulekha','priorities','workrecords',...contextTools].map((name,i)=>({name,description:['Ask a question in English or Malayalam. Place-name matches are not ward allocations.','2025–26 English project labels. Use project number, zero_only or query.','Current wards. Valiyad was 10, now 13. Electors are not population.','OpenStreetMap places. Radius in metres from Valiyad pin.','Benefit guides. Verify deadlines and intake.','Dated observations and sources.','State, district and local opportunities and links.','Source refresh status.','Trace 80 FY 2025–26 zero entries. Matching titles do not prove carryover.','Official Sulekha project rows. Use year 2026-2027 or 2025-2026.','Independent development proposals for Valiyad and Kodur with supporting evidence.','Tender notices and evidence gaps reviewed 1 Jan 2027. Use project and year. PAC and duration are estimates. Tender-only rows are outside the plan snapshot. Null means unverified.','Start here for a project. Get spending, work notices, linked years, evidence, proposals and gaps. Use project and year, or query by place, tender ID, G window or BOQ.','Look up project keys, register pages, tender items, evidence IDs and cross-year link types. Use project_context to inspect each linked ID.'][i],annotations:{readOnlyHint:true,destructiveHint:false},inputSchema:{type:'object',properties:{query:{type:'string',maxLength:250},offset:{type:'integer',minimum:0},...(name==='ask'?{evidence_id:{type:'string',description:'Optional id from the evidence tool to attach a specific record.'},language:{type:'string',enum:['ml','en','auto']}}:{}),...(['sulekha','workrecords',...contextTools].includes(name)?{year:{type:'string',enum:['2026-2027','2025-2026']}}:{}),...((name==='workrecords'||contextTools.includes(name))?{project:{type:'integer'}}:{}),...(['projects','followup','sulekha'].includes(name)?{project:{type:'integer'},zero_only:{type:'boolean'}}:{}),...(['places','wards'].includes(name)?{ward:{type:'integer',minimum:1,maximum:23},...(name==='places'?{radius_m:{type:'number',minimum:0}}:{})}:{})},required:name==='ask'?['query']:[],additionalProperties:false}}))
+function references(kind,x){
+ const urls=new Set()
+ const add=u=>{if(typeof u==='string'&&/^https:\/\//.test(u))urls.add(u)}
+ function collect(v){
+  if(!v||typeof v!=='object')return
+  if(Array.isArray(v)){for(const entry of v)typeof entry==='string'?add(entry):collect(entry);return}
+  for(const [k,u] of Object.entries(v)){
+   if(['source','url','plan_source','listing','award_listing','profile','service_url','gazette','directory'].includes(k))add(u)
+   else if(u&&typeof u==='object')collect(u)
+  }
+ }
+ collect(x)
+ if(kind==='wards'||kind==='choose'){
+  add(sec);add(stationURL);add(base+'sources.txt');add(base+'data/WardShapes.geojson')
+  add('https://worldcover2021.esa.int/');add(base+'data/Surface_m.tif');add(base+'data/Roads.geojson')
+  if(kind==='choose')add('https://www.sec.kerala.gov.in/public/elercd/download/8c869ef0-ddcc-4147-85d6-004a8e08d06c#page=1027')
+ }
+ if(kind==='places'){add('https://www.openstreetmap.org/'+x.osm);add(base+'sources.txt')}
+ if(kind==='project_mappings'||kind==='project_context'){
+  if(x.ledger_page)add(plan+'#page='+x.ledger_page)
+  if(x.sulekha_page)add('https://plan.lsgkerala.gov.in/formulation/Public.aspx')
+  add(base+'data/project-mappings.json')
+ }
+ if(kind==='followup'||kind==='sulekha')add('https://plan.lsgkerala.gov.in/formulation/Public.aspx')
+ if(kind==='status')add(base+'data/status.json')
+ return [...urls]
+}
+const tools=['ask','projects','wards','places','benefits','evidence','programmes','status','followup','sulekha','priorities','workrecords',...contextTools,'capabilities','civic','polling_stations','elections'].map((name,i)=>({name,description:['Ask a question in English or Malayalam. Place-name matches are not ward allocations.','2025–26 English project labels. Use project number, zero_only or query.','Current wards. Valiyad was 10, now 13. Electors are not population.','OpenStreetMap places. Radius in metres from Valiyad pin.','Benefit guides. Verify deadlines and intake.','Dated observations and sources.','State, district and local opportunities and links.','Source refresh status.','Trace 80 FY 2025–26 zero entries. Matching titles do not prove carryover.','Official Sulekha project rows. Use year 2026-2027 or 2025-2026.','Independent development proposals for Valiyad and Kodur with supporting evidence.','Tender notices and evidence gaps reviewed 1 Jan 2027. Use project and year. PAC and duration are estimates. Tender-only rows are outside the plan snapshot. Null means unverified.','Start here for a project. Get spending, work notices, linked years, evidence, proposals and gaps. Use project and year, or query by place, tender ID, G window or BOQ.','Look up project keys, register pages, tender items, evidence IDs and cross-year link types. Use project_context to inspect each linked ID.','Start here to discover supported topics, tool names, example questions, sources and limitations in English and Malayalam.','Kodur profile, public office contacts, voter services and civil certificate links.','SEC polling station codes and locations by current ward. No individual assignments.','2025 elected members and 2020 candidate vote summaries. Filter by numeric election year and ward. Historical boundaries differ.'][i],annotations:{readOnlyHint:true,destructiveHint:false},inputSchema:{type:'object',properties:{query:{type:'string',maxLength:250},offset:{type:'integer',minimum:0},...(name==='ask'?{evidence_id:{type:'string',description:'Optional id from the evidence tool to attach a specific record.'},language:{type:'string',enum:['ml','en','auto']}}:{}),...(['sulekha','workrecords',...contextTools].includes(name)?{year:{type:'string',enum:['2026-2027','2025-2026']}}:{}),...((name==='workrecords'||contextTools.includes(name))?{project:{type:'integer'}}:{}),...(['projects','followup','sulekha'].includes(name)?{project:{type:'integer'},zero_only:{type:'boolean'}}:{}),...(name==='elections'?{year:{type:'integer',enum:[2020,2025]}}:{}),...(['places','wards','polling_stations','elections'].includes(name)?{ward:{type:'integer',minimum:1,maximum:23},...(name==='places'?{radius_m:{type:'number',minimum:0}}:{})}:{})},required:name==='ask'?['query']:[],additionalProperties:false}}))
 export async function handle(m,get=load){
  const {id,method,params={}}=m
  const ok=result=>({jsonrpc:'2.0',id,result})
  const err=(code,message)=>({jsonrpc:'2.0',id:id??null,error:{code,message}})
  if(!method||m.jsonrpc!=='2.0')return err(-32600,'Invalid request')
  if(id===undefined)return null
- if(method==='initialize')return ok({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'openkodur',version:'1.0.0'},instructions:'Use project_context before answering project questions. Use project_mappings for identifiers and relationships. Keep fiscal years separate. Quote dates and sources. No official ward allocations, guaranteed benefits or proof of non-execution. Reply in the question language.'})
+ if(method==='initialize')return ok({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'openkodur',version:'1.0.0'},instructions:'Use capabilities for scope and examples. Cite references for each result, including PDF pages. Never use historical vote totals as current roll counts. Use project_context before answering project questions. Use project_mappings for identifiers and relationships. Keep fiscal years separate. Quote dates and sources. No official ward allocations, guaranteed benefits or proof of non-execution. Reply in the question language.'})
  if(method==='ping')return ok({})
  if(method==='tools/list')return ok({tools})
  if(method!=='tools/call')return err(-32601,'Method not found')
@@ -147,10 +174,13 @@ export async function handle(m,get=load){
   if(/^(?:g\d+|boq_|20\d\d_lsgd_)/.test(q))return false
   return [x.label,x.title,...x.evidence.map(e=>e.id)].some(v=>v?.normalize().toLowerCase().includes(q.normalize()))
  }
- let rows=joined?[...projectIndex(d).values()].filter(matches):r.rows??(k==='status'?[d.status]:d[k].filter(x=>(!a.year||a.year===x.year)&&(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!a.ward||(x.WardNumber??x.ward)===a.ward)&&(!a.project||x.project===a.project)&&(!a.zero_only||x.spent_INR===0)&&(!a.radius_m||x.pin_m<=a.radius_m)))
+ let rows=k==='capabilities'?capabilities(d).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)):joined?[...projectIndex(d).values()].filter(matches):r.rows??(k==='status'?[d.status]:d[k].filter(x=>(!a.year||a.year===x.year)&&(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!a.ward||(x.WardNumber??x.ward)===a.ward)&&(!a.project||x.project===a.project)&&(!a.zero_only||x.spent_INR===0)&&(!a.radius_m||x.pin_m<=a.radius_m)))
  const page=rows.slice(o,o+15)
  const mapped=k==='project_mappings'?page.map(mapping):contextual.includes(kind)?page.map(x=>enrich(d,kind,x)):page
- const res={...r,...(joined||contextual.includes(kind)?{guidance}:{}),total:rows.length,offset:o,next_offset:o+15<rows.length?o+15:null,rows:mapped,checked:[k,r.kind].includes('workrecords')?'2027-01-01':([k,r.kind].some(x=>['sulekha','followup'].includes(x))?d.status.checks["Sulekha 2026–27"].checked:d.status.checked),source:r.source||(k==='wards'?sec:base+'#data'),context:'Projects FY 2025–26 • Sulekha FY 2025–26 and 2026–27 • title matches are unconfirmed • official directory '+gp+' • places © OpenStreetMap contributors, ODbL'}
+ const refs=mapped.map(x=>references(kind,x))
+ const cited=mapped.map((x,i)=>Array.isArray(x)?x:{...x,source:x.source||(kind==='wards'||kind==='choose'?sec:refs[i][0]),references:refs[i]})
+ const totals=kind==='wards'?{elector_totals:Object.fromEntries(['roll_m','roll_f','roll_other','electors'].map(f=>[f,rows.reduce((sum,w)=>sum+w[f],0)])),roll_checked:d.status.checks['Ward roll'].checked}:{}
+ const res={...r,...totals,...(kind==='capabilities'?{limits,available_tools:tools.map(t=>t.name)}:{}),references:refs.map((urls,i)=>({result:o+i+1,urls})),...(joined||contextual.includes(kind)?{guidance}:{}),total:rows.length,offset:o,next_offset:o+15<rows.length?o+15:null,rows:cited,checked:kind==='polling_stations'?d.polling_stations[0].checked:kind==='civic'?d.civic[0].checked:kind==='elections'?'2027-01-01':[k,r.kind].includes('workrecords')?'2027-01-01':([k,r.kind].some(x=>['sulekha','followup'].includes(x))?d.status.checks["Sulekha 2026–27"].checked:d.status.checked),source:r.source||(k==='wards'?sec:k==='status'?base+'data/status.json':kind==='capabilities'?base+'#data':refs[0]?.[0]||base+'#data'),context:'Projects FY 2025–26 • Sulekha FY 2025–26 and 2026–27 • title matches are unconfirmed • official directory '+gp+' • places © OpenStreetMap contributors, ODbL'}
  return ok({content:[{type:'text',text:JSON.stringify(res)}]})
  }catch(e){console.error(e.cause?.message||e.message);return ok({isError:true,content:[{type:'text',text:'Could not read the published records. Retry later.'}]})}
 }

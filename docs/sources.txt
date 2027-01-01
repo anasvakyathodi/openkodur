@@ -28,3 +28,14 @@ Election Commission totals are public aggregates. Personal voter lookup remains 
 
 The 2025–26 PDF gives the report date 13 May 2026. The officer headings and funding columns 4–18 are transcribed separately from the total in column 19. Any unallocated difference is marked unreconciled. The PDF does not establish start or completion dates. Tender dates refer to the linked procurement notices. Sulekha's project sheet links for 145 (2025–26), 207 and 220 (2026–27) returned a file-missing alert on 1 January 2027.
 Draft complaints stay in the browser. Ask the local centre which filing route is supported and collect an acknowledgement. https://akshaya.kerala.gov.in/services/31/public-grievance
+
+CIVIC AND ELECTION RECORDS • 1 January 2027
+Profile and service directory https://kodurpanchayat.lsgkerala.gov.in/en/
+Public office numbers https://kodurpanchayat.lsgkerala.gov.in/en/calls
+Geography https://kodurpanchayat.lsgkerala.gov.in/en/page/geography
+SEC voter services https://www.sec.kerala.gov.in/public/voterservices
+Stations https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447
+SEC 2020 candidate vote columns, pages 1026–1027 https://www.sec.kerala.gov.in/public/elercd/download/8c869ef0-ddcc-4147-85d6-004a8e08d06c#page=1026
+SEC 2025 elected members, p.335 https://www.sec.kerala.gov.in/public/elercd/download/23cc3170-ceef-4030-a4a2-322f1648a4aa#page=335
+Malappuram result gazette, 19 December 2025, pp.77–78 https://www.sec.kerala.gov.in/public/elercd/download/f4b20c56-eefe-459a-b178-8cc63d7b6ac8#page=77
+Only public aggregate counts were extracted from the historical candidate vote columns. The margin is the highest vote count minus the second highest. Valiyad in 2020 is split across two PDF pages. Candidate sums cannot establish turnout. The 2025 directory does not state vote totals. Historical boundaries and numbers differ from current ones.

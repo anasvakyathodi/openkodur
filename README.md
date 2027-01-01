@@ -1,7 +1,7 @@
 # OpenKodur
 Independent civic records for Kodur, Malappuram. [Browse the site](https://anasvakyathodi.github.io/openkodur/). For data sources and caveats see [sources](docs/sources.txt).
 
-Run the public read-only MCP server with Node 20+ by downloading docs/openkodur.mjs and docs/engine.mjs together. Configure your client's command as node and args as ["/absolute/path/to/openkodur.mjs"]. No credentials. Downloaded code uses HTTPS to read the published JSON files. Set OPENKODUR_LOCAL=1 with the full repository for offline use. The 14 tools are ask, benefits, projects, wards, evidence, programmes, places, status, followup, priorities, sulekha, workrecords, project_context and project_mappings.
+Run the public read-only MCP server with Node 20+ by downloading docs/openkodur.mjs and docs/engine.mjs together. Configure your client's command as node and args as ["/absolute/path/to/openkodur.mjs"]. No credentials. Downloaded code uses HTTPS to read the published JSON files. Set OPENKODUR_LOCAL=1 with the full repository for offline use. The 18 tools are ask, benefits, projects, wards, evidence, programmes, places, status, followup, priorities, sulekha, workrecords, project_context, project_mappings, capabilities, elections, polling_stations and civic.
 
 Serve docs with a static HTTP server for local testing. Question matching runs in the browser using rules and source records. Submit corrections via GitHub issues with public sources only. Do not post personal data.
 
@@ -57,3 +57,17 @@ Follow `next_offset` until null. Each ID combines the full financial year and lo
 | related | A reviewed lead with similar scope. |
 
 Check the linked source and request the administrative decision before asserting carryover. A project can have several links to the same counterpart. The locality field describes title mentions and does not allocate spending to wards.
+
+## Discover public information
+
+Call `capabilities` with `{}` or ask “What information can you give me?” or “എന്തൊക്കെ വിവരങ്ങൾ ലഭിക്കും?”. The response includes bilingual examples, tools, references and limits. Every result page has a `references` array with one-based result numbers and source URLs. Object rows also have `source` and `references`. Programme rows retain the original positional format with the link at index 5. Links within related project records refer to those individual records. Cite the PDF page or official record supporting each claim.
+
+| Tool | Arguments | Coverage |
+| --- | --- | --- |
+| wards | `{"ward":13}` | Current roll totals by category, public representative and map context |
+| polling_stations | `{"ward":13}` | Current station codes and names. Combine ward code and station code for identity. |
+| elections | `{"year":2020,"ward":10}` | Historical candidate count, sum of candidate votes, top two counts and difference |
+| elections | `{"year":2025,"ward":13}` | Elected member as listed by the SEC |
+| civic | `{"query":"engineer"}` | Office contacts, local profile and official service links |
+
+The daily job checks polling stations and current roll totals. Election summaries and civic links were reviewed on 1 January 2027. The historical ward number is valid only in that election. Voter search and personal station assignment remain on the SEC website. OpenKodur does not host individual voter records.

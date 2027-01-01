@@ -412,6 +412,14 @@
      "status": "Tender notice · verify award and completion separately"
     }
    ]
+  },
+  "Polling stations": {
+   "url": "https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447",
+   "attempt": "2027-01-01T18:16+05:30",
+   "checked": "2027-01-01T18:16+05:30",
+   "changed": "2027-01-01T18:16+05:30",
+   "hash": "3fede9698688d80d6ef295bfd1e1397016da7e1047b560f47658cd2f03c6909e",
+   "documents": []
   }
  },
  "plan_hash": "0f7fe15744887b3af5b886759f81c4cf433c33e5614c1d0787ed8d377f7ac83b",

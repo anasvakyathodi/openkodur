@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name 'OpenKodur Bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data/project-mappings.json docs/data/sulekha.json docs/data/followup.* docs/data/projects.json docs/data/wards.json docs/data/status.json
+          git add docs/data/polling_stations.json docs/data/project-mappings.json docs/data/sulekha.json docs/data/followup.* docs/data/projects.json docs/data/wards.json docs/data/status.json
           if ! git diff --cached --quiet; then
             git commit -m "Record daily source checks"
             git push

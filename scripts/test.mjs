@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,14)
+assert.equal((await agent.ready).length,18)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -109,7 +109,7 @@ assert.equal((await agent.answer('2025-26 #323','en')).rows[0].project_context.l
 assert.equal((await agent.answer('Ward 13 tenders','en')).rows.length,0)
 assert.equal((await agent.answer('details','en','ambalapparamb')).rows[0].project_context[0].project,251)
 const crosswalk=(await agent.call('project_mappings',{})).rows
-assert.deepEqual(crosswalk,JSON.parse(fs.readFileSync('docs/data/project-mappings.json')).rows)
+assert.deepEqual(crosswalk.map(({references,source,...x})=>x),JSON.parse(fs.readFileSync('docs/data/project-mappings.json')).rows)
 const keyed=new Map(crosswalk.map(x=>[x.id,x]))
 assert.equal(keyed.size,crosswalk.length)
 for(const x of crosswalk)for(const l of x.links){
@@ -127,3 +127,33 @@ for(const query of ['Valiyad','വലിയാട്']){
 }
 assert.equal((await project(145,'2025-2026'))[0].work.notices[0].scheduled_opening,'2025-10-28')
 assert.equal((await project(251,'2026-2027'))[0].work.notices[0].opening_time,null)
+
+const scope=await agent.call('capabilities',{})
+assert.deepEqual(scope.available_tools,await agent.ready)
+assert.equal(scope.rows.length,12)
+for(const entry of scope.rows){
+ for(const q of [entry.info,entry.info_ml]){
+  const r=await agent.answer(q,'auto')
+  assert(r.rows.length&&r.references.length&&r.references.every(x=>x.urls.length),q)
+ }
+}
+for(const q of ['what all data do u have','what all info can it give','what can you do?','എന്തൊക്കെ വിവരങ്ങൾ ലഭിക്കും?','enthokke info kittum'])assert.equal((await agent.answer(q,'auto')).kind,'capabilities',q)
+for(const tool of await agent.ready){
+ const r=await agent.call(tool,tool==='ask'?{query:'Valiyad voters'}:{})
+ for(const x of r.rows){
+  if(Array.isArray(x))assert.match(x[5],/^https:\/\//)
+  else assert(x.references?.length&&x.source?.startsWith('https://'),tool+' '+JSON.stringify(x).slice(0,80))
+ }
+}
+const past=(await agent.answer('2020 Ward 10 election results','en')).rows[0]
+assert.equal(past.name,'VALIYAD')
+assert.equal(past.candidate_vote_sum,1405)
+assert.equal(past.margin,607)
+assert.equal(past.references.length,2)
+assert.equal((await agent.answer('2025 Ward 10 election results','en')).rows[0].name,'East Kodur')
+assert.equal((await agent.answer('2020 Ward 10 voters','en')).rows.length,0)
+assert.equal((await agent.call('polling_stations',{ward:13})).rows.length,2)
+assert.equal((await agent.call('elections',{year:2020})).rows.length,19)
+assert.equal((await agent.call('elections',{year:2025})).rows.length,23)
+assert.equal((await agent.call('wards',{})).elector_totals.electors,D.wards.reduce((a,x)=>a+x.electors,0))
+console.log('All tool results have references. Bilingual capability examples and electoral records passed.')

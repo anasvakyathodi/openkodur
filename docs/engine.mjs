@@ -1,4 +1,4 @@
-export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities','workrecords'];
+export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities','workrecords','civic','polling_stations','elections'];
 export const sec='https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
@@ -17,10 +17,55 @@ const topics=[
 ['bus','bus|ബസ്','bus|platform'],
 ['flood','flood|വെള്ളപ്പൊക്ക|പ്രളയ','flood'],
 ['scholarship','scholarship|സ്കോളർ','scholarship']];
+export function civicView(kind,x,t){
+ if(kind==='polling_stations')return [t('Ward ','വാർഡ് ')+x.ward+' · '+t(x.name,x.ml),x.station,t('Station code ','കേന്ദ്ര നമ്പർ ')+x.station_code]
+ if(kind==='elections')return [x.year+' · '+t('Ward ','വാർഡ് ')+x.ward,t(x.name,x.ml||x.name),x.elected_member||t('Candidate votes ','സ്ഥാനാർഥികളുടെ ആകെ വോട്ട് ')+x.candidate_vote_sum+' · '+t('Margin ','ഭൂരിപക്ഷം ')+x.margin+' · '+t('Candidates ','സ്ഥാനാർഥികൾ ')+x.candidates]
+ if(kind==='capabilities'||kind==='civic')return [kind==='capabilities'?t('Try asking','ചോദിക്കാം'):t('Public service','പൊതുസേവനം'),t(x.name,x.ml),t(x.info,x.info_ml)]
+}
+export const stationURL=sec.replace('/cnstncy/wd/','/ps/ps/')
+export function capabilities(d){
+ const url='https://anasvakyathodi.github.io/openkodur/'
+ return [
+  ['Panchayat and contacts','പഞ്ചായത്തും ബന്ധപ്പെടേണ്ട ഓഫീസുകളും',['civic'],'How do I contact the Assistant Engineer?','അസിസ്റ്റന്റ് എൻജിനീയറുടെ ഫോൺ നമ്പർ?',gp+'calls'],
+  [d.wards.length+' wards, members and voter counts','വാർഡുകൾ, അംഗങ്ങൾ, വോട്ടർമാരുടെ എണ്ണം',['wards'],'Valiyad voters','വലിയാട് വോട്ടർമാർ',sec],
+  [d.polling_stations.length+' polling stations and voter services','പോളിങ് സ്റ്റേഷനുകളും വോട്ടർ സേവനങ്ങളും',['polling_stations','civic'],'Ward 13 polling stations','വാർഡ് 13 പോളിങ് സ്റ്റേഷനുകൾ',stationURL],
+  ['2025 elected members and 2020 vote summaries','2025 ലെ അംഗങ്ങളും 2020 ലെ വോട്ടുകളും',['elections'],'2020 Ward 10 election result','2020 വാർഡ് 10 തിരഞ്ഞെടുപ്പ് ഫലം',d.elections[0].source],
+  ['Plans and spending for 2025–26 and 2026–27','പദ്ധതികളും ചെലവും',['projects','sulekha','project_context'],'2025-26 #145 details','2025-26 പദ്ധതി 145 വിവരങ്ങൾ',plan],
+  ['Tender dates, estimates and related IDs','ടെൻഡർ തീയതികളും എസ്റ്റിമേറ്റും',['workrecords','project_mappings'],'Valiyad tender dates','വലിയാട് ടെൻഡർ തീയതികൾ',url+'data/project-mappings.json'],
+  [d.followup.length+' zero-spending reviews','പൂജ്യം ചെലവുള്ള പദ്ധതികൾ',['followup'],'Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂജ്യം എന്തുകൊണ്ട്?',url+'data/followup.csv'],
+  ['Benefits, documents and deadlines','ആനുകൂല്യങ്ങളും രേഖകളും തീയതികളും',['benefits','programmes'],'Widow pension documents','വിധവാ പെൻഷൻ രേഖകൾ',d.benefits[0].source],
+  ['Mapped places and distances','ഭൂപടത്തിലെ സ്ഥലങ്ങളും ദൂരവും',['places'],'Schools near Valiyad','വലിയാടിന് സമീപം സ്കൂൾ',url+'data/Places.geojson'],
+  ['Issues, audits and proposed improvements','പ്രശ്നങ്ങളും ഓഡിറ്റും നിർദേശങ്ങളും',['evidence','priorities'],'Valiyad development priorities','വലിയാട് മുൻഗണനകൾ',url+'data/priorities.json'],
+  ['New documents and source checks','പുതിയ രേഖകളും പരിശോധനകളും',['status'],'New documents','പുതിയ രേഖകൾ',url+'#updates'],
+  ['How to use OpenKodur','ഓപ്പൺകോഡൂർ ഉപയോഗിക്കാൻ',['capabilities','ask'],'What information can you give me?','എന്തൊക്കെ വിവരങ്ങൾ ലഭിക്കും?',url+'#data']
+ ].map(([name,ml,tools,info,info_ml,source])=>({name,ml,tools,info,info_ml,source}))
+}
+export const limits=['Ask in English or Malayalam. Try a question below. I use public records, not personal voter data. I cannot file applications or certify work completion.','മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം. താഴെയുള്ള ചോദ്യങ്ങൾ പരീക്ഷിക്കുക. വ്യക്തിഗത വോട്ടർ വിവരങ്ങൾ ലഭ്യമല്ല. അപേക്ഷ സമർപ്പിക്കാനോ പണി പൂർത്തിയായെന്ന് സാക്ഷ്യപ്പെടുത്താനോ കഴിയില്ല.']
 export function ask(D,input,lang='auto',evidenceId){
- let q=norm(input),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
+ let q=norm(input).replace(/\bu\b/g,'you'),ml=lang==='ml'||(lang==='auto'&&/[ഀ-ൿ]/.test(input)),t=(e,m)=>ml?m:e;
  const result=(title,note='',kind='',rows=[],source='')=>({title,note,kind,rows,source,language:ml?'ml':'en'});
  const unavailable=()=>result(t('No verified answer for that question','സ്ഥിരീകരിച്ച മറുപടി ലഭ്യമല്ല'),t('Try a ward name, a project number or a topic such as drinking water.','വാർഡ് പേര്, പദ്ധതി നമ്പർ അല്ലെങ്കിൽ കുടിവെള്ളം പോലുള്ള വിഷയം ചോദിക്കുക.'));
+ if(/^(?:help|menu|hi|hello|options|capabilities|സഹായം|ഹലോ|നമസ്കാരം)[?.! ]*$|what (?:all )?(?:can|do|could) (?:you|openkodur|this (?:site|mcp|server|assistant)) (?:do|know|tell|offer|provide|help|answer|give|show)|what (?:all )?(?:info(?:rmation)?|data|topics|tools|questions|things|details|services|resources|records)(?: .*?)(?:you|available|ask|support|access|here|provide|mcp|can it give|can i get|can i find|do you have)|what can i ask|what (?:all )?(?:info|information|data|details) (?:is there|can be given|can it give)|what are your (?:tools|features)|how (?:can you help|to use openkodur)|your (?:capabilities|features)|എന്തൊക്കെ.*(?:വിവര|ചോദി|ചെയ്യ|സഹായ|അറിയ)|എങ്ങനെ സഹായിക്ക|എന്തെല്ലാം.*(?:വിവര|ചോദി|ചെയ്യ)|enthokke.*(?:ariyam|vivara|chodik|data|info)/.test(q)&&!evidenceId)
+  return result(t('What you can ask OpenKodur','ഓപ്പൺകോഡൂറിനോട് ചോദിക്കാം'),t(...limits),'capabilities',capabilities(D),'https://anasvakyathodi.github.io/openkodur/#data')
+ if(!evidenceId){
+  const office=[
+   ['engineer',/assistant engineer|engineer.*(?:phone|contact|number)|അസിസ്റ്റന്റ് എൻജിനീയ|എഞ്ചിനീയർ/],
+   ['agriculture',/agricultur(?:e|al) office|krishi bhavan|കൃഷി ഓഫീ|കൃഷിഭവ/],
+   ['office',/panchayat.*(?:contact|phone|email|address|number)|office (?:number|contact|phone)|പഞ്ചായത്ത.*(?:ഫോൺ|നമ്പർ|വിലാസം)/],
+   ['profile',/about kodur|panchayat (?:profile|area)|which taluk|വിസ്തീർ|താലൂക്ക്|കോഡൂരിനെക്കുറിച്ച്/],
+   ['land',/terrain|geography|main crops|ഭൂപ്രകൃതി/],
+   ['voter-status',/voter.*application status|വോട്ടർ അപേക്ഷയുടെ സ്ഥിതി/],
+   ['voter-apply',/voter.*(?:register|add name|correction|transfer|enrol)|(?:register|apply).*vot|വോട്ടർ.*(?:ചേർക്ക|തിരുത്ത|മാറ്റം)/],
+   ['voter-search',/voter (?:search|id|lookup)|(?:find|check|search).*voter|വോട്ടർ.*പേര്/],
+   ['voter-roll',/voters? list|electoral roll|വോട്ടർ പട്ടിക/],
+   ['birth',/birth certificate|ജനന സർട്ടിഫിക്കറ്റ്/],['death',/death certificate|മരണ സർട്ടിഫിക്കറ്റ്/],
+   ['marriage',/marriage certificate|വിവാഹ സർട്ടിഫിക്കറ്റ്/],['property',/property tax|building permit|വസ്തുനികുതി|നിർമാണ അനുമതി/]
+  ].find(([,re])=>re.test(q))
+  if(office||/voter services|വോട്ടർ സേവന|^contacts?$/.test(q)){
+   const a=D.civic.filter(x=>office?x.id===office[0]:/voter|വോട്ട/.test(q)?x.id.startsWith('voter-'):x.phone)
+   return result(t('Kodur public services','കോഡൂർ പൊതുസേവനങ്ങൾ'),'','civic',a,a[0]?.source)
+  }
+ }
  if(!q)return unavailable();
  if(/(?:file|submit|lodge|raise|register|track|how|where).*complaint|complaint (portal|website)|grievance portal|k.?smart|പരാതി (നൽക|സമർപ്പി|രജിസ്റ്റർ|എങ്ങനെ|എവിടെ)|പരാതിപ്പെട/.test(q)){
   return result(t('File a complaint with Kodur GP','കോഡൂർ പഞ്ചായത്തിൽ പരാതി നൽകുക'),t('Sign in as a citizen. Select Apply → PGR & Complaints → Complaints & Grievances. Choose Malappuram and Kodur Grama Panchayat. Keep the reference and check My Applications.','സിറ്റിസൺ ലോഗിൻ വഴി Apply → PGR & Complaints → Complaints & Grievances തുറക്കുക. മലപ്പുറം, കോഡൂർ ഗ്രാമപഞ്ചായത്ത് തിരഞ്ഞെടുക്കുക. നമ്പർ സൂക്ഷിക്കുക. My Applications വഴി നില പരിശോധിക്കാം.'),'programmes',[
@@ -112,17 +157,31 @@ export function ask(D,input,lang='auto',evidenceId){
   return result(t('Benefit guide','ആനുകൂല്യങ്ങൾ'),t('Check eligibility and intake with Kodur before applying. Never send documents here.','അപേക്ഷിക്കുന്നതിന് മുമ്പ് പഞ്ചായത്തിൽ ഉറപ്പാക്കുക. ഇവിടെ രേഖകൾ അയക്കരുത്.'),'benefits',a)
  }
  const old=/2020|2015|former|old ward|മുൻ വാർഡ്|പഴയ/.test(q);
- const wn=q.match(/(?:ward|വാർഡ(?:്|ു)?|വാർഡ്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,2})\b|(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/);
+ const wn=q.replace(/\b20\d{2}\b/g,'').match(/(?:ward|വാർഡ(?:്|ു)?|വാർഡ്)\s*(?:no\.?|number|നമ്പർ|#)?\s*(\d{1,2})\b|(\d{1,2})\s*(?:ാം|th|nd|st|rd)?\s*(?:ward|വാർഡ്)/);
  const no=Number(wn?.[1]||wn?.[2]);
  let w=D.wards.find(x=>q.includes(norm(x.Ward_Name))||q.includes(norm(x.WardMal))||q.includes(norm(x.WardMal).replace(/്$/,'')));
  if(!w&&/valiyad|വലിയാ[ടട്ട]|വലിയാ[ട]്/.test(q))w=D.wards[12];
  if(!w&&/ചേളൂ|ചെളൂ/.test(q))w=D.wards[11];
  if(!w&&/east kodoor|ഈസ്റ്റ് കോഡൂ/.test(q))w=D.wards[9];
+ if(/turnout|polling percentage|പോളിങ് ശതമാനം/.test(q))return result(t('Turnout unavailable','പോളിങ് ശതമാനം ലഭ്യമല്ല'),t('Registered voters and candidate vote sums cannot be used to calculate turnout across different years.','വ്യത്യസ്ത വർഷങ്ങളിലെ കണക്കുകൾ ചേർത്ത് പോളിങ് ശതമാനം കണക്കാക്കാനാവില്ല.'),'',[],sec)
+ if(/election result|elected members? (?:in |for )?202[05]|who won|winning margin|votes polled|തിരഞ്ഞെടുപ്പ് ഫലം|തെരഞ്ഞെടുപ്പ് ഫലം|ആര് ജയിച്ചു|ഭൂരിപക്ഷം|(?:2020|2025).*(?:votes|election|വോട്ട്|തിരഞ്ഞെടുപ്പ്)/.test(q)){
+  const year=/2020/.test(q)?2020:2025
+  if(/\b(?:19|20)\d{2}\b/.test(q)&&!/2020|2025/.test(q))return unavailable()
+  const rows=D.elections.filter(x=>x.year===year&&(!no||x.ward===no)&&(!w||norm(x.name)===norm(w.Ward_Name)||year===2025&&x.ward===w.WardNumber))
+  if(!rows.length)return unavailable()
+  return result(year+t(' · Kodur election',' · കോഡൂർ തിരഞ്ഞെടുപ്പ്'),year===2020?t('Historical wards. Sum of candidate votes, not registered electors or turnout.','പഴയ വാർഡുകൾ. സ്ഥാനാർഥികൾക്ക് ലഭിച്ച വോട്ടുകളുടെ ആകെ എണ്ണം. വോട്ടർ പട്ടികയിലെ എണ്ണമോ പോളിങ് ശതമാനമോ അല്ല.'):t('Elected members only. Vote totals and turnout are unavailable here.','തിരഞ്ഞെടുക്കപ്പെട്ട അംഗങ്ങൾ മാത്രം. വോട്ടുകളുടെ എണ്ണവും പോളിങ് ശതമാനവും ലഭ്യമല്ല.'),'elections',rows,rows[0].source)
+ }
+ if(old&&/electors?|voters?|വോട്ടർ/.test(q))return result(t('Historical roll counts unavailable','പഴയ വോട്ടർ കണക്ക് ലഭ്യമല്ല'),t('The 2020 file gives candidate votes only.','2020 രേഖയിൽ സ്ഥാനാർഥികൾക്ക് ലഭിച്ച വോട്ടുകൾ മാത്രം.'),'',[],D.elections.find(x=>x.year===2020).source)
  if(no===10&&!w&&!old&&!/current|now|ഇപ്പോ|നിലവ/.test(q))return result(t('Which Ward 10?','ഏത് പത്താം വാർഡ്?'),t('Today it is East Kodur. In 2020 it was Valiyad, now Ward 13. Choose a name.','ഇപ്പോൾ ഈസ്റ്റ് കോഡൂർ. 2020ൽ വലിയാട് ആയിരുന്നു. വലിയാട് ഇപ്പോൾ വാർഡ് 13. പേര് തിരഞ്ഞെടുക്കുക.'),'choose',[D.wards[9],D.wards[12]],sec);
  if(no&&!w)w=old?(no===10?D.wards[12]:no===8?D.wards[9]:null):D.wards[no-1];
  if(wn&&!w)return unavailable();
  if(w&&no&&no!==w.WardNumber&&!(no===10&&w.WardNumber===13)&&!(no===8&&w.WardNumber===10))return unavailable();
  if(!w&&!/my ward|എന്റെ വാർഡ/.test(q)&&/ward|വാർഡ/.test(q)&&!wn&&!/all wards|എല്ലാ വാർഡ/.test(q))return unavailable();
+ if(/polling (?:place|station|booth|centre|center)|booths?|where (?:can|do|should) i vote|പോളി[ങം]|ബൂത്ത്|വോട്ട് ചെയ്യേണ്ട/.test(q)){
+  if(old)return unavailable()
+  const rows=D.polling_stations.filter(x=>!w||x.ward===w.WardNumber)
+  return result(rows.length+t(' polling stations',' പോളിങ് സ്റ്റേഷനുകൾ'),t('Ward directory only. Confirm your own station with the Election Commission.','വാർഡിലെ കേന്ദ്രങ്ങൾ മാത്രം. സ്വന്തം പോളിങ് സ്റ്റേഷൻ തിരഞ്ഞെടുപ്പ് കമ്മീഷനിൽ ഉറപ്പാക്കുക.'),'polling_stations',rows,stationURL)
+ }
  const loc=w?(ml?w.WardMal:w.Ward_Name):'';
  const hint=w?.WardNumber===13?t('Valiyad is Ward 13 today and was Ward 10 in 2020. ','വലിയാട് ഇപ്പോൾ വാർഡ് 13, 2020ൽ വാർഡ് 10. '):'';
  const topic=topics.find(x=>new RegExp(x[1]).test(q)), rx=topic?new RegExp(topic[2],'i'):null;
@@ -138,7 +197,10 @@ export function ask(D,input,lang='auto',evidenceId){
  return result(t('Full project ledger unavailable for '+year,t('','ഈ വർഷത്തെ പൂർണ പദ്ധതി പട്ടിക ലഭ്യമല്ല')),t('Related dated records only.','ബന്ധപ്പെട്ട രേഖകൾ മാത്രം.'),'evidence',a);
  }
  if(w&&!num&&!ev&&!zero&&(!topic&&!spending||/member|മെമ്പർ|അംഗം|പ്രതിനിധി|വോട്ട|elector|voter|വാർഡ് നമ്പർ|ward number/.test(q)))return result(loc+' · '+t('Ward ','വാർഡ് ')+w.WardNumber,hint+((/member|മെമ്പ|അംഗം|പ്രതിനിധി/.test(q))?w.member_role:fmt(w.electors)+t(' registered electors.',' വോട്ടർമാർ.')),'wards',[w],sec);
- if(/വോട്ട|elector|voter/.test(q)&&!w)return result(fmt(D.wards.reduce((s,x)=>s+x.electors,0))+t(' registered electors',' വോട്ടർമാർ'),t('Kodur · 23 wards. Registered voters exclude children and other unregistered residents.','കോഡൂർ · 23 വാർഡുകൾ. വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയല്ല.'),'wards',D.wards,sec);
+ if(/വോട്ട|elector|voter/.test(q)&&!w){
+  const sum=k=>fmt(D.wards.reduce((s,x)=>s+x[k],0))
+  return result(sum('electors')+t(' registered electors',' വോട്ടർമാർ'),t('Men ','പുരുഷൻ ')+sum('roll_m')+t(' · Women ',' · സ്ത്രീ ')+sum('roll_f')+t(' · Other ',' · മറ്റുള്ളവർ ')+sum('roll_other')+t('. Current register, not population or turnout.','. വോട്ടർ പട്ടികയിലെ എണ്ണം മാത്രം.'),'wards',D.wards,sec)
+ }
  if(/near|place|അടുത്ത|സമീപ|bus stop|ബസ്|എവിടെ|where is|location/.test(q)&&!num&&!ev){
  const near=w?.WardNumber===13&&/near|അടുത്ത|സമീപ/.test(q)
  const a=D.places.filter(x=>(near?x.pin_m<=1000:!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name))).sort((a,b)=>a.pin_m-b.pin_m);

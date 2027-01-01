@@ -22,6 +22,7 @@ export function connect(D){
   while(first.next_offset!=null){
    const next=await page(first.next_offset)
    first.rows.push(...next.rows)
+   first.references.push(...next.references)
    first.next_offset=next.next_offset
   }
   return first

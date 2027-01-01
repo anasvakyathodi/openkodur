@@ -1,0 +1,143 @@
+[
+ {
+  "id": "profile",
+  "name": "Kodur Grama Panchayat",
+  "ml": "കോഡൂർ ഗ്രാമപഞ്ചായത്ത്",
+  "info": "Kodur village, Malappuram block and district, Perinthalmanna taluk, Malappuram Assembly constituency. 18.42 km², 23 wards. Population in 2011 was 45,472.",
+  "info_ml": "കോഡൂർ വില്ലേജ്, മലപ്പുറം ബ്ലോക്ക്, ജില്ല, നിയമസഭാ മണ്ഡലം, പെരിന്തൽമണ്ണ താലൂക്ക്. വിസ്തീർണം 18.42 ച.കി.മീ. 23 വാർഡുകൾ. 2011 ലെ ജനസംഖ്യ 45,472.",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/",
+  "checked": "2027-01-01",
+  "area_km2": 18.42,
+  "population_2011": 45472
+ },
+ {
+  "id": "office",
+  "name": "Panchayat office",
+  "ml": "പഞ്ചായത്ത് ഓഫീസ്",
+  "info": "Kodur, Malappuram 676504 · 0483 2868756 · koduronline@gmail.com",
+  "info_ml": "കോഡൂർ, മലപ്പുറം 676504 · 0483 2868756 · koduronline@gmail.com",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/calls",
+  "checked": "2027-01-01",
+  "phone": "04832868756",
+  "email": "koduronline@gmail.com"
+ },
+ {
+  "id": "engineer",
+  "name": "Assistant Engineer",
+  "ml": "അസിസ്റ്റന്റ് എൻജിനീയർ",
+  "info": "Office phone · 8592925648",
+  "info_ml": "ഓഫീസ് ഫോൺ · 8592925648",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/calls",
+  "checked": "2027-01-01",
+  "phone": "8592925648"
+ },
+ {
+  "id": "agriculture",
+  "name": "Agricultural Office",
+  "ml": "കൃഷി ഓഫീസ്",
+  "info": "Office phone · 9383471705",
+  "info_ml": "ഓഫീസ് ഫോൺ · 9383471705",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/calls",
+  "checked": "2027-01-01",
+  "phone": "9383471705"
+ },
+ {
+  "id": "land",
+  "name": "Terrain and cultivation",
+  "ml": "ഭൂപ്രകൃതിയും കൃഷിയും",
+  "info": "Hills, valleys, slopes and plains. Paddy and coconut are traditional crops. Mixed farming is growing.",
+  "info_ml": "കുന്നുകൾ, താഴ്‌വരകൾ, ചരിവുകൾ, സമതലങ്ങൾ. പരമ്പരാഗതമായി നെല്ലും തെങ്ങും കൃഷി ചെയ്യുന്നു. മിശ്രകൃഷിയും വർധിക്കുന്നു.",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/page/geography",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "voter-search",
+  "name": "Check your name on the electoral roll",
+  "ml": "വോട്ടർ പട്ടികയിൽ പേര് പരിശോധിക്കുക",
+  "info": "Use the Kerala State Election Commission service. Enter personal details only on the official website.",
+  "info_ml": "കേരള സംസ്ഥാന തിരഞ്ഞെടുപ്പ് കമ്മീഷന്റെ സേവനം. വ്യക്തിവിവരങ്ങൾ ഔദ്യോഗിക സൈറ്റിൽ മാത്രം നൽകുക.",
+  "source": "https://www.sec.kerala.gov.in/public/voterservices",
+  "checked": "2027-01-01",
+  "service_url": "https://www.sec.kerala.gov.in/voter/search/choose"
+ },
+ {
+  "id": "voter-apply",
+  "name": "Inclusion, corrections, transfer and Pravasi registration",
+  "ml": "പേര് ചേർക്കൽ, തിരുത്തൽ, സ്ഥലംമാറ്റം, പ്രവാസി രജിസ്ട്രേഷൻ",
+  "info": "Use the Kerala State Election Commission service. Enter personal details only on the official website.",
+  "info_ml": "കേരള സംസ്ഥാന തിരഞ്ഞെടുപ്പ് കമ്മീഷന്റെ സേവനം. വ്യക്തിവിവരങ്ങൾ ഔദ്യോഗിക സൈറ്റിൽ മാത്രം നൽകുക.",
+  "source": "https://www.sec.kerala.gov.in/public/voterservices",
+  "checked": "2027-01-01",
+  "service_url": "https://www.sec.kerala.gov.in/public/data/vt"
+ },
+ {
+  "id": "voter-status",
+  "name": "Track a voter application",
+  "ml": "വോട്ടർ അപേക്ഷയുടെ സ്ഥിതി",
+  "info": "Use the Kerala State Election Commission service. Enter personal details only on the official website.",
+  "info_ml": "കേരള സംസ്ഥാന തിരഞ്ഞെടുപ്പ് കമ്മീഷന്റെ സേവനം. വ്യക്തിവിവരങ്ങൾ ഔദ്യോഗിക സൈറ്റിൽ മാത്രം നൽകുക.",
+  "source": "https://www.sec.kerala.gov.in/public/voterservices",
+  "checked": "2027-01-01",
+  "service_url": "https://www.sec.kerala.gov.in/application/status/search/by/id"
+ },
+ {
+  "id": "voter-roll",
+  "name": "Published electoral rolls",
+  "ml": "പ്രസിദ്ധീകരിച്ച വോട്ടർ പട്ടിക",
+  "info": "Use the Kerala State Election Commission service. Enter personal details only on the official website.",
+  "info_ml": "കേരള സംസ്ഥാന തിരഞ്ഞെടുപ്പ് കമ്മീഷന്റെ സേവനം. വ്യക്തിവിവരങ്ങൾ ഔദ്യോഗിക സൈറ്റിൽ മാത്രം നൽകുക.",
+  "source": "https://www.sec.kerala.gov.in/public/voterservices",
+  "checked": "2027-01-01",
+  "service_url": "https://www.sec.kerala.gov.in/public/voters/list"
+ },
+ {
+  "id": "voter-station",
+  "name": "Find your assigned polling station",
+  "ml": "നിങ്ങളുടെ പോളിങ് സ്റ്റേഷൻ കണ്ടെത്തുക",
+  "info": "Use the Kerala State Election Commission service. Enter personal details only on the official website.",
+  "info_ml": "കേരള സംസ്ഥാന തിരഞ്ഞെടുപ്പ് കമ്മീഷന്റെ സേവനം. വ്യക്തിവിവരങ്ങൾ ഔദ്യോഗിക സൈറ്റിൽ മാത്രം നൽകുക.",
+  "source": "https://www.sec.kerala.gov.in/public/voterservices",
+  "checked": "2027-01-01",
+  "service_url": "https://www.sec.kerala.gov.in/public/ps"
+ },
+ {
+  "id": "birth",
+  "name": "Birth certificate",
+  "ml": "ജനന സർട്ടിഫിക്കറ്റ്",
+  "info": "K-SMART certificate search",
+  "info_ml": "കെ-സ്മാർട്ട് സർട്ടിഫിക്കറ്റ് തിരയൽ",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/",
+  "checked": "2027-01-01",
+  "service_url": "https://ksmart.lsgkerala.gov.in/ui/cr/public/quick-certificate-birth"
+ },
+ {
+  "id": "marriage",
+  "name": "Marriage certificate",
+  "ml": "വിവാഹ സർട്ടിഫിക്കറ്റ്",
+  "info": "K-SMART certificate search",
+  "info_ml": "കെ-സ്മാർട്ട് സർട്ടിഫിക്കറ്റ് തിരയൽ",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/",
+  "checked": "2027-01-01",
+  "service_url": "https://ksmart.lsgkerala.gov.in/ui/cr/public/quick-certificate-marriage"
+ },
+ {
+  "id": "death",
+  "name": "Death certificate",
+  "ml": "മരണ സർട്ടിഫിക്കറ്റ്",
+  "info": "K-SMART certificate search",
+  "info_ml": "കെ-സ്മാർട്ട് സർട്ടിഫിക്കറ്റ് തിരയൽ",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/",
+  "checked": "2027-01-01",
+  "service_url": "https://ksmart.lsgkerala.gov.in/ui/cr/public/quick-certificate-death"
+ },
+ {
+  "id": "property",
+  "name": "Property tax and building permits",
+  "ml": "വസ്തുനികുതിയും കെട്ടിട നിർമാണ അനുമതിയും",
+  "info": "Choose the relevant service on K-SMART.",
+  "info_ml": "കെ-സ്മാർട്ടിൽ സേവനം തിരഞ്ഞെടുക്കുക.",
+  "source": "https://kodurpanchayat.lsgkerala.gov.in/en/",
+  "checked": "2027-01-01",
+  "service_url": "https://ksmart.lsgkerala.gov.in/ui/web-portal"
+ }
+]

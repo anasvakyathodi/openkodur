@@ -58,6 +58,19 @@ def roll(raw):
   m,f,o=map(int,(m,f,o));check(x['SEC']==code and x['WardNumber']==int(n) and min(m,f,o)>=0 and abs(m+f+o-x['electors'])<0.2*x['electors'])
   x.update(roll_m=m,roll_f=f,roll_other=o,electors=m+f+o)
  save('wards',w);return [[x['SEC'],x['electors']] for x in w]
+STATIONS='https://www.sec.kerala.gov.in/public/ps/ps/6bf5f539-c1f4-4ae6-8a0a-a44529305447'
+def station_rows(raw,stamp):
+ wards={x['SEC']:x for x in read('wards')}
+ rows=[];seen=set()
+ for r in html(raw).select('tr')[1:]:
+  _,code,name,num,site=[c.get_text(' ',strip=True) for c in r.select('td')]
+  x=wards[code]
+  check(name and site and re.fullmatch(r'\d{3}',num) and (code,num) not in seen)
+  seen.add((code,num))
+  rows.append(dict(ward=x['WardNumber'],name=name,ml=x['WardMal'],ward_code=code,station_code=num,station=site,source=STATIONS,checked=stamp[:10]))
+ check({r['ward_code'] for r in rows}==set(wards))
+ return rows
+
 def fetch(u):
  with url.urlopen(url.Request(u,headers={'User-Agent':'OpenKodur/1.0 civic source monitor'}),timeout=30) as r:
   check(urlsplit(r.url).hostname==urlsplit(u).hostname);raw=r.read(15_000_001);check(100<len(raw)<15_000_001);return raw
@@ -92,7 +105,7 @@ def main():
  st=read('status');st['checked']=stamp
  gp='https://kodurpanchayat.lsgkerala.gov.in/en/report/'
  dist='https://malappuram.nic.in/en/notice_category/'
- sources={'Kodur tenders':TENDERS,'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
+ sources={'Polling stations':STATIONS,'Kodur tenders':TENDERS,'Ward roll':'https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447','Plan ledger':read('projects')[0]['source'].split('#')[0],'Annual plans':gp+'annual-plan','Budgets':gp+'budget-report','Audits':'https://ksad.kerala.gov.in/en/3726-2/','District notices':dist+'announcements/','District jobs':dist+'recruitment/','Benefits guide':'https://lsgd.kerala.gov.in/wp-content/uploads/2025/04/Services-1.pdf','District benefits':'https://malappuram.nic.in/en/social-justice-department/'}
  def task(pair):
   k,u=pair;v=st['checks'].get(k,{});v.update(url=u,attempt=stamp)
   try:
@@ -104,6 +117,10 @@ def main():
     v['url']=u
    data=raw;docs=[]
    if k=='Ward roll':data=str(roll(raw)).encode()
+   elif k=='Polling stations':
+    rows=station_rows(raw,stamp)
+    data=json.dumps([(x['ward_code'],x['station_code'],x['station']) for x in rows]).encode()
+    save('polling_stations',rows)
    elif k=='Kodur tenders':
     docs=tender_docs(raw);data=json.dumps(docs,sort_keys=True).encode()
    elif k=='Plan ledger':update_projects(raw,st)
@@ -135,6 +152,10 @@ def main():
    v['error']='Check failed • '+type(e).__name__;print(k,v['error'])
   return k,v
  with ThreadPoolExecutor(4) as pool:st['checks']=dict(pool.map(task,sources.items()))
+ if 'error' not in st['checks']['Polling stations']:
+  wards=read('wards');sites=read('polling_stations')
+  for w in wards:w['stations']=' / '.join(x['station'] for x in sites if x['ward_code']==w['SEC'])
+  save('wards',wards)
  import sulekha
  sulekha.refresh(base,st,stamp,read)
  st['documents']=[x for v in st['checks'].values() for x in v.get('documents',[]) if x.get('expires','9999')>=now.date().isoformat()]

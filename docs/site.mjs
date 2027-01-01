@@ -5,7 +5,7 @@ import {benefits,icon} from './benefits.mjs'
 let dispose
 import {label,lines,portal,totals} from './trace.mjs'
 import {mount} from './assistant.mjs'
-import {ask,names,money,plan,gp,sec} from './engine.mjs'
+import {ask,names,money,plan,gp,sec,civicView,stationURL} from './engine.mjs'
 const $=s=>document.querySelector(s),top=$('#top'),out=$('#results'),D={},esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let ml=localStorage.getItem('ok-lang')==='ml',t=(a,b)=>ml?b:a,map,rows,question=''
 const link=(url,text)=>'<a rel="noopener" target="_blank" href="'+esc(url)+'">'+esc(text||t('Official source','ഔദ്യോഗിക രേഖ'))+' ↗</a>'
@@ -26,6 +26,8 @@ function render(kind,a){
  if(kind==='projects')return projects(a)
  if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
  return grid(a.map(x=>{
+ const view=civicView(kind,x,t)
+ if(view)return card(view[0],view[1],(kind==='capabilities'?btn(view[2]):'<p>'+esc(view[2])+'</p>')+'<p>'+[...new Set([x.source,...(x.sources||[]),x.gazette])].filter(Boolean).map((u,i)=>link(u,t('Source ','രേഖ ')+(i+1))).join(' · ')+'</p>'+(x.service_url?link(x.service_url,t('Open service','സേവനം തുറക്കുക')):''))
  if(kind==='priorities')return card(t(x.scope,x.scope==='Kodur'?'കോഡൂർ':'വലിയാട്')+' · '+x.reviewed,t(x.name,x.ml),'<p>'+esc(t(x.analysis,x.analysis_ml))+'</p>'+x.sources.map((url,i)=>link(url,t('Source ','രേഖ ')+(i+1))).join(' · ')+(x.projects_2026_27.length?'<details><summary>'+t('Related 2026–27 projects','ബന്ധപ്പെട്ട 2026–27 പദ്ധതികൾ')+'</summary>'+x.projects_2026_27.map(id=>D.sulekha.find(m=>m.year==='2026-2027'&&m.project===id)).filter(Boolean).map(m=>'<p>'+link(m.source,'#'+m.project+' · '+m.title)+'<br>'+totals(m,t)+'</p>').join('')+'</details>':''))
  if(kind==='followup')return card('2025–26 #'+x.project+' · '+label(x,t),x.short_label,lines(x,t).map(line=>'<p>'+esc(line)+'</p>').join('')+link(x.source,'PDF · '+x.page)+' · '+link(portal,'Sulekha · 2025–26 p. '+x.old_page)+x.links.map((url,i)=>' · '+link(url,t('Tender ','ടെൻഡർ ')+(i+1))).join(''))
  if(kind==='sulekha')return card(x.year+' #'+x.project,x.title,'<p>'+totals(x,t)+'</p>'+link(x.source,'Sulekha · '+x.page))
@@ -34,7 +36,7 @@ function render(kind,a){
  const docs=(ml?x.docs_ml:x.docs).split(/, |, | and (?=village officer|income certificate|transfer certificate)/)
  return card(local?t('Kodur Grama Panchayat','കോഡൂർ ഗ്രാമപഞ്ചായത്ത്'):t('Malappuram · Social Justice','മലപ്പുറം · സാമൂഹ്യനീതി വകുപ്പ്'),ml?x.ml:x.name,'<p>'+esc(ml?x.who_ml:x.who)+'</p><small>'+t('When to apply','അവസാന തീയതി')+'</small><div>'+esc(ml?x.deadline_ml:x.deadline)+'</div><details><summary>'+t('Document checklist','ആവശ്യമായ രേഖകൾ')+'</summary>'+docs.map(d=>'<label class=check><input type=checkbox> '+esc(d)+'</label>').join('')+'</details>'+(local?'<a class=call href="tel:+914832868756">'+t('Call','വിളിക്കുക')+' 0483 2868756</a> ':'')+link(x.source)+'<p>'+t('Checked ','പരിശോധിച്ചത് ')+x.checked+'</p>')
  }
- if(kind==='wards')return card(x.SEC,x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name),'<p>'+esc(x.member_role)+'</p><dl>'+field(t('Electors','വോട്ടർമാർ'),x.electors)+field(t('Mapped area (ha)','ഭൂപടത്തിലെ വിസ്തീർണം (ഹെക്ടർ)'),x.area_ha)+field(t('Mapped roads & paths (km)','റോഡും വഴികളും (കി.മീ.)'),x.osm_highway_km)+field(t('Polling sites','പോളിങ് കേന്ദ്രങ്ങൾ'),x.stations)+'</dl>'+link(x.profile,t('Member','അംഗം')))
+ if(kind==='wards')return card(x.SEC,x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name),'<p>'+esc(x.member_role)+'</p><dl>'+field(t('Electors','വോട്ടർമാർ'),x.electors)+field(t('Mapped area (ha)','ഭൂപടത്തിലെ വിസ്തീർണം (ഹെക്ടർ)'),x.area_ha)+field(t('Mapped roads & paths (km)','റോഡും വഴികളും (കി.മീ.)'),x.osm_highway_km)+field(t('Polling sites','പോളിങ് കേന്ദ്രങ്ങൾ'),x.stations)+'</dl>'+link(x.profile,t('Member','അംഗം'))+' · '+link(sec,t('Electors','വോട്ടർമാർ'))+' · '+link(stationURL,t('Stations','കേന്ദ്രങ്ങൾ')))
  if(kind==='places')return card(x.kind,x.name||x.kind,'<p>'+x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward+'</p>'+link('https://www.openstreetmap.org/'+x.osm,'OpenStreetMap'))
  if(kind==='programmes')return card(x[0],x[ml?2:1],'<p>'+esc(x[ml?4:3])+'</p>'+link(x[5]))
  return card(x.date+' · '+x.evidence,x.area,'<p>'+esc(ml?x.ml:x.finding)+'</p>'+(ml?'<details><summary>English</summary>'+esc(x.finding+' '+x.follow_up)+'</details>':'<p>'+esc(x.follow_up)+'</p>')+'<div class="recordLinks">'+link(x.source,t('Read record','രേഖ കാണുക'))+'<button data-issue="'+esc(x.id)+'">'+icon('M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z M7 10h10M7 14h6')+t('Ask about this','ചോദിക്കാം')+'</button><button data-complaint="'+esc(x.id)+'">'+t('Complaint PDF','പരാതി PDF')+'</button></div>')
