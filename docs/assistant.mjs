@@ -1,8 +1,7 @@
-import {residentQuery,residentReply,brokenLight} from './resident.mjs'
 import {voice} from './voice.mjs'
 import {connect} from './agent.mjs'
 import {label,lines,portal,totals} from './trace.mjs'
-import {ask,simpleList,wardFor,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
+import {ask,followupQuery,money,plan,gp,civicView,sec,stationURL} from './engine.mjs'
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
@@ -272,28 +271,6 @@ export function mount(D){
    if(index<list.length){const more=action(host,t('More results','കൂടുതൽ ഫലങ്ങൾ')+' ('+(list.length-index)+')',()=>{more.remove();group()})}}
   group();finish(bubble);return bubble
  }
- function refine(mode){
-  const a=selection
-  if(mode==='docs'||mode==='deadline'){
-   const x=a[0],k=(mode==='docs'?'docs':'deadline')+(ml?'_ml':'');const b=add('');make(b,'strong',ml?x.ml:x.name);make(b,'div',x[k]);guide(b,x);finish(b);return
-  }
-  const rows=mode==='zero'?a.filter(x=>!x.spent_INR):[...a].sort((x,y)=>y.outlay_INR-x.outlay_INR).slice(0,5)
-  show({rows,kind:'projects',title:rows.length+t(' results from the last list',' ഫലങ്ങൾ മുൻ പട്ടികയിൽ നിന്ന്'),note:t('2025–26 · Recorded expenditure alone cannot confirm work status.','2025–26 · ചെലവ് മാത്രം നോക്കി പ്രവൃത്തിയുടെ നില ഉറപ്പിക്കാനാവില്ല.'),source:plan})
- }
- async function reason(){
-  const x=selection.filter(r=>!r.spent_INR)
-  const token=nextTurn()
-  const trace=await agent.call('followup',{}).catch(()=>null)
-  if(token!==turn)return
-  const n=x.filter(r=>r.plan_type==='New').length
-  const b=add('')
-  make(b,'strong',t('2025–26 · '+n+' new, '+(x.length-n)+' spillover','2025–26 · '+n+' പുതിയത്, '+(x.length-n)+' സ്പിൽ ഓവർ'))
-  make(b,'p',t('The report records no payment for these entries. It does not say why. Check tender, site measurements, bill status and any replacement project number.','ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല. കാരണം റിപ്പോർട്ടിലില്ല. ടെൻഡർ, അളവുപുസ്തകം, ബിൽ നില, തുടർപദ്ധതി നമ്പർ എന്നിവ പരിശോധിക്കുക.'))
-  if(trace)action(b,t('See 2026–27 matches','2026–27 പദ്ധതികൾ കാണുക'),()=>show({kind:'followup',rows:trace.rows.filter(r=>x.some(p=>p.project===r.project)),title:t('Possible links','സാധ്യമായ ബന്ധങ്ങൾ'),note:t('Formal carryover unconfirmed.','തുടർച്ച സ്ഥിരീകരിച്ചിട്ടില്ല.')}))
-  source(b,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
-  action(b,t('Draft request for these records','അപേക്ഷ തയ്യാറാക്കുക'),()=>draft(x))
-  finish(b)
- }
  function draft(a=selection){
   const year=a[0]?.year||'2025–26'
   const ids=a.map(x=>x.project).join(', ')
@@ -301,222 +278,112 @@ export function mount(D){
   const b=add('');make(b,'strong',t('Draft only · nothing sent','കരട് മാത്രം · അയച്ചിട്ടില്ല'));make(b,'p',text)
   const l=make(b,'a',t('Download draft','കരട് ഡൗൺലോഡ്')+' ↓');l.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);l.download='Kodur-request.txt';source(b,gp+'calls',t('Office','ഓഫീസ്'));finish(b)
  }
- function projectPreview(bubble,r){
-  if(!['projects','sulekha'].includes(r.kind)||!r.rows?.length||r.rows.some(x=>!Number.isFinite(x.outlay_INR)||!Number.isFinite(x.spent_INR)))return
-  const rows=r.rows,zero=rows.filter(x=>x.spent_INR===0)
-  const total=k=>money(rows.reduce((sum,x)=>sum+x[k],0))
-  const box=make(bubble,'div','','projectPreview')
-  const year=r.kind==='sulekha'?rows[0].year:'2025–26'
-  make(box,'strong',t(rows.length+' matching projects · '+year,year+' · '+rows.length+' പദ്ധതികൾ'))
-  const numbers=make(box,'div','','projectFigures')
-  for(const [label,key] of [[t('Planned','അടങ്കൽ'),'outlay_INR'],[t('Recorded spending','രേഖപ്പെടുത്തിയ ചെലവ്'),'spent_INR']]){
-   const metric=make(numbers,'div','')
-   make(metric,'small',label)
-   make(metric,'b',total(key))
+ function present(bubble,r,language){
+  const prose=make(bubble,'p','','reply')
+  for(const part of r.ai.split(/(\[\d+\])/)){
+   const g=r.sources[Number(part.slice(1,-1))-1]
+   if(/^\[\d+\]$/.test(part)&&g?.urls[0]?.startsWith('https://')){
+    const a=make(prose,'a',part,'cite')
+    a.href=g.urls[0];a.target='_blank';a.rel='noopener';a.title=g.title
+   }else prose.append(document.createTextNode(part))
   }
-  if(zero.length){
-   const ids=zero.slice(0,5).map(x=>'#'+x.project).join(', ')+(zero.length>5?'…':'')
-   make(box,'p',t('No spending was recorded for '+zero.length+' of these projects','ഇതിൽ '+zero.length+' പദ്ധതികൾക്ക് ചെലവ് രേഖപ്പെടുത്തിയിട്ടില്ല')+' ('+ids+').')
+  for(const a of r.actions||[]){
+   const box=make(bubble,'div','','draftBox')
+   make(box,'strong',t('Draft · nothing submitted','കരട് · അയച്ചിട്ടില്ല'))
+   make(box,'p',[a.place,a.issue,a.request].filter(Boolean).join('\n\n'),'reply')
+   const edit=make(box,'button',t('Review & download PDF','പരിശോധിച്ച് PDF എടുക്കാം'))
+   Object.assign(edit.dataset,{complaint:'',lang:language,type:a.type,place:a.place,issue:a.issue,request:a.request})
   }
-  make(box,'small',t('Totals cover the matches shown, not a ward allocation.','ഈ തുക പൊരുത്തപ്പെട്ട പദ്ധതികളുടേത് മാത്രമാണ്. ഇത് വാർഡ് വിഹിതമല്ല.'))
-  if(r.kind==='sulekha')source(box,r.source,'Sulekha')
-  else source(box,plan,t('Expenditure report','ചെലവ് റിപ്പോർട്ട്'))
-  return box
- }
- function callOffice(host){
-  const office=D.civic.find(x=>x.id==='office')
-  if(!office?.phone)return
-  const tel=make(host,'a',t('Call Kodur office','പഞ്ചായത്തിൽ വിളിക്കുക')+' · '+office.phone.replace(/^(....)/,'$1 '))
-  tel.href='tel:+91'+office.phone.slice(1)
-  source(host,office.source,t('Office contacts','ഓഫീസ് വിവരങ്ങൾ'))
+  const actions=make(bubble,'div','','nextActions'),used=new Set()
+  for(const g of r.sources){
+   if(!r.ai.includes('['+g.index+']')||g.total>4)continue
+   for(const c of g.contacts||[]){
+    const digits=String(c.phone||'').replace(/\D/g,'')
+    if(/^\d{10,12}$/.test(digits)&&!used.has(digits)){
+     used.add(digits)
+     const tel=make(actions,'a',t('Call ','വിളിക്കുക ')+c.phone)
+     tel.href='tel:'+(digits.length===10?'+91':digits.startsWith('91')?'+':'')+digits
+    }
+    if(c.link&&!used.has(c.link)){used.add(c.link);source(actions,c.link,c.label)}
+   }
+  }
+  if(!actions.childElementCount)actions.remove()
+  if(r.fallback&&r.provider==='nvidia')make(bubble,'small',t('Answered by NVIDIA while Groq is rate-limited.','Groq പരിധിയിലെത്തിയതിനാൽ NVIDIA മറുപടി നൽകി.'))
+  if(!r.sources.length)return
+  const refs=make(bubble,'details','','sources')
+  make(refs,'summary',t('Sources','ഉറവിടങ്ങൾ')+' · '+r.sources.length)
+  for(const g of r.sources){
+   make(refs,'strong','['+g.index+'] '+g.title)
+   make(refs,'small',[g.tool,g.checked].filter(Boolean).join(' · '))
+   for(const [i,url] of g.urls.entries())source(refs,url,t('Record ','രേഖ ')+(i+1)+(url.includes('#page=')?' · p. '+url.split('#page=')[1]:''))
+  }
  }
  async function send(q){
-  q=q.trim();if(!q||input.readOnly)return
+  q=q.trim()
+  if(!q||input.readOnly)return
   disclosure.open=false
-  const original=q
   input.style.height=''
   const token=nextTurn()
   if(/[ഀ-ൿ]/.test(q)){ml=true;labels()}
   history.querySelector('.intro')?.remove()
   add(q,'user');input.value=''
-  if(/^(hi+|hello|hey|namaskaram|ഹായ്|ഹലോ|നമസ്കാരം|നമസ്‌കാരം)[!?. ]*$/i.test(q))
-   return finish(add(t('Hi! What would you like to know about Kodur? You can start with your ward or a benefit you need.','ഹായ്! കോഡൂരിനെക്കുറിച്ച് എന്താണ് അറിയേണ്ടത്? നിങ്ങളുടെ വാർഡിനെക്കുറിച്ചോ ആവശ്യമുള്ള ആനുകൂല്യത്തെക്കുറിച്ചോ ചോദിക്കാം.')))
-  if(/^(thanks|thank you|nandi|നന്ദി)[!?. ]*$/i.test(q))
-   return finish(add(t('You’re welcome!','സന്തോഷം!')))
-  if(attached){
-   if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&attached.projects_2025_26)return draft(D.projects.filter(p=>attached.projects_2025_26.includes(p.project)))
-  }else{
-  if(ai.checked&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q)&&['followup','projects'].includes(prev?.kind)&&selection?.length)return draft()
-  if(!ai.checked){
-  if(selection?.length===1&&selection[0].project_context?.id&&!/\d/.test(q)&&/^(?:what about |show |its |is it |was it |when was it )?(?:the )?(?:issue date|dates?|opening date|tender|work ?order|estimate|boq|completion|completed|award|തീയതി|ടെൻഡർ|എസ്റ്റിമേറ്റ്|കരാർ|പൂർത്തിയാ)/i.test(q))q=selection[0].project_context.id+' '+q
-  if(prev?.kind==='followup'&&/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
-  if(prev?.kind==='projects'&&selection.length){
-   if(/^(why|why zero|why is it zero|എന്തുകൊണ്ട്|കാരണം|എന്താണ് കാരണം)[?!. ]*$/i.test(q)&&selection.some(r=>!r.spent_INR))return reason()
-   if(/^(draft|letter|request records|കരട്|അപേക്ഷ)/i.test(q))return draft()
-   if(/^(zero|only zero|പൂജ്യം|ചെലവ് പൂജ്യം|which of these.*zero)/i.test(q))return refine('zero')
-   if(/^(largest|highest|കൂടിയ|ഏറ്റവും)/i.test(q))return refine('largest')
-   if(/^(how much( was spent| was spent on these| in total)?|total( spent| spending)?|ആകെ( എത്ര)?|എത്ര ചെലവായി)[?.! ]*$/i.test(q)){
-    const amount=selection.reduce((s,x)=>s+x.spent_INR,0)
-    const b=add(t('Reported spent for the previous ','മുൻ പട്ടികയിലെ ')+selection.length+t(' entries · ',' എൻട്രികളുടെ രേഖപ്പെടുത്തിയ ചെലവ് · ')+money(amount)+t('. This is a sum of matches, not a ward allocation.',' . ഇത് വാർഡ് വിഹിതമല്ല.'));source(b,plan);finish(b);return
-   }
-  }
-  if(prev?.kind==='benefits'&&selection.length===1){
-   if(/^(last date|deadline|when( to apply)?|അവസാന തീയതി|എപ്പോൾ)[?.! ]*$/i.test(q))return refine('deadline')
-   if(/^(which documents|what documents( do I need)?|documents|രേഖകൾ|എന്തൊക്കെ രേഖകൾ)[?.! ]*$/i.test(q))return refine('docs')
-  }
-  }
-  if(prev?.kind==='wards'&&selection.length===1&&/^(projects|roads|issues|പദ്ധതികൾ|റോഡുകൾ|പരാതികൾ)[? ]*$/i.test(q))q=selection[0].Ward_Name+' '+q
-  }
-  const evidence_id=attached?.id
-  const language=ml?'ml':'en'
-  const turns=memory.slice()
-  if(!ai.checked&&localTurn)turns.push(localTurn)
-  if(!attached)q=residentQuery(followupQuery(D,q,turns))
-  let local
-  const refersBack=/^(?:athil|athinte|ithil|avayil|athinu|അതിൽ|ഇതിൽ|അവയിൽ|അവയിൽപ്പെട്ട|അതിന്റെ|which of|of these|what about|zero spending only|ചെലവ് പൂജ്യം മാത്രം|largest outlays|കൂടിയ അടങ്കൽ|why zero|which documents|last date|എന്തൊക്കെ രേഖകൾ|അവസാന തീയതി)/i.test(q)
-  if(!attached&&q===original&&!wardFor(D,original)&&prev?.kind==='projects'&&refersBack&&/zero|പൂജ്യ|chelavilla|ചെലവില്ല/i.test(q)){
-   const rows=selection.filter(r=>r.spent_INR===0)
-   local={kind:'projects',rows,source:plan,title:rows.length+t(' with zero recorded spending',' പദ്ധതികളിൽ ചെലവ് പൂജ്യം'),note:t('2025–26 · No official reason verified.','2025–26 · ഔദ്യോഗിക കാരണം ലഭ്യമല്ല.')}
-  }else if(!attached&&prev?.kind==='projects'&&/^(largest outlays|കൂടിയ അടങ്കൽ)/i.test(q)){
-   local={...prev,rows:[...selection].sort((a,b)=>b.outlay_INR-a.outlay_INR).slice(0,5),title:t('Largest outlays','കൂടിയ അടങ്കൽ')}
-  }else if(!attached&&q===original&&prev?.kind==='benefits'&&selection?.length===1&&refersBack){
-   q=selection[0].name+' '+q
-  }
-  try{local??=await agent.answer(q,language,evidence_id)}
-  catch{
-   connected=false;labels()
-   try{local=ask(D,q,language,evidence_id)}
-   catch{local={rows:[],title:t('Could not search the records. Please reload.','രേഖകൾ തിരയാനായില്ല. പേജ് വീണ്ടും തുറക്കുക.')}}
-  }
-  if(token!==turn)return
-  localTurn={question:original,context:q+' · '+local.kind}
-  const fast=!attached&&residentReply(D,original,q,local,language)
-  const bubble=show(local)
-  const online=endpoint&&ai.checked&&shareable(original)&&local.kind!=='suggestions'
-  if(!online&&!fast)return
-  const entry={question:original,context:[q,local.kind,local.title,...(local.rows||[]).slice(0,12).map(x=>x.project?'#'+x.project:x.Ward_Name||x.name||'')].join(' ').slice(0,220)}
-  if(online)memory.push(entry)
-  if(memory.length>5)memory.shift()
-  if(local.unmatched||local.kind==='choose')return
-  const records=document.createElement('details')
-  records.className='localRecords'
-  make(records,'summary',t('View local records','പ്രാദേശിക രേഖകൾ കാണുക')+' ('+local.rows.length+')')
-  while(bubble.firstChild)records.append(bubble.firstChild)
-  if(local.rows.length)bubble.append(records)
-  if(fast){
-   entry.answer=fast.ai.slice(0,235)
-   entry.lookup={name:'ask',arguments:{query:q}}
-   localTurn.lookup=entry.lookup
-   const prose=make(bubble,'p',fast.ai.replace(/ \[1\]$/,''),'reply')
-   bubble.prepend(prose)
-   const actions=make(bubble,'div','','nextActions')
-   if(fast.action==='complaint'){
-    const pdf=make(actions,'button',t('Prepare complaint PDF','പരാതി PDF തയ്യാറാക്കുക'))
-    pdf.dataset.complaint=''
-    pdf.dataset.lang=language
-    if(brokenLight(original))pdf.dataset.issue=t('The streetlight is not working.','സ്ട്രീറ്റ് ലൈറ്റ് കത്തുന്നില്ല.')
-    const place=wardFor(D,original)
-    if(place)pdf.dataset.place=ml?place.WardMal:place.Ward_Name
-    source(actions,fast.urls[0],'K-SMART')
-   }else if(fast.action==='member')source(actions,fast.urls[0],t('Member profile','അംഗത്തിന്റെ പേജ്'))
-   else if(fast.action==='works'){
-    action(actions,t('Request records','രേഖകൾ ചോദിക്കാം'),()=>draft(local.rows))
-    source(actions,fast.urls[0],t('View report','റിപ്പോർട്ട് കാണുക'))
-   }else if(fast.action==='ward'){
-    action(actions,t('Ward member','വാർഡ് അംഗം'),()=>send(local.rows[0].Ward_Name+' member phone number'))
-    action(actions,t('Projects','പദ്ധതികൾ'),()=>send(local.rows[0].Ward_Name+' projects'))
-    source(actions,fast.urls[0],t('Ward directory','വാർഡ് പട്ടിക'))
-   }
-   else source(actions,fast.urls[0],t('Official guide','മാർഗരേഖ'))
-   if(!['works','ward'].includes(fast.action)&&!(fast.action==='benefit'&&!local.rows[0].office?.startsWith('Kodur')))callOffice(actions)
-   if(local.rows.length)bubble.append(records)
+  const language=ml?'ml':'en',evidence_id=attached?.id
+  const online=endpoint&&ai.checked&&shareable(q)
+  let reason=''
+  if(online){
+   const bubble=add('')
    suggest.replaceChildren()
+   const state=make(bubble,'small',t('Checking records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
    anchor(bubble)
-   return
-  }
-  const preview=!/compare|versus|vs\b|താരതമ്യ/i.test(original)&&projectPreview(bubble,local)
-  if(preview){
-   bubble.prepend(preview)
-   entry.answer=preview.innerText.slice(0,235)
-   anchor(bubble)
-   // A direct list request is already answered by the on-device MCP ledger.
-   if(!attached&&simpleList(D,original))return
-  }
-  const status=make(bubble,'small',preview?t('Preparing an explanation…','വിശദീകരണം തയ്യാറാക്കുന്നു…'):t('Checking public records…','രേഖകൾ പരിശോധിക്കുന്നു…'),'thinking')
-  if(preview)preview.after(status)
-  else bubble.prepend(status)
-  anchor(bubble)
-  const initialScroll=history.scrollTop
-  const ctrl=new AbortController()
-  pending=ctrl
-  stop.hidden=false
-  const timer=setTimeout(()=>ctrl.abort(),18000)
-  const help=setTimeout(()=>{if(token===turn&&local.rows.length&&!preview&&!records.open){records.open=true;status.textContent=t('Here are the matches while I check.','പരിശോധിക്കുന്നതിനിടെ ഈ രേഖകൾ നോക്കാം.')}},3500)
-  let done=false,unverified=false,retryAfter=0
-  try{
-   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,query:original,language,evidence_id,history:turns}),signal:ctrl.signal})
-   if(response.status===429)retryAfter=Number((await response.json()).retryAfter)||60
-   const result=response.ok?await response.json():null
-   unverified=response.ok&&!result?.ai
-   if(token!==turn||!ai.checked||prev!==local||!result?.ai||!result.sources?.length)return
-   entry.lookup=result.sources[0].lookup
-   entry.answer=result.ai.slice(0,235)
-   entry.context=(q+' · '+result.sources.map(x=>x.kind+' '+x.title+' '+(x.query||'')).join(' · ')).slice(0,220)
-   status.remove()
-   if(preview)preview.remove()
-   records.remove()
-   const prose=make(bubble,'p','','reply')
-   for(const part of result.ai.split(/(\[\d+\])/)){
-    const group=result.sources[Number(part.slice(1,-1))-1]
-    if(/^\[\d+\]$/.test(part)&&group?.urls?.[0]?.startsWith('https://')){
-     const cite=make(prose,'a',part,'cite')
-     cite.href=group.urls[0];cite.target='_blank';cite.rel='noopener';cite.title=group.title
-    }else prose.append(document.createTextNode(part))
+   const ctrl=pending=new AbortController()
+   stop.hidden=false
+   const timeout=setTimeout(()=>ctrl.abort(),32000)
+   try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,query:q,language,evidence_id,history:memory}),signal:ctrl.signal})
+    if(response.status===429)reason=t('Chat limit reached.','ചാറ്റ് പരിധിയിലെത്തി.')
+    const result=response.ok?await response.json():null
+    if(token!==turn)return
+    if(result?.ai||result?.actions?.length){
+     state.remove()
+     present(bubble,result,language)
+     const doc=result.actions?.[0]
+     memory.push({question:q,answer:result.ai.slice(0,360),lookups:result.sources.map(g=>g.lookup).filter(Boolean).slice(0,5),draft:doc&&JSON.stringify(doc).slice(0,400)})
+     if(memory.length>8)memory.shift()
+     prev=null;selection=[]
+     anchor(bubble)
+     return
+    }
+   }catch{ /* The resident can still search the downloaded snapshot. */ }
+   finally{
+    clearTimeout(timeout)
+    if(pending===ctrl){pending=null;stop.hidden=true}
+    if(state.isConnected)bubble.remove()
    }
-   const office=D.civic.find(x=>x.id==='office')
-   if(office?.phone&&result.ai.replace(/[\s-]/g,'').includes(office.phone))callOffice(make(bubble,'div','','nextActions'))
-   if(result.fallback&&result.provider==='nvidia')make(bubble,'small',t('Answered by NVIDIA while Groq is rate-limited.','Groq പരിധിയിലെത്തിയതിനാൽ NVIDIA മറുപടി നൽകി.'))
-   const refs=make(bubble,'details','','sources')
-   make(refs,'summary',t('Sources','ഉറവിടങ്ങൾ')+' · '+result.sources.reduce((n,x)=>n+x.urls.length,0))
-   for(const g of result.sources){
-    make(refs,'strong','['+g.index+'] '+g.title)
-    make(refs,'small',[g.tool,g.checked].filter(Boolean).join(' · '))
-    for(const [i,url] of g.urls.entries())source(refs,url,t('Record ','രേഖ ')+(i+1)+(url.includes('#page=')?' · p. '+url.split('#page=')[1]:''))
-   }
-   if(local.rows.length)bubble.append(records)
-   done=true
-   if(Math.abs(history.scrollTop-initialScroll)<8&&!records.open)anchor(bubble)
-  }catch{}finally{
-   if(!done&&!preview&&(!unverified||token!==turn||!ai.checked||prev!==local)){
-    records.remove()
-    records.firstChild.remove()
-    bubble.append(...records.childNodes)
-   }
-   clearTimeout(help);clearTimeout(timer)
-   if(pending===ctrl){pending=null;stop.hidden=true}
-   if(token!==turn||!ai.checked||prev!==local)status.remove()
-   else if(!done&&retryAfter){
-    status.classList.remove('thinking')
-    status.textContent=t('AI limit reached. Try again in '+retryAfter+' seconds.','AI പരിധിയിലെത്തി. '+retryAfter+' സെക്കൻഡ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.')
-   }
-   else if(!done&&unverified&&preview)status.remove()
-   else if(!done&&unverified){
-    status.remove()
-    const note=make(bubble,'p',local.rows.length
-     ?t('I found some related records, but I couldn’t verify a direct answer. You can check the matches below.','ബന്ധപ്പെട്ട രേഖകൾ കിട്ടി. കൃത്യമായ മറുപടി സ്ഥിരീകരിക്കാനായില്ല. താഴെയുള്ള രേഖകൾ നോക്കാം.')
-     :t('I couldn’t verify that yet. Can you share the ward, project number or scheme name?','അത് ഉറപ്പിക്കാനായില്ല. വാർഡിന്റെ പേരോ പദ്ധതി നമ്പറോ ആനുകൂല്യത്തിന്റെ പേരോ പറയാമോ?'),'reply')
-    bubble.prepend(note)
-   }
-   else if(!done){status.classList.remove('thinking');status.textContent=t('AI unavailable · Local results shown','AI വിശദീകരണം ലഭ്യമല്ല · പ്രാദേശിക ഫലങ്ങൾ കാണിക്കുന്നു')}
+   if(token!==turn)return
+   memory.push({question:q})
+   if(memory.length>8)memory.shift()
+   reason||=t('No verified AI reply.','AI മറുപടി സ്ഥിരീകരിക്കാനായില്ല.')
+  }else if(ai.checked)reason=t('Kept on this device for privacy.','സ്വകാര്യതയ്ക്കായി ഉപകരണത്തിൽ തന്നെ തിരഞ്ഞു.')
+  const term=attached?q:followupQuery(D,q,ai.checked?memory.slice(0,-1):localTurn?[localTurn]:[])
+  let local
+  try{local=await agent.answer(term,language,evidence_id)}
+  catch{local=ask(D,term,language,evidence_id)}
+  if(token!==turn)return
+  localTurn={question:q,context:term+' · '+local.kind}
+  const bubble=show(local)
+  if(reason){
+   const note=make(bubble,'small',reason+' '+t('Local search','പ്രാദേശിക തിരയൽ'))
+   bubble.prepend(note)
+   if(online)action(bubble,t('Try again','വീണ്ടും ശ്രമിക്കുക'),()=>send(q))
   }
  }
  ai.onchange=()=>{nextTurn();forget();localStorage.setItem('ok-local',ai.checked?'0':'1');labels()}
  el('#launch').onclick=()=>{if(!prev)options();if(!panel.open)panel.showModal();input.focus()}
- el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(!prev&&!input.value)welcome()}
+ el('#alanguage').onclick=()=>{ml=!ml;labels();options();if(attached)pin();else if(history.querySelector(".intro")&&!input.value)welcome()}
  el('#wipe').onclick=welcome;el('#dismiss').onclick=()=>panel.close()
  el('#send').onclick=()=>{if(!input.readOnly){stopVoice();send(input.value)}}
  input.onkeydown=e=>{if(e.key==='Enter'&&!input.readOnly&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
- document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(attached)pin();else if(!prev&&!input.value)welcome()})
+ document.addEventListener('languagechange-ok',()=>{ml=document.documentElement.lang==='ml';labels();if(attached)pin();else if(history.querySelector(".intro")&&!input.value)welcome()})
  panel.addEventListener('click',e=>{if(e.target===panel&&!panel.closest('#chatHome')){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)panel.close()}})
  labels();welcome();agent.ready.then(tools=>{connected=['ask','followup','sulekha'].every(k=>tools.includes(k));labels()}).catch(()=>{el('#privacy').textContent='MCP unavailable'})
 }

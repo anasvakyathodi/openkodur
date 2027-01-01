@@ -514,3 +514,5 @@ body[data-page=ask] header{border-color:#edf0ee}
 #agent .suggest:empty,#chatHome #agent .suggest:empty{display:none}
 #agent .nextActions :is(a,button):hover{text-decoration:underline}
 #chatHome #agent:not(:has(.intro)) .head{min-height:44px;padding:0}
+#agent .draftBox{padding:16px;background:#f2f7f4;border:1px solid #d6e3dc;border-radius:16px;margin:12px 0}
+#agent .draftBox button{background:#105341;color:white;padding:10px 16px;border-radius:12px;min-height:44px}

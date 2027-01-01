@@ -72,12 +72,18 @@ export function complaints(D){
   if(!b)return
   selected=D.evidence.find(x=>x.id===b.dataset.complaint)
   const ml=(b.dataset.lang||document.documentElement.lang)==='ml',t=(a,b)=>ml?b:a
-  dialog.innerHTML='<form autocomplete="off"><div class="flex"><h2 id="complaintTitle">'+t('Prepare a complaint','പരാതി തയ്യാറാക്കാം')+'</h2><button type="button" class="close" aria-label="'+t('Close','അടയ്ക്കുക')+'">×</button></div><p>'+t('For the Secretary, Kodur Grama Panchayat. Keep names, phone numbers and ID numbers out of this form. Fill them in by hand.','കോഡൂർ ഗ്രാമപഞ്ചായത്ത് സെക്രട്ടറിക്ക്. പേര്, ഫോൺ, തിരിച്ചറിയൽ നമ്പർ എന്നിവ ഇവിടെ എഴുതരുത്. ആവശ്യമെങ്കിൽ പ്രിന്റിൽ പൂരിപ്പിക്കുക.')+'</p><label>'+t('Where is the issue?','എവിടെയാണ് പ്രശ്നം?')+'<input name="place" required maxlength="140" placeholder="'+t('Ward, road or landmark','വാർഡ്, റോഡ് അല്ലെങ്കിൽ സമീപസ്ഥലം')+'"></label><label>'+t('What happened?','എന്താണ് സംഭവിച്ചത്?')+'<textarea name="issue" rows="4" required maxlength="1000" placeholder="'+t('What you observed, when and how it affects people','നേരിട്ട് കണ്ട പ്രശ്നം, തീയതി, ആളുകൾക്ക് ഉണ്ടാകുന്ന ബുദ്ധിമുട്ട്')+'"></textarea></label><label>'+t('What action do you want?','എന്ത് നടപടി വേണം?')+'<textarea name="action" rows="3" required maxlength="500"></textarea></label><div class="ref"></div><p>'+t('Review before downloading. Take the PDF to an Akshaya centre and ask for help filing. Confirm the service and fee first. Keep your receipt.','വായിച്ചുറപ്പിച്ച് PDF അക്ഷയ കേന്ദ്രത്തിൽ കൊണ്ടുപോകുക. സേവനവും നിരക്കും ആദ്യം ചോദിക്കുക. സമർപ്പിച്ച ശേഷം രസീത് വാങ്ങുക.')+'</p><button class="phone" type="submit">'+t('Download draft PDF','കരട് PDF ഡൗൺലോഡ് ചെയ്യുക')+'</button><div role="status"></div><div class="actions"><a href="https://akshaya.kerala.gov.in/districts/10/malappuram" target="_blank" rel="noopener">'+t('Find an Akshaya centre','അക്ഷയ കേന്ദ്രം കണ്ടെത്തുക')+' ↗</a><a href="https://ksmart.lsgkerala.gov.in/" target="_blank" rel="noopener">K-SMART ↗</a></div></form>'
+  const kind=['records','application'].includes(b.dataset.type)?b.dataset.type:'complaint'
+  const title=kind==='records'?t('Records request','രേഖകൾക്കുള്ള അപേക്ഷ'):kind==='application'?t('Application','അപേക്ഷ'):t('Complaint','പരാതി')
+  dialog.innerHTML='<form autocomplete="off"><div class="flex"><h2 id="complaintTitle">'+title+'</h2><button type="button" class="close" aria-label="'+t('Close','അടയ്ക്കുക')+'">×</button></div><p>'+t('For the Secretary, Kodur Grama Panchayat. Keep names, phone numbers and ID numbers out of this form. Fill them in by hand.','കോഡൂർ ഗ്രാമപഞ്ചായത്ത് സെക്രട്ടറിക്ക്. പേര്, ഫോൺ, തിരിച്ചറിയൽ നമ്പർ എന്നിവ ഇവിടെ എഴുതരുത്. ആവശ്യമെങ്കിൽ പ്രിന്റിൽ പൂരിപ്പിക്കുക.')+'</p><label>'+t('Location','സ്ഥലം')+'<input name="place" required maxlength="140" placeholder="'+t('Ward, road or landmark','വാർഡ്, റോഡ് അല്ലെങ്കിൽ സമീപസ്ഥലം')+'"></label><label>'+title+'<textarea name="issue" rows="4" required maxlength="1000" placeholder="'+t('What you observed, when and how it affects people','നേരിട്ട് കണ്ട പ്രശ്നം, തീയതി, ആളുകൾക്ക് ഉണ്ടാകുന്ന ബുദ്ധിമുട്ട്')+'"></textarea></label><label>'+t('What action do you want?','എന്ത് നടപടി വേണം?')+'<textarea name="action" rows="3" required maxlength="500"></textarea></label><div class="ref"></div><p>'+t('Review before downloading. Take the PDF to an Akshaya centre and ask for help filing. Confirm the service and fee first. Keep your receipt.','വായിച്ചുറപ്പിച്ച് PDF അക്ഷയ കേന്ദ്രത്തിൽ കൊണ്ടുപോകുക. സേവനവും നിരക്കും ആദ്യം ചോദിക്കുക. സമർപ്പിച്ച ശേഷം രസീത് വാങ്ങുക.')+'</p><button class="phone" type="submit">'+t('Download draft PDF','കരട് PDF ഡൗൺലോഡ് ചെയ്യുക')+'</button><div role="status"></div><div class="actions"><a href="https://akshaya.kerala.gov.in/districts/10/malappuram" target="_blank" rel="noopener">'+t('Find an Akshaya centre','അക്ഷയ കേന്ദ്രം കണ്ടെത്തുക')+' ↗</a><a href="https://ksmart.lsgkerala.gov.in/" target="_blank" rel="noopener">K-SMART ↗</a></div></form>'
   const f=dialog.querySelector('form'),field=k=>f.elements.namedItem(k),message=f.querySelector('[role=status]')
+  if(kind!=='complaint'){
+   field('issue').placeholder=''
+   f.querySelector('.ref + p').textContent=t('Review the draft and confirm the correct office and filing requirements.','കരട് പരിശോധിച്ച് ബന്ധപ്പെട്ട ഓഫീസും സമർപ്പിക്കേണ്ട രീതിയും ഉറപ്പാക്കുക.')
+  }
   f.querySelector('.close').onclick=()=>dialog.close()
   field('place').value=selected?.area||b.dataset.place||''
   field('issue').value=b.dataset.issue||''
-  field('action').value=t('Please inspect the location, take appropriate action and provide a written update.','സ്ഥലം പരിശോധിച്ച് ഉചിതമായ നടപടി സ്വീകരിക്കാനും വിവരം രേഖാമൂലം അറിയിക്കാനും അപേക്ഷിക്കുന്നു.')
+  field('action').value=b.dataset.request||t('Please inspect the location, take appropriate action and provide a written update.','സ്ഥലം പരിശോധിച്ച് ഉചിതമായ നടപടി സ്വീകരിക്കാനും വിവരം രേഖാമൂലം അറിയിക്കാനും അപേക്ഷിക്കുന്നു.')
   const reference=selected?[selected.area,selected.date,selected.evidence,t(selected.finding,selected.ml),selected.source].join(' · '):''
   if(reference)f.querySelector('.ref').textContent=t('Attached reference · ','അനുബന്ധ രേഖ · ')+reference
   f.onsubmit=async event=>{
@@ -85,13 +91,13 @@ export function complaints(D){
    const data=['place','issue','action'].map(k=>field(k).value.trim())
    if(data.some(x=>!x)){message.textContent=t('Complete all three fields.','മൂന്ന് ഭാഗങ്ങളും പൂരിപ്പിക്കുക.');return}
    const submit=f.querySelector('[type=submit]');submit.disabled=true
-   const blocks=[[t('To the Secretary, Kodur Grama Panchayat, Malappuram','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്, മലപ്പുറം'),true,36],[t('Location','സ്ഥലം'),true],[data[0]],[t('Complaint','പരാതി'),true],[data[1]],[t('Requested action','ആവശ്യപ്പെടുന്ന നടപടി'),true],[data[2]]]
+   const blocks=[[t('To the Secretary, Kodur Grama Panchayat, Malappuram','സെക്രട്ടറി, കോഡൂർ ഗ്രാമപഞ്ചായത്ത്, മലപ്പുറം'),true,36],[t('Location','സ്ഥലം'),true],[data[0]],[title,true],[data[1]],[t('Requested action','ആവശ്യപ്പെടുന്ന നടപടി'),true],[data[2]]]
    if(reference)blocks.push([t('Public record for verification','പരിശോധനയ്ക്കുള്ള പൊതുരേഖ'),true],[reference,false,25])
    blocks.push([t('Name and contact','പേരും ബന്ധപ്പെടാനുള്ള വിവരവും')+'  ______________________________'],[t('Date and signature','തീയതിയും ഒപ്പും')+'  ______________________________'])
    try{
     const blob=await create(blocks,t)
     if(!dialog.open||!f.isConnected)return
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Kodur-complaint-'+(ml?'ML':'EN')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Kodur-'+kind+'-'+(ml?'ML':'EN')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
     message.textContent=t('Draft ready. Nothing has been submitted.','കരട് തയ്യാർ. പരാതി സമർപ്പിച്ചിട്ടില്ല.')
    }catch{message.textContent=t('Could not create PDF. Please retry.','PDF തയ്യാറാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.')}
    finally{submit.disabled=false}
