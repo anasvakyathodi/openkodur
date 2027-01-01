@@ -37,6 +37,9 @@ try{
  assert.equal(joined.calculations[0].result,1454)
  assert.deepEqual(joined.tools,['wards','wards','calculate'])
  assert.equal(joined.task,'Combined male voters')
+ const implicit=await run('Palakkal too',[{operation:'sum',calls:[]},'1454 [3]'],[{question:'Male voters in Ummathur'}])
+ assert.equal(implicit.calculations[0].result,1454)
+ assert.equal(implicit.calculations.length,1)
  for(const [field,wards] of [['electors',[5,18]],['roll_m',[5,12]]]){
   const invalid=await run('add both',[{calls:[tool('calculate',{operation:'sum',field,wards})]}],[{question:'male voters in Ummathur and Palakkal'}])
   assert.equal(invalid,null)
