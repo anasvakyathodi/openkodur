@@ -1,5 +1,5 @@
 export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities'];
-export const sec='https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
+export const sec='https://www.sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
 const topics=[

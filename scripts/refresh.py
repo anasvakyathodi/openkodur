@@ -59,7 +59,13 @@ def main():
  def task(pair):
   k,u=pair;v=st['checks'].get(k,{});v.update(url=u,attempt=stamp)
   try:
-   raw=fetch(u);data=raw;docs=[]
+   try:raw=fetch(u)
+   except OSError:
+    if k!='Ward roll':raise
+    u=u.replace('https://sec.','https://www.sec.')
+    raw=fetch(u)
+    v['url']=u
+   data=raw;docs=[]
    if k=='Ward roll':data=str(roll(raw)).encode()
    elif k=='Plan ledger':update_projects(raw,st)
    elif k in ['District notices','District jobs']:
