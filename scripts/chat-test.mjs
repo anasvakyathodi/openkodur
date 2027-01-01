@@ -11,13 +11,24 @@ try{
   let requests=0,release
   page.on('pageerror',e=>errors.push(e.message))
   page.setDefaultTimeout(10000)
-  await page.addInitScript(()=>localStorage.setItem('ok-lang','ml'))
+  if(width===360){
+   await page.route('**/data/wards.json',async route=>{
+    await new Promise(resolve=>{release=resolve})
+    await route.continue()
+   })
+  }else await page.addInitScript(()=>localStorage.setItem('ok-lang','ml'))
   await page.route('**/ask',async route=>{
    requests++
    if(requests===2)await new Promise(resolve=>{release=resolve})
    await route.abort()
   })
-  await page.goto(process.argv[2]||'http://localhost:8341/')
+  const waiting=page.waitForRequest('**/data/wards.json')
+  await page.goto(process.argv[2]||'http://localhost:8341/',{waitUntil:'domcontentloaded'})
+  await waiting
+  if(width===360){
+   await page.click('#language')
+   release()
+  }
   await page.check('#useAI')
   async function send(q,expected){
    await page.fill('#message',q)

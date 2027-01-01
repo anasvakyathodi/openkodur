@@ -189,5 +189,12 @@ function renderPage(){
  function filter(){let q=$('#filter').value.trim().toLowerCase(),a=D[id].filter(x=>(id==='projects'?(!$('#zero').checked||!x.spent_INR)&&(x.short_label.toLowerCase().includes(q.replace('വലിയാട്','valiyad'))||String(x.project)===q):Object.values(x).join(' ').toLowerCase().includes(q)));out.innerHTML=a.length?render(id,a):'<p>'+t('No matches in this list.','ഈ പട്ടികയിൽ ഫലങ്ങൾ ലഭ്യമല്ല.')+'</p>'}
  $('#filter').oninput=filter;if($('#zero'))$('#zero').onchange=filter;filter()
 }
-document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en');page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-'+(rows[0]?.year||'2025-26')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q)answer(b.dataset.q);if(b.id==='reset'){question='';page()}if(b.id==='language'){ml=!ml;localStorage.setItem('ok-lang',ml?'ml':'en')
+ if(!$('#launch')){
+  document.documentElement.lang=ml?'ml':'en'
+  b.textContent=t('മലയാളം','English')
+  out.textContent=t('Loading records…','രേഖകൾ ലോഡ് ചെയ്യുന്നു…')
+  return
+ }
+ page();document.dispatchEvent(new Event('languagechange-ok'))}if(b.id==='export'){const a=document.createElement('a');a.download='kodur-'+(rows[0]?.year||'2025-26')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}}
 try{await Promise.all(names.map(async k=>{const r=await fetch('data/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);D[k]=await r.json()}));mount(D);complaints(D);window.onhashchange=()=>{page();window.scrollTo(0,0)};page()}catch(e){console.error(e);out.innerHTML='<p>Could not load records. രേഖകൾ ലഭിച്ചില്ല.</p><button id=retry>Retry · വീണ്ടും ശ്രമിക്കുക</button>';$('#retry').onclick=()=>location.reload()}
