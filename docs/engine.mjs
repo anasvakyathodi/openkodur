@@ -30,7 +30,12 @@ export function ask(D,input,lang='auto'){
  }
  if(/(?:what|which|tell|list).*benefit|ആനുകൂല്യ/.test(q)&&!/(?:pension|പെൻഷ|വിധവ|വിധവാ)/.test(q))return result(t('Benefit guides','ആനുകൂല്യങ്ങൾ'),t('Verify current intake with each office.','ഓഫീസിൽ അപേക്ഷാ തീയതി ഉറപ്പാക്കുക.'),'benefits',D.benefits)
  
- if(/state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>k!=='pension'&&q.includes(k)));
+ if(/president|പ്രസിഡ/.test(q)){
+ const x=D.wards.find(x=>/vice|വൈസ്/.test(q)?x.member_role.includes('Vice President'):x.member_role.endsWith(' President'))
+ return result(x.member_role,t('Kodur Grama Panchayat','കോഡൂർ ഗ്രാമപഞ്ചായത്ത്'),'wards',[x],gp+'members-list')
+ }
+ if(/how many wards|list wards|all wards|എത്ര വാർഡ|എല്ലാ വാർഡ/.test(q)&&!/project|spend|പദ്ധതി/.test(q))return result(D.wards.length+t(' wards',' വാർഡുകൾ'),t('Current electoral wards','നിലവിലെ വാർഡുകൾ'),'wards',D.wards,sec);
+ if(/state plans|district plans|state schemes|district schemes|സംസ്ഥാന പദ്ധതി|ജില്ലാ പദ്ധതി|malappuram schemes|life mission|ലൈഫ് മിഷൻ|kasp/i.test(q))return result(t('Wider programmes','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ'),t('Local eligibility requires confirmation.','പ്രാദേശിക ലഭ്യത ഉറപ്പാക്കുക.'),'programmes',D.programmes); const b=D.benefits.filter(x=>x.keywords.split(' ').some(k=>k!=='pension'&&q.includes(k)));
  if(/benefit|pension|eligib|deadline|documents|schemes|apply|അപേക്ഷ|രേഖകൾ|പെൻഷ|പെന്‍ഷ|സഹായം|ആനുകൂല്യ|അവസാന തീയതി|വേതനം|penshan|pension|unemployment|widow|വിധവ/.test(q)){
   let a=b.length?b:/pension|പെൻഷ|പെന്‍ഷ/.test(q)?D.benefits.slice(0,5):D.benefits;
   if(/വിവാഹസഹായ|marriage|wedding|കല്യാണ/.test(q))a=D.benefits.slice(-1);
@@ -47,7 +52,7 @@ export function ask(D,input,lang='auto'){
  if(no&&!w)w=old?(no===10?D.wards[12]:no===8?D.wards[9]:null):D.wards[no-1];
  if(wn&&!w)return unavailable();
  if(w&&no&&no!==w.WardNumber&&!(no===10&&w.WardNumber===13)&&!(no===8&&w.WardNumber===10))return unavailable();
- if(!w&&/ward|വാർഡ/.test(q)&&!wn&&!/all wards|എല്ലാ വാർഡ/.test(q))return unavailable();
+ if(!w&&!/my ward|എന്റെ വാർഡ/.test(q)&&/ward|വാർഡ/.test(q)&&!wn&&!/all wards|എല്ലാ വാർഡ/.test(q))return unavailable();
  const loc=w?(ml?w.WardMal:w.Ward_Name):'';
  const hint=w?.WardNumber===13?t('Valiyad is Ward 13 today and was Ward 10 in 2020. ','വലിയാട് ഇപ്പോൾ വാർഡ് 13, 2020ൽ വാർഡ് 10. '):'';
  const topic=topics.find(x=>new RegExp(x[1]).test(q)), rx=topic?new RegExp(topic[2],'i'):null;
@@ -65,11 +70,13 @@ export function ask(D,input,lang='auto'){
  if(w&&!num&&!ev&&!zero&&(!topic&&!spending||/member|മെമ്പർ|അംഗം|പ്രതിനിധി|വോട്ട|elector|voter|വാർഡ് നമ്പർ|ward number/.test(q)))return result(loc+' · '+t('Ward ','വാർഡ് ')+w.WardNumber,hint+((/member|മെമ്പ|അംഗം|പ്രതിനിധി/.test(q))?w.member_role:fmt(w.electors)+t(' registered electors.',' വോട്ടർമാർ.')),'wards',[w],sec);
  if(/വോട്ട|elector|voter/.test(q)&&!w)return result(fmt(D.wards.reduce((s,x)=>s+x.electors,0))+t(' registered electors',' വോട്ടർമാർ'),t('Kodur · 23 wards','കോഡൂർ · 23 വാർഡുകൾ'),'wards',D.wards,sec);
  if(/near|place|അടുത്ത|സമീപ|bus stop|ബസ്|എവിടെ|where is|location/.test(q)&&!num&&!ev){
- const a=D.places.filter(x=>(!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name)));
- return result(a.length+t(' mapped places',' സ്ഥലങ്ങൾ'),t('Straight-line metres from the Valiyad pin. Coverage is incomplete.','വലിയാട് പിൻ മുതൽ നേർരേഖാ ദൂരം. പട്ടിക അപൂർണം.'),'places',a,'https://www.openstreetmap.org/copyright')}
+ const near=w?.WardNumber===13&&/near|അടുത്ത|സമീപ/.test(q)
+ const a=D.places.filter(x=>(near?x.pin_m<=1000:!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name))).sort((a,b)=>a.pin_m-b.pin_m);
+ return result(a.length+t(' mapped places',' സ്ഥലങ്ങൾ'),(near?t('Within 1 km, including nearby wards. ','ഒരു കിലോമീറ്ററിനുള്ളിൽ, സമീപ വാർഡുകൾ ഉൾപ്പെടെ. '):'')+t('Straight-line metres from the Valiyad pin. Coverage is incomplete.','വലിയാട് പിൻ മുതൽ നേർരേഖാ ദൂരം. പട്ടിക അപൂർണം.'),'places',a,'https://www.openstreetmap.org/copyright')}
  let match=x=>!w||new RegExp('\\b'+w.Ward_Name+'\\b','i').test(x);
  if(ev){let a=D.evidence.filter(x=>match(x.area)&&(!rx||rx.test(x.finding+' '+x.ml)));return result(a.length+t(' dated records',' രേഖകൾ'),t('Check dates and current status. These are selected reports.','തീയതിയും ഇപ്പോഴത്തെ സ്ഥിതിയും പരിശോധിക്കുക. തിരഞ്ഞെടുത്ത റിപ്പോർട്ടുകൾ മാത്രം.'),'evidence',a)}
  if(!topic&&!spending&&!zero&&!num&&!w)return unavailable();
+ if(/budget|ബജറ്റ്/.test(q)&&!w&&!num&&!/2025/.test(q))return result(t('2026–27 budget','2026–27 ബജറ്റ്'),t('Estimates only.','പ്രതീക്ഷിത തുക മാത്രം.'),'evidence',D.evidence.filter(x=>x.date==='2026–27'));
  if(!w&&!num&&!zero&&spending&&!topic&&!/kodur|കോഡൂ|panchayat|മൊത്ത|എത്ര|total|all projects|^projects?$|plan expenditure|2025|എല്ലാ/.test(q))return unavailable();
  if(/contractor|corrupt|അഴിമതി|കരാറുകാര|completed|പൂർത്തിയായ|\bpending|stolen/.test(q))return unavailable();
  let a=D.projects.filter(p=>num?p.project===Number(num[1]||num[2]):match(p.short_label)&&(!rx||rx.test(p.short_label))&&(!zero||!p.spent_INR));

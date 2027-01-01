@@ -10,7 +10,14 @@ async function load(){
  await Promise.all(names.map(async n=>{
   const path='data/'+n+'.json'
   if(process.env.OPENKODUR_LOCAL==='1')d[n]=JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'))
-  else {const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Source unavailable');d[n]=await r.json()}
+  else {
+   for(let i=0;i<2;i++)try{
+    const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)})
+    if(!r.ok)throw Error('Source unavailable')
+    d[n]=await r.json()
+    break
+   }catch(e){if(i)throw e}
+  }
  }))
  cache=d;until=Date.now()+300000;return d
 }
@@ -34,7 +41,7 @@ export async function handle(m,get=load){
  return ok({content:[{type:'text',text:JSON.stringify(res)}]})
  }catch(e){console.error(e.cause?.message||e.message);return ok({isError:true,content:[{type:'text',text:'Could not read the published records. Retry later.'}]})}
 }
-if(typeof process!=='undefined'&&process.argv[1]&&process.argv[1].endsWith('openkodur.mjs')){
+if(typeof process!=='undefined'&&process.argv?.[1]&&/openkodur(?:\.mjs)?$/.test(process.argv[1])){
  for await(const line of createInterface({input:process.stdin})){
   try{const r=await handle(JSON.parse(line));if(r)console.log(JSON.stringify(r))}
   catch{console.log(JSON.stringify({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}}))}
