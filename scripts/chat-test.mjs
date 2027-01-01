@@ -21,7 +21,7 @@ try{
   await page.route('**/ask',async route=>{
    turns.push(route.request().postDataJSON())
    requests++
-   if(requests===1)return route.fulfill({json:{ai:'വലിയാട്ടിൽ 10 പദ്ധതികൾ [1]',sources:[{index:1,title:'Projects',tool:'ask',urls:['https://example.org/plan']}]}})
+   if(requests===1)return route.fulfill({json:{provider:'nvidia',fallback:'groq_rate_limit',ai:'വലിയാട്ടിൽ 10 പദ്ധതികൾ [1]',sources:[{index:1,title:'Projects',tool:'ask',urls:['https://example.org/plan']}]}})
    if(requests===4)await new Promise(resolve=>{release=resolve})
    await route.abort()
   })
@@ -34,6 +34,7 @@ try{
   }
   await page.waitForSelector('#useAI')
   assert(await page.isChecked('#useAI'))
+  assert.match(await page.innerText('#privacy'),/Groq.*NVIDIA/)
   async function send(q,expected){
    await page.fill('#message',q)
    await page.click('#send')
@@ -53,6 +54,8 @@ try{
   await send('valiyad enthokke project vannu','10 പദ്ധതികൾ')
   await page.waitForSelector('.reply .cite')
   assert.equal(requests,1)
+  assert.equal(turns[0].provider,'auto')
+  await page.locator('.answer').getByText(/Groq.*NVIDIA/).waitFor()
   await page.click('.localRecords summary')
   assert(await page.locator('.answer .record a[href^="https://"]').count())
   await page.click('.localRecords > button:last-child')

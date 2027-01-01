@@ -5,8 +5,9 @@ import {ask,simpleList,wardFor,followupQuery,money,plan,gp,civicView,sec,station
 export function mount(D){
  const agent=connect(D)
  const endpoint=document.querySelector('meta[name=ai-endpoint]')?.content
- const provider=new URLSearchParams(location.search).get("provider")==="groq"?"groq":"nvidia"
- const vendor=provider==="groq"?"Groq":"NVIDIA"
+ const requested=new URLSearchParams(location.search).get('provider')
+ const provider=['groq','nvidia'].includes(requested)?requested:'auto'
+ const vendor=provider==='auto'?'Groq / NVIDIA':provider==='groq'?'Groq':'NVIDIA'
  const ai=document.createElement('input')
  ai.type='checkbox'
  ai.id='useAI'
@@ -93,7 +94,9 @@ export function mount(D){
   el('#send').setAttribute('aria-label',t('Send','ചോദിക്കുക'))
   caption.textContent=ai.checked?t('AI on','AI ഓൺ'):t('Local only','ലോക്കൽ മാത്രം')
   ai.setAttribute('aria-label',t('Use '+vendor+' AI',vendor+' AI ഉപയോഗിക്കുക'))
-  el('#privacy').textContent=ai.checked?t(vendor+' receives your question and recent chat. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും '+vendor+' ലേക്ക് അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):t('Text search stays on this device.','ചോദ്യങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.')
+  el('#privacy').textContent=ai.checked&&provider==='auto'?
+   t('Your question and recent chat go to Groq, or NVIDIA if Groq is rate-limited. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും Groq-ലേക്ക് അയയ്ക്കും. പരിധി എത്തിയാൽ NVIDIA-യിലേക്കും അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):
+   ai.checked?t(vendor+' receives your question and recent chat. Leave out personal details.','ചോദ്യവും സമീപകാല ചാറ്റും '+vendor+' ലേക്ക് അയയ്ക്കും. വ്യക്തിവിവരങ്ങൾ ഒഴിവാക്കുക.'):t('Text search stays on this device.','ചോദ്യങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.')
 
  }
  function options(){
@@ -423,6 +426,7 @@ export function mount(D){
      cite.href=group.urls[0];cite.target='_blank';cite.rel='noopener';cite.title=group.title
     }else prose.append(document.createTextNode(part))
    }
+   if(result.fallback&&result.provider==='nvidia')make(bubble,'small',t('Answered by NVIDIA while Groq is rate-limited.','Groq പരിധിയിലെത്തിയതിനാൽ NVIDIA മറുപടി നൽകി.'))
    const refs=make(bubble,'details','','sources')
    make(refs,'summary',t('Sources','ഉറവിടങ്ങൾ')+' · '+result.sources.reduce((n,x)=>n+x.urls.length,0))
    for(const g of result.sources){

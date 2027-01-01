@@ -29,7 +29,10 @@ export default {async fetch(req,env={}){
   if(!m||Array.isArray(m)||typeof m!=='object')return Response.json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Invalid request'}},{status:400,headers})
   const get=env.localLoad||load
   if(u.pathname==='/ask'){
-   if(!origin||!(m.provider==='groq'?env.GROQ_API_KEY:env.NVIDIA_API_KEY)||!env.AI_LIMIT)return new Response(null,{status:503,headers})
+   const mode=m.provider??'auto'
+   if(!['auto','groq','nvidia'].includes(mode))return new Response(null,{status:400,headers})
+   const configured=mode==='auto'?(env.GROQ_API_KEY||env.NVIDIA_API_KEY):mode==='groq'?env.GROQ_API_KEY:env.NVIDIA_API_KEY
+   if(!origin||!configured||!env.AI_LIMIT)return new Response(null,{status:503,headers})
    const {success}=await env.AI_LIMIT.limit({key:req.headers.get('CF-Connecting-IP')||'local'})
    if(!success)return Response.json({retryAfter:60},{status:429,headers:{...headers,'Retry-After':'60'}})
    if(typeof m.query!=='string'||m.query.length>240)return new Response(null,{status:400,headers})

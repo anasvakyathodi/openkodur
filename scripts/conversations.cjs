@@ -24,10 +24,11 @@ const cases=[
 ['services','school code 18458 ethu school aanu?','athinte UDISE number parayamo?'],
 ['quality','OpenKodur data quality check il ethra labels parishodhichu?','athil prashnangal undo?']
 ]
-const provider=process.env.PROVIDER||'nvidia'
-if(!['groq','nvidia'].includes(provider))throw Error('Unknown provider')
+const provider=process.env.PROVIDER||'auto'
+if(!['auto','groq','nvidia'].includes(provider))throw Error('Unknown provider')
 const url=new URL(process.env.CHAT_URL||'https://anasvakyathodi.github.io/openkodur/')
-url.searchParams.set('provider',provider)
+if(provider==='auto')url.searchParams.delete('provider')
+else url.searchParams.set('provider',provider)
 let slot=0
 async function conversation(b,[target,...questions]){
  const p=await b.newPage({viewport:{width:390,height:844}})
@@ -36,11 +37,11 @@ async function conversation(b,[target,...questions]){
   await p.goto(url.href)
   await p.waitForSelector('#message')
   const privacy=await p.innerText('#privacy')
-  if(!privacy.toLowerCase().includes(provider))throw Error('Wrong provider notice')
+  if(!(provider==='auto'?['groq','nvidia']:[provider]).every(x=>privacy.toLowerCase().includes(x)))throw Error('Wrong provider notice')
   for(const [i,q] of questions.entries()){
    await p.fill('#message',q)
    const start=Math.max(Date.now(),slot)
-   slot=start+(provider==='groq'?12500:8200)
+   slot=start+(provider==='nvidia'?8200:12500)
    await p.waitForTimeout(Math.max(0,start-Date.now()))
    let response,body
    const capture=r=>{
@@ -57,7 +58,7 @@ async function conversation(b,[target,...questions]){
    const data=await body
    const shown=await p.locator('.history .answer').nth(i).innerText()
    const req=response?.request().postDataJSON()
-   console.log(JSON.stringify({target,q,turn:i+1,provider:req?.provider||'nvidia',model:data?.model,status:response?.status(),history:req?.history.length,tools:data?.tools,refs:data?.sources,ai:data?.ai,shown,ms:Date.now()-start}))
+   console.log(JSON.stringify({target,q,turn:i+1,mode:req?.provider,provider:data?.provider,fallback:data?.fallback,model:data?.model,status:response?.status(),history:req?.history.length,tools:data?.tools,refs:data?.sources,ai:data?.ai,shown,ms:Date.now()-start}))
   }
  }finally{await p.close()}
 }

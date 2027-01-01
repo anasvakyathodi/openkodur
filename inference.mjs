@@ -4,6 +4,8 @@ import {projectIntent,entityIntent} from './project-intent.mjs'
 import {handle} from './docs/openkodur.mjs'
 const nvidiaModel='qwen/qwen4-35b-a3b'
 const groqModel='openai/gpt-oss-120b'
+// Best-effort cooldown per Worker environment. No resident input is cached.
+const groqResume=new WeakMap()
 const endpoint='https://integrate.api.nvidia.com/v1/chat/completions'
 async function generate(env,model,system,user,limit,signal){
  const groq=model===groqModel
@@ -15,7 +17,8 @@ async function generate(env,model,system,user,limit,signal){
   body:JSON.stringify({model,messages:[{role:'system',content:system},{role:'user',content:JSON.stringify(user)}],
    temperature:0.1,stream:false,...options})})
  if(response.status===429){
-  const seconds=Math.ceil(Number(response.headers.get('retry-after')))
+  const raw=response.headers.get('retry-after')
+  const seconds=Math.ceil(Number.isFinite(Number(raw))?Number(raw):(Date.parse(raw)-Date.now())/1000)
   throw Object.assign(Error('Provider limit'),{retryAfter:seconds>0&&Number.isFinite(seconds)?seconds:60})
  }
  if(!response.ok)throw Error('Model unavailable')
@@ -87,8 +90,23 @@ export async function answerAI(m,env,load){
  }
  const history=(Array.isArray(m.history)?m.history:[]).slice(-5).filter(x=>x&&clean(x.question)).map(x=>({question:x.question,lookup:safeLookup(x.lookup),answer:clean(x.answer)?x.answer:undefined,context:clean(x.context)?x.context:undefined}))
  const signal=AbortSignal.timeout(48000)
- const model=m.provider==='groq'?groqModel:nvidiaModel
- const generateTurn=(system,data,limit)=>generate(env,model,system,data,limit,signal)
+ const auto=!m.provider||m.provider==='auto'
+ const canSwitch=auto&&!!env.NVIDIA_API_KEY
+ const cooling=canSwitch&&!!env.GROQ_API_KEY&&groqResume.get(env)>Date.now()
+ let model=m.provider==='groq'||(auto&&env.GROQ_API_KEY&&!cooling)?groqModel:nvidiaModel
+ let fallback=cooling?'groq_cooldown':undefined
+ // Retry the interrupted model call, not the turn. The planner, tools, evidence,
+ // conversation and original deadline all stay in this request.
+ async function generateTurn(system,data,limit){
+  try{return await generate(env,model,system,data,limit,signal)}
+  catch(e){
+   if(model!==groqModel||!e.retryAfter||!canSwitch||signal.aborted)throw e
+   groqResume.set(env,Math.max(groqResume.get(env)||0,Date.now()+e.retryAfter*1000))
+   model=nvidiaModel
+   fallback='groq_rate_limit'
+   return generate(env,model,system,data,limit,signal)
+  }
+ }
  let id=0
  const rpc=async(method,params={})=>(await handle({jsonrpc:'2.0',id:++id,method,params},load)).result
  const tools=(await rpc('tools/list')).tools.filter(t=>t.annotations?.readOnlyHint===true)
@@ -180,11 +198,11 @@ export async function answerAI(m,env,load){
  if(!valid(text,groups,language)||/\bNONE\b/.test(text)){
   const summary=recordSummary(groups,language,query)
   if(summary)return {ai:summary,model:'OpenKodur',sources,tools:sources.map(s=>s.tool)}
-  const retry=await generateTurn(rules+' '+format+' Use a single short sentence ending in [1]. Only repeat exact numbers in evidence 1. No extra details.',{question:query,resolved,evidence:groups.slice(0,1)},300).catch(optionalModelStep)
+  const retry=await generateTurn(rules+' '+format+' Use a single short sentence ending in [1]. Only repeat exact numbers in evidence 1. No extra details.',{...conversation,evidence:groups.slice(0,1)},300).catch(optionalModelStep)
   if(!retry||!valid(retry,groups.slice(0,1),language)||/\bNONE\b/.test(retry))return null
   text=normalize(retry)
  }
- return {ai:text,model,sources,tools:[...new Set(sources.map(x=>x.tool))]}
+ return {ai:text,model,provider:model===groqModel?'groq':'nvidia',fallback,sources,tools:[...new Set(sources.map(x=>x.tool))]}
 }
 
 // For a single zero ledger row, never let missing contract fields turn into a
