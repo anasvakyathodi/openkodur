@@ -69,7 +69,8 @@
    "changed": "2027-01-01T16:43+05:30",
    "hash": "3f7d9cfce79fa5828d5bca0207898ec9f1eaa811b17f556791ba6cbd95fb4d9d",
    "checked": "2027-01-01T16:43+05:30",
-   "documents": []
+   "documents": [],
+   "error": "Check failed • URLError"
   },
   "Plan ledger": {
    "url": "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf",
