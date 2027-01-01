@@ -20,6 +20,7 @@ function render(kind,a){
  if(kind==='projects')return projects(a)
  if(kind==='choose')return a.map(x=>btn(ml?x.WardMal:x.Ward_Name)).join(' ')
  return grid(a.map(x=>{
+ if(kind==='priorities')return card(t(x.scope,x.scope==='Kodur'?'കോഡൂർ':'വലിയാട്')+' · '+x.reviewed,t(x.name,x.ml),'<p>'+esc(t(x.analysis,x.analysis_ml))+'</p>'+x.sources.map((url,i)=>link(url,t('Source ','രേഖ ')+(i+1))).join(' · ')+(x.projects_2026_27.length?'<details><summary>'+t('Related 2026–27 projects','ബന്ധപ്പെട്ട 2026–27 പദ്ധതികൾ')+'</summary>'+x.projects_2026_27.map(id=>D.sulekha.find(m=>m.year==='2026-2027'&&m.project===id)).filter(Boolean).map(m=>'<p>'+link(m.source,'#'+m.project+' · '+m.title)+'<br>'+totals(m,t)+'</p>').join('')+'</details>':''))
  if(kind==='followup')return card('2025–26 #'+x.project+' · '+label(x,t),x.short_label,lines(x,t).map(line=>'<p>'+esc(line)+'</p>').join('')+link(x.source,'PDF · '+x.page)+' · '+link(portal,'Sulekha · 2025–26 p. '+x.old_page)+x.links.map((url,i)=>' · '+link(url,t('Tender ','ടെൻഡർ ')+(i+1))).join(''))
  if(kind==='sulekha')return card(x.year+' #'+x.project,x.title,'<p>'+totals(x,t)+'</p>'+link(x.source,'Sulekha · '+x.page))
  if(kind==='benefits'){
@@ -41,9 +42,9 @@ function answer(q){
 }
 function page(){
  if(map){map.remove();map=null}
- const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
+ const tabs={ask:t('Ask','ചോദിക്കാം'),benefits:t('Benefits','ആനുകൂല്യങ്ങൾ'),projects:t('Projects','പദ്ധതികൾ'),priorities:t('Priorities','മുൻഗണനകൾ'),followup:t('Zero spending','പൂജ്യം ചെലവ്'),wards:t('Ward map','വാർഡ് ഭൂപടം'),evidence:t('Issues','പ്രശ്നങ്ങൾ'),programmes:t('State & district','സംസ്ഥാനവും ജില്ലയും'),data:t('Open data','തുറന്ന ഡാറ്റ')}
  let id=location.hash.slice(1);if(!Object.hasOwn(tabs,id))id='ask'
- document.body.classList.toggle('tracking',id==='followup')
+ document.body.classList.toggle('tracking',id==='followup'||id==='priorities')
  document.documentElement.lang=ml?'ml':'en'
  $('#language').textContent=ml?'English':'മലയാളം'
  $('.brand').setAttribute('data-tag',t('Independent','സ്വതന്ത്രം'))
@@ -56,6 +57,11 @@ function page(){
  $('footer').innerHTML='<hr><p>'+t('Independent civic project · No government affiliation. Do not enter personal details. Questions are processed in this browser.','സ്വതന്ത്ര പൗരസംരംഭം · സർക്കാർ വെബ്സൈറ്റല്ല. വ്യക്തിവിവരങ്ങൾ നൽകരുത്. ചോദ്യങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രം കൈകാര്യം ചെയ്യുന്നു.')+'</p>'+t('Initial snapshot ','ആദ്യ ശേഖരണം ')+D.status.snapshot+' · '+t('Latest check ','പരിശോധിച്ചത് ')+esc(D.status.checked||'—')+' · <a href="#data">'+t('Source status','രേഖകളുടെ സ്ഥിതി')+'</a>'+(failures?' <span class=tag>'+failures+t(' checks failed · previous data retained',' പരിശോധനകൾ പരാജയപ്പെട്ടു · പഴയ ഡാറ്റ നിലനിർത്തി')+'</span>':'')
  out.innerHTML='';top.innerHTML='<h1>'+tabs[id]+'</h1>'
  if(id==='projects')top.innerHTML+='<p><a href="#followup">'+t('Track all 80 zero-spending projects into 2026–27','ചെലവ് പൂജ്യമായ 80 പദ്ധതികളുടെ തുടർച്ച പരിശോധിക്കുക')+' →</a></p>'
+ if(id==='priorities'){
+  top.innerHTML+='<p>'+t('Independent proposals for the Grama Sabha, ranked by everyday access, urgency and existing commitments. Verify site conditions and overlap with approved works before requesting funds.','ദൈനംദിന ആവശ്യവും അടിയന്തരതയും നിലവിലെ പദ്ധതികളും പരിഗണിച്ചുള്ള ഗ്രാമസഭാ നിർദേശങ്ങൾ. ഫണ്ട് ചോദിക്കുന്നതിന് മുമ്പ് സ്ഥലവും പദ്ധതികളും പരിശോധിക്കുക.')+'</p><p>'+dl('priorities.json','JSON')+' · <a href="#wards">'+t('Ward data','വാർഡ് വിവരങ്ങൾ')+'</a> · <a href="#followup">'+t('Zero spending','പൂജ്യം ചെലവ്')+'</a></p>'
+  out.innerHTML=['Valiyad','Kodur'].map(k=>title(k==='Valiyad'?'Valiyad · Ward 13':'Across Kodur',k==='Valiyad'?'വലിയാട് · വാർഡ് 13':'കോഡൂർ പഞ്ചായത്ത്')+render(id,D.priorities.filter(x=>x.scope===k))).join('')
+  return
+ }
  if(id==='followup'){
   const a=D.followup,exact=a.filter(x=>x.comparison==='Exact title'),paid=x=>x.matches.some(y=>y.title===x.title&&y.spent_INR>0)
   const status=D.status.checks['Sulekha 2026–27']
@@ -70,7 +76,7 @@ function page(){
  }
  if(id==='ask'){
  top.innerHTML='<div class=hero><small>'+t('KODUR, MALAPPURAM　 ·　 INDEPENDENT CIVIC SITE','കോഡൂർ, മലപ്പുറം · സർക്കാർ സൈറ്റല്ല')+'</small><h1>'+t('What’s happening in Kodur?','കോഡൂരിൽ എന്താണ് നടക്കുന്നത്?')+'</h1>'+input()+'<div class=chips>'+example()+'</div></div><p>'+t('Search public records by topic, ward or project number. Leave out personal details.','വിഷയം, വാർഡ്, പദ്ധതി നമ്പർ എന്നിവ ഉപയോഗിച്ച് തിരയാം. വ്യക്തിവിവരങ്ങൾ നൽകരുത്.')+'</p>'
- top.insertAdjacentHTML('beforeend','<a href="#followup">'+t('Track the 80 projects with ₹0 spent','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ പരിശോധിക്കുക')+' →</a>')
+ top.insertAdjacentHTML('beforeend','<a href="#priorities">'+t('Development priorities','വികസന മുൻഗണനകൾ')+'</a> · <a href="#followup">'+t('Track the 80 projects with ₹0 spent','ചെലവ് പൂജ്യമായ 80 പദ്ധതികൾ പരിശോധിക്കുക')+' →</a>')
  $('#top form').onsubmit=e=>{e.preventDefault();answer($('#query').value)}
  if(question){answer(question);return}
  const sum=k=>D.projects.reduce((s,p)=>s+p[k],0)
@@ -89,6 +95,9 @@ function page(){
  const intro={projects:t('2025–26 · Names are search matches, not official ward allocations. Verify the Malayalam original using each number.','2025–26 · പേരുകൾ മാത്രം തിരയുന്നു. വാർഡ് വിഹിതമല്ല. നമ്പറിൽ ക്ലിക്ക് ചെയ്ത് മലയാളം രേഖ കാണുക.'),wards:t('23 wards · Valiyad was Ward 10 in 2020 and is now 13. Map centres are approximate. Select a ward to explore.','23 വാർഡുകൾ · വലിയാട് 2020ൽ പത്താം വാർഡ്, ഇപ്പോൾ പതിമൂന്നാം വാർഡ്. ഭൂപടത്തിലെ കേന്ദ്രങ്ങൾ ഏകദേശമാണ്.'),benefits:t('Check current intake with the office. Never send documents here.','അപേക്ഷ സ്വീകരിക്കുന്നുണ്ടോ എന്ന് ഓഫീസിൽ ഉറപ്പാക്കുക. രേഖകൾ ഇവിടെ നൽകരുത്.'),evidence:t('Dated findings and reported concerns. Verify whether each has been resolved.','ഓരോ റിപ്പോർട്ടിന്റെയും തീയതി നോക്കി ഇപ്പോഴത്തെ സ്ഥിതി പരിശോധിക്കുക.'),programmes:t('Check wider programmes against local records. A missing entry does not establish a service gap.','സംസ്ഥാന, ജില്ലാ പദ്ധതികൾ പ്രാദേശിക രേഖകളുമായി താരതമ്യം ചെയ്യുക. പട്ടികയിൽ ഇല്ലെന്നത് മാത്രം സേവനം ലഭ്യമല്ലെന്നതിന് തെളിവല്ല.')}
  top.innerHTML+='<p>'+intro[id]+'</p>'
  if(id==='wards'){
+ const roll=D.status.checks['Ward roll'],total=D.wards.reduce((s,x)=>s+x.electors,0)
+ top.innerHTML+='<details><summary>'+total.toLocaleString('en-IN')+t(' registered voters · Compare all wards',' വോട്ടർമാർ · വാർഡുകൾ താരതമ്യം ചെയ്യുക')+'</summary><p>'+t('Elector counts exclude children and unregistered residents. Last verified ','ഇത് ജനസംഖ്യയല്ല. അവസാനം പരിശോധിച്ചത് ')+esc(roll.checked)+(roll.error?t(' · Latest check failed, saved counts shown',' · പുതിയ പരിശോധന പരാജയപ്പെട്ടു'):'')+'</p>'+link(sec,t('SEC totals','തിരഞ്ഞെടുപ്പ് കമ്മീഷൻ'))+' · '+link('https://sec.kerala.gov.in/public/voters/list',t('Official voter lookup','വോട്ടർ പട്ടിക'))+' · '+dl('wards.json','JSON')+'<div class=scroll><table><thead><tr>'+[t('Ward','വാർഡ്'),t('Men','പുരുഷൻ'),t('Women','സ്ത്രീ'),t('Other','മറ്റുള്ളവർ'),t('Total','ആകെ')].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+[...D.wards].sort((a,b)=>b.electors-a.electors).map(x=>'<tr><td>'+x.WardNumber+' · '+esc(t(x.Ward_Name,x.WardMal))+'</td><td>'+x.roll_m+'</td><td>'+x.roll_f+'</td><td>'+x.roll_other+'</td><td>'+x.electors+'</td></tr>').join('')+'</tbody></table></div></details>'
+
  top.innerHTML+='<select id=ward aria-label="Ward"><option value="">'+t('All wards','എല്ലാ വാർഡുകളും')+'</option>'+D.wards.map(x=>'<option value="'+x.WardNumber+'">'+x.WardNumber+' · '+esc(ml?x.WardMal:x.Ward_Name)+'</option>').join('')+'</select> '+link('https://wardmap.ksmart.live/',t('Official boundaries','വാർഡ് അതിരുകൾ'))+'<div id=map></div><small>'+t('Mapped points may be missing or duplicated. Electors are not population.','ഭൂപടം അപൂർണം. വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയല്ല.')+'</small>'
  const m=map=L.map('map',{preferCanvas:true,maxZoom:19}).setView([11.024,76.07],13)
  m.attributionControl.addAttribution(link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'))

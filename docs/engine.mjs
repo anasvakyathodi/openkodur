@@ -1,4 +1,4 @@
-export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha'];
+export const names=['projects','wards','places','benefits','programmes','evidence','status','followup','sulekha','priorities'];
 export const sec='https://sec.kerala.gov.in/public/cnstncy/wd/6bf5f539-c1f4-4ae6-8a0a-a44529305447',gp='https://kodurpanchayat.lsgkerala.gov.in/en/',plan='https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf';
 export const money=n=>'₹'+n.toLocaleString('en-IN');
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[൦-൯]/g,x=>String(x.charCodeAt(0)-3430)).replace(/valiyaad|valiyadu|valiyath\b|വലിയാട/g,'valiyad').replaceAll('valiyad്','valiyad').replace(/\s+/g,' ').trim();
@@ -25,6 +25,10 @@ export function ask(D,input,lang='auto'){
  if(/data update|data fresh|last update|when.*updated|real data|scrap|source status|അവസാനം പരിശോധി|ഡാറ്റ പുതു/.test(q)){
   const checks=Object.entries(D.status.checks)
   return result(t('Official source checks','ഔദ്യോഗിക ഉറവിടങ്ങൾ'),t('Daily checks scheduled at 6:47 am IST. Figures and notices refresh after validation. Benefits, translations and project links require review.','ദിവസവും രാവിലെ 6:47 ന് പരിശോധന നിശ്ചയിച്ചിട്ടുണ്ട്. തുകയും അറിയിപ്പുകളും പരിശോധിച്ച് പുതുക്കും. ആനുകൂല്യങ്ങൾ, പരിഭാഷ, പദ്ധതി ബന്ധങ്ങൾ എന്നിവയ്ക്ക് പ്രത്യേക പരിശോധന വേണം.'),'programmes',checks.map(([k,v])=>['',k,k,(v.error?'Check failed. Previous data retained. ':'')+'Last successful check '+(v.checked||'—'),(v.error?'പരിശോധന പരാജയപ്പെട്ടു. ':'')+'അവസാന വിജയകരമായ പരിശോധന '+(v.checked||'—'),v.url]))
+ }
+ if(/priorit|missing projects|development needs|what.*improve|what.*needed|മുൻഗണന|ആവശ്യമായ പദ്ധത|വികസന ആവശ്യം/.test(q)){
+  const a=D.priorities.filter(x=>/valiyad|വലിയാ|ward 13/.test(q)?x.scope==='Valiyad':/panchayat|പഞ്ചായത്ത/.test(q)?x.scope==='Kodur':true)
+  return result(t('Development priorities','വികസന മുൻഗണനകൾ'),t('Independent proposals, 1 Jan 2027. Verify local gaps with residents. Numbers refer to related 2026–27 projects.','സ്വതന്ത്ര നിർദേശങ്ങൾ. ആവശ്യങ്ങൾ നേരിട്ട് പരിശോധിക്കുക. നമ്പറുകൾ ബന്ധപ്പെട്ട 2026–27 പദ്ധതികളുടേതാണ്.'),'priorities',a,'https://anasvakyathodi.github.io/openkodur/#priorities')
  }
  const portal='https://plan.lsgkerala.gov.in/formulation/Public.aspx'
  const number=q.replace(/80 (?:projects|പദ്ധതി)/g,'').replace(/20\d\d[-–/]\d{2,4}/g,'').match(/(?:^|[^0-9])(\d{1,3})(?![0-9])/)
@@ -93,7 +97,7 @@ export function ask(D,input,lang='auto'){
  return result(t('Full project ledger unavailable for '+year,t('','ഈ വർഷത്തെ പൂർണ പദ്ധതി പട്ടിക ലഭ്യമല്ല')),t('Related dated records only.','ബന്ധപ്പെട്ട രേഖകൾ മാത്രം.'),'evidence',a);
  }
  if(w&&!num&&!ev&&!zero&&(!topic&&!spending||/member|മെമ്പർ|അംഗം|പ്രതിനിധി|വോട്ട|elector|voter|വാർഡ് നമ്പർ|ward number/.test(q)))return result(loc+' · '+t('Ward ','വാർഡ് ')+w.WardNumber,hint+((/member|മെമ്പ|അംഗം|പ്രതിനിധി/.test(q))?w.member_role:fmt(w.electors)+t(' registered electors.',' വോട്ടർമാർ.')),'wards',[w],sec);
- if(/വോട്ട|elector|voter/.test(q)&&!w)return result(fmt(D.wards.reduce((s,x)=>s+x.electors,0))+t(' registered electors',' വോട്ടർമാർ'),t('Kodur · 23 wards','കോഡൂർ · 23 വാർഡുകൾ'),'wards',D.wards,sec);
+ if(/വോട്ട|elector|voter/.test(q)&&!w)return result(fmt(D.wards.reduce((s,x)=>s+x.electors,0))+t(' registered electors',' വോട്ടർമാർ'),t('Kodur · 23 wards. Registered voters exclude children and other unregistered residents.','കോഡൂർ · 23 വാർഡുകൾ. വോട്ടർമാരുടെ എണ്ണം ജനസംഖ്യയല്ല.'),'wards',D.wards,sec);
  if(/near|place|അടുത്ത|സമീപ|bus stop|ബസ്|എവിടെ|where is|location/.test(q)&&!num&&!ev){
  const near=w?.WardNumber===13&&/near|അടുത്ത|സമീപ/.test(q)
  const a=D.places.filter(x=>(near?x.pin_m<=1000:!w||x.ward===w.WardNumber)&&(!rx||rx.test(x.kind+' '+x.name))).sort((a,b)=>a.pin_m-b.pin_m);

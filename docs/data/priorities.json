@@ -1,0 +1,133 @@
+[
+ {
+  "scope": "Valiyad",
+  "name": "1 · Safe walk to school and bus stops",
+  "ml": "1 · സ്കൂളിലേക്കും ബസ് സ്റ്റോപ്പിലേക്കും സുരക്ഷിത പാത",
+  "analysis": "New proposal. Walk UAHM LP School, Valiyad Bus Stop and Colony stop with parents and wheelchair users at school hours and dusk. All 33 mapped road/path features with a vertex within 500 m of the pin lack lighting and sidewalk tags. Conditions are unknown. Ask the road owner to estimate crossings, accessible shoulders, drain covers and lighting at verified gaps. Count unresolved hazards after 90 days.",
+  "analysis_ml": "പുതിയ നിർദേശം. യു.എ.എച്ച്.എം സ്കൂൾ, വലിയാട് ബസ് സ്റ്റോപ്പ്, കോളനി സ്റ്റോപ്പ് എന്നിവിടങ്ങളിൽ രാവിലെയും വൈകീട്ടും നടന്ന് പരിശോധിക്കുക. 500 മീറ്ററിനുള്ളിൽ പോയിന്റുള്ള 33 വഴികളുടെ മാപ്പിൽ വെളിച്ചവും നടപ്പാതയും രേഖപ്പെടുത്തിയിട്ടില്ല. നേരിട്ട് പരിശോധിച്ച് ആവശ്യമുള്ളിടത്ത് സുരക്ഷിതമായി റോഡ് കടക്കാനും നടക്കാനും സൗകര്യവും ഓടമൂടിയും വിളക്കും ആവശ്യപ്പെടുക. 90 ദിവസത്തിന് ശേഷം വീണ്ടും പരിശോധിക്കുക.",
+  "projects_2026_27": [
+   144,
+   163
+  ],
+  "sources": [
+   "https://www.openstreetmap.org/way/837569910",
+   "https://www.openstreetmap.org/node/8868197009",
+   "https://www.openstreetmap.org/node/7509482065",
+   "https://anasvakyathodi.github.io/openkodur/data/Roads.geojson"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Valiyad",
+  "name": "2 · Finish roads with drainage and utility coordination",
+  "ml": "2 · റോഡ് പണി, ഓട, പൈപ്പ് എന്നിവ ഏകോപിപ്പിക്കുക",
+  "analysis": "Follow up existing work first. Ask the engineer for chainage, work orders and bill dates for Puliyattukulam #207 and Allakkatt #220. Inspect outfalls and confirm remaining KWA cuts before surfacing. Check the separate #251 interlock on site. Request a dated handover for each road and a post-rain inspection.",
+  "analysis_ml": "പുളിയാട്ടുകുളം #207, അല്ലക്കാട്ട് #220 എന്നിവയുടെ ആരംഭവും അവസാനവും ഉത്തരവും ബിൽ തീയതിയും ചോദിക്കുക. ടാറിങ്ങിനു മുമ്പ് വെള്ളമൊഴുകുന്ന വഴിയും പൈപ്പുപണിയും പരിശോധിക്കുക. #251 ഇന്റർലോക്ക് വേറെയാണ്. കൈമാറ്റ തീയതിയും മഴയ്ക്കുശേഷം പരിശോധനയും ആവശ്യപ്പെടുക.",
+  "projects_2026_27": [
+   207,
+   220,
+   251
+  ],
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18",
+   "https://pask.kwa.kerala.gov.in/project/mainstatus/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Valiyad",
+  "name": "3 · Resolve the anganwadi land question",
+  "ml": "3 · അങ്കണവാടി ഭൂമിയുടെ സ്ഥിതി അറിയുക",
+  "analysis": "The 2023–24 audit flagged ₹5 lakh for land under #213/24. Ask ICDS and the secretary for the current centre number, title deed or lease, child count, safe water, accessible toilet and building condition. Check inclusion under smart anganwadis #169. Seek repairs or a permanent site only after this check.",
+  "analysis_ml": "2023–24 ഓഡിറ്റിൽ #213/24 ഭൂമിക്ക് ₹5 ലക്ഷം പരാമർശിച്ചു. കേന്ദ്ര നമ്പർ, ഭൂമിയുടെ രേഖ, കുട്ടികളുടെ എണ്ണം, കുടിവെള്ളം, ശൗചാലയം, കെട്ടിടസ്ഥിതി എന്നിവ ചോദിക്കുക. #169 ൽ ഉൾപ്പെടുമോ എന്ന് പരിശോധിച്ച ശേഷം മാത്രം അറ്റകുറ്റപ്പണിയോ പുതിയ സ്ഥലമോ ആവശ്യപ്പെടുക.",
+  "projects_2026_27": [
+   169,
+   92,
+   156
+  ],
+  "sources": [
+   "https://ksad.kerala.gov.in/wp-content/uploads/2025/01/kodur-23-24.pdf#page=47"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Valiyad",
+  "name": "4 · Local access to senior services",
+  "ml": "4 · വയോജന സേവനങ്ങൾ സമീപത്ത്",
+  "analysis": "Request a rotating registration desk and a published visit schedule for #133 and #149. Ask the health team to count residents unable to travel and unresolved device requests in aggregate. Pilot assisted travel or home visits where needed. Check the nearby FWC opening date separately.",
+  "analysis_ml": "#133, #149 പദ്ധതികൾക്കായി വാർഡിൽ രജിസ്ട്രേഷൻ സൗകര്യവും സന്ദർശന തീയതിയും ആവശ്യപ്പെടുക. യാത്ര ചെയ്യാനാകാത്തവരുടെയും ഉപകരണം കാത്തിരിക്കുന്നവരുടെയും ആകെ എണ്ണം മാത്രം ശേഖരിക്കുക. ആവശ്യാനുസരണം യാത്രാസഹായമോ ഗൃഹസന്ദർശനമോ പരീക്ഷിക്കുക. സമീപത്തെ ആരോഗ്യകേന്ദ്രം തുറക്കുന്ന തീയതി പ്രത്യേകം ചോദിക്കുക.",
+  "projects_2026_27": [
+   133,
+   149,
+   302
+  ],
+  "sources": [
+   "https://cdn.web.lsgkerala.gov.in/G100605/public-files/2026-05/Report.pdf#page=18"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Kodur",
+  "name": "1 · Water delivery and road restoration register",
+  "ml": "1 · കുടിവെള്ളവും റോഡ് പുനഃസ്ഥാപനവും",
+  "analysis": "KWA reported pending road permissions in April 2026. Ottathara access disruption was reported in August. Request a joint GP–KWA street list with cut dates, responsible contractor, restoration deadline and sign-off. Track actual water supply days, pressure complaints and unresolved road cuts by ward every month.",
+  "analysis_ml": "2026 ഏപ്രിലിൽ റോഡ് അനുമതി ബാക്കിയെന്ന് ജല അതോറിറ്റി രേഖപ്പെടുത്തി. ഓഗസ്റ്റിൽ ഒറ്റത്തറയിൽ യാത്രാതടസ്സം റിപ്പോർട്ട് ചെയ്തു. റോഡ് മുറിച്ച തീയതി, കരാറുകാരൻ, പുനഃസ്ഥാപനം, കുടിവെള്ളം ലഭിച്ച ദിവസങ്ങൾ, പരാതികൾ എന്നിവ വാർഡ് തിരിച്ച് മാസംതോറും പ്രസിദ്ധീകരിക്കുക.",
+  "projects_2026_27": [
+   129,
+   196,
+   228
+  ],
+  "sources": [
+   "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf#page=14",
+   "https://pask.kwa.kerala.gov.in/project/mainstatus/reference/349e10d21c41cb85ecf3bd6f56e6823dhYiJeYU",
+   "https://www.mathrubhumi.com/malappuram/news/localnews-malappuram-j250tihn"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Kodur",
+  "name": "2 · Prevent repeat dumping and monsoon blockages",
+  "ml": "2 · മാലിന്യ നിക്ഷേപവും വെള്ളക്കെട്ടും തടയുക",
+  "analysis": "After reported dumping and Valiyathodu cleanup, map repeat sites and blocked culverts before the monsoon. Link missed collections to Haritha Karma Sena routes. Check whether #283 covers each drainage problem before commissioning more work. Publish repeat dumping and waterlogging counts after rain.",
+  "analysis_ml": "വലിയതോട് ശുചീകരണത്തിന് ശേഷം മാലിന്യം വീണ്ടും ഇടുന്ന സ്ഥലങ്ങളും അടഞ്ഞ കലുങ്കുകളും മഴയ്ക്കുമുമ്പ് മാപ്പിൽ ചേർക്കുക. ഹരിതകർമസേനയുടെ ശേഖരണത്തിലെ വിടവുകൾ പരിഹരിക്കുക. #283 ന്റെ പരിധി പരിശോധിക്കുക. മഴയ്ക്കുശേഷം വെള്ളക്കെട്ടുള്ള സ്ഥലങ്ങളുടെ എണ്ണം പ്രസിദ്ധീകരിക്കുക.",
+  "projects_2026_27": [
+   143,
+   148,
+   283
+  ],
+  "sources": [
+   "https://www.mathrubhumi.com/malappuram/news/localnews-malappuram-mkub9waw",
+   "https://www.mathrubhumi.com/malappuram/news/kodoor-valiyathodu-canal-cleaned-mass-public-campaign-locale0v7kola"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Kodur",
+  "name": "3 · Streetlight repairs residents can verify",
+  "ml": "3 · തെരുവുവിളക്ക് അറ്റകുറ്റപ്പണി പരിശോധിക്കാം",
+  "analysis": "The audit questioned fixture records. Before buying more lights, ask GP and KSEB for a pole register, night inspection and repair log for #144 and #163. Publish functioning lights by ward and days to repair. Prioritise bus stops, crossings and care centres.",
+  "analysis_ml": "ഓഡിറ്റിൽ വിളക്കുകളുടെ രേഖ സംബന്ധിച്ച് സംശയമുണ്ടായി. പുതിയ വിളക്കുകൾ വാങ്ങും മുമ്പ് പോസ്റ്റ് പട്ടികയും രാത്രി പരിശോധനയും #144, #163 ന്റെ അറ്റകുറ്റപ്പണി രേഖയും ചോദിക്കുക. പ്രവർത്തിക്കുന്ന വിളക്കുകളുടെ എണ്ണവും പരിഹാര സമയവും വാർഡ് തിരിച്ച് പ്രസിദ്ധീകരിക്കുക.",
+  "projects_2026_27": [
+   144,
+   163
+  ],
+  "sources": [
+   "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf#page=17"
+  ],
+  "reviewed": "2027-01-01"
+ },
+ {
+  "scope": "Kodur",
+  "name": "4 · Publish project stages and missed deadlines",
+  "ml": "4 · പദ്ധതി പുരോഗതിയും കാലതാമസവും പ്രസിദ്ധീകരിക്കുക",
+  "analysis": "Ask the development committee for a monthly register linking each old ID to the current ID, sanction, tender, measurements, bill, completion or cancellation. Start with all 80 zero entries. Count cases with a signed explanation and a next action date. Check eligibility and balances before proposing any reuse.",
+  "analysis_ml": "80 പദ്ധതികളിൽ നിന്ന് തുടങ്ങി പഴയ നമ്പർ, പുതിയ നമ്പർ, അനുമതി, ടെൻഡർ, അളവ്, ബിൽ, പൂർത്തീകരണം അല്ലെങ്കിൽ റദ്ദാക്കൽ എന്നിവ മാസംതോറും പ്രസിദ്ധീകരിക്കാൻ വികസന സമിതിയോട് ആവശ്യപ്പെടുക. രേഖാമൂലമുള്ള കാരണവും അടുത്ത തീയതിയും ലഭിച്ചവ എണ്ണുക.",
+  "projects_2026_27": [],
+  "sources": [
+   "https://ksad.kerala.gov.in/wp-content/uploads/2026/03/Kodur-gp-24-25.pdf#page=11",
+   "https://anasvakyathodi.github.io/openkodur/#followup"
+  ],
+  "reviewed": "2027-01-01"
+ }
+]

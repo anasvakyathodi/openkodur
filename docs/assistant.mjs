@@ -60,7 +60,11 @@ export function mount(D){
  }
  function item(box,x,kind){
   const c=make(box,'div','','record')
-  if(kind==='followup'){
+  if(kind==='priorities'){
+   make(c,'strong',x.scope+' · '+t(x.name,x.ml));make(c,'div',t(x.analysis,x.analysis_ml))
+   if(x.projects_2026_27.length)source(c,portal,'2026–27 #'+x.projects_2026_27.join(', #'))
+   x.sources.forEach((u,i)=>source(c,u,t('Source ','രേഖ ')+(i+1)))
+  }else if(kind==='followup'){
    make(c,'strong','#'+x.project+' · '+x.short_label+' · '+label(x,t))
    for(const line of lines(x,t))make(c,'div',line)
    source(c,x.source,'PDF · '+x.page);source(c,portal,'Sulekha')
@@ -81,7 +85,7 @@ export function mount(D){
    const det=make(c,'details','');make(det,'summary',t('Documents','രേഖകൾ'));make(det,'div',ml?x.docs_ml:x.docs)
    guide(c,x);action(c,t('Details','വിശദാംശങ്ങൾ'),()=>show({kind,rows:[x],title:ml?x.ml:x.name,note:ml?x.docs_ml:x.docs}))
   }else if(kind==='wards'||kind==='choose'){
-   make(c,'strong',x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name));make(c,'div',x.member_role);source(c,x.profile,t('Member','അംഗം'))
+   make(c,'strong',x.WardNumber+' · '+(ml?x.WardMal:x.Ward_Name));make(c,'div',x.member_role);make(c,'div',x.electors+t(' electors',' വോട്ടർമാർ')+' · '+t('Men ','പുരുഷൻ ')+x.roll_m+' · '+t('Women ','സ്ത്രീ ')+x.roll_f);source(c,x.profile,t('Member','അംഗം'))
    action(c,t('Projects','പദ്ധതികൾ'),()=>send(ml?x.WardMal+' പദ്ധതികൾ':x.Ward_Name+' projects'))
   }else if(kind==='places'){make(c,'strong',x.name||x.kind);make(c,'div',x.pin_m+' m · '+t('Ward ','വാർഡ് ')+x.ward);source(c,'https://www.openstreetmap.org/'+x.osm,'OSM')}
   else if(kind==='programmes'){make(c,'strong',x[ml?2:1]);make(c,'div',x[ml?4:3]);source(c,x[5])}

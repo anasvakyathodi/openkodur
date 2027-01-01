@@ -28,7 +28,7 @@ test('Valiyad why zero expenses?','വലിയാട് ചെലവ് പൂ�
 console.log('60 paired Malayalam and English questions passed')
 import {connect} from '../docs/agent.mjs'
 const agent=connect(D)
-assert.equal((await agent.ready).length,10)
+assert.equal((await agent.ready).length,11)
 assert.equal(D.followup.length,80)
 assert.equal(D.sulekha.filter(x=>x.year==='2025-2026').length,299)
 assert(D.sulekha.filter(x=>x.year==='2026-2027').length>=233)
@@ -48,3 +48,6 @@ assert.deepEqual((await agent.answer('Valiyad carry over','en')).rows.map(x=>x.m
 assert.equal((await agent.answer('Project 145','en')).rows[0].trace.matches[0].project,207)
 assert.equal((await agent.answer('why zero expenses?','en')).rows.length,80)
 console.log('MCP, Manglish, pagination and project comparisons passed')
+test('Valiyad development priorities','വലിയാട് മുൻഗണനകൾ',4)
+assert.equal((await agent.call('priorities',{})).rows.length,8)
+assert.equal((await agent.answer('Kodur voters','en')).rows.length,23)
