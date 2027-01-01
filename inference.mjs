@@ -14,7 +14,7 @@ async function generate(key,system,user,limit,signal){
  return text
 }
 export function valid(text,records,language){
- if(typeof text!=='string'||!text||!/\[\d+\]/.test(text)||/https?:|www\.|<[^>]+>|[൦-൯]/i.test(text))return false
+ if(typeof text!=='string'||!text||!/\[\d+\]/.test(text)||/https?:|www\.|<[^>]+>|[൦-൯\uFFFD]/i.test(text))return false
  if(/[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(text))return false
  if(language==='ml'&&!/[ഀ-ൿ]/.test(text))return false
  if(language==='en'&&text.replace(/[^ഀ-ൿ]/g,'').length>text.length/3)return false
@@ -131,7 +131,7 @@ export async function answerAI(m,env,load){
  if(!groups.length)return null
  const report=projectStatus(groups,language,query)
  if(report)return {ai:report,model:'OpenKodur',sources,tools:sources.map(x=>x.tool)}
- const format=language==='ml'?'Reply in natural Malayalam script.':'Reply in English.'
+ const format=language==='ml'?'Reply in natural Malayalam script. Spell Valiyad as വലിയാട്. For project name matches say പേരിൽ കണ്ടെത്തിയ പദ്ധതികൾ. Use അടങ്കൽ for outlay.':'Reply in English.'
  const respond=async retry=>generateTurn(rules+' '+format+(retry?'':' If one more lookup is essential, return only JSON {"calls":[{"name":"...","arguments":{}}]} instead of prose.'),{...conversation,evidence:groups,tools:retry?undefined:list.map(x=>x[0])},550)
  let text=await respond(false)
  const extra=parseCalls(text)
